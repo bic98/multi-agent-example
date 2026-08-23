@@ -72,8 +72,40 @@ def required_file_errors() -> list[str]:
     ]
 
 
+def distributed_guide_errors() -> list[str]:
+    errors: list[str] = []
+    root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for marker in (
+        "## 1. AI Agent, Agentic AI, Multi-agent system",
+        "## 4. 오케스트레이션 패턴 전체 지도",
+        "## 7. 아이랩미디어 Agent roster",
+    ):
+        if marker not in root_readme:
+            errors.append(f"root README is missing integrated guide section: {marker}")
+
+    example_readmes = sorted((ROOT / "examples").glob("[0-9][0-9]_*/README.md"))
+    if len(example_readmes) != 13:
+        errors.append(f"expected 13 example guides, found {len(example_readmes)}")
+    for readme in example_readmes:
+        text = readme.read_text(encoding="utf-8")
+        relative = readme.relative_to(ROOT)
+        if len(text) < 1_500:
+            errors.append(
+                f"example guide is too short to be self-contained: {relative}"
+            )
+        for marker in ("```mermaid", "## 코드 연결", "## 실행", "최종 통합본"):
+            if marker not in text:
+                errors.append(f"example guide is missing {marker!r}: {relative}")
+    return errors
+
+
 def main() -> int:
-    errors = [*required_file_errors(), *local_link_errors(), *json_errors()]
+    errors = [
+        *required_file_errors(),
+        *distributed_guide_errors(),
+        *local_link_errors(),
+        *json_errors(),
+    ]
     if errors:
         print("Repository checks failed:")
         for error in errors:
