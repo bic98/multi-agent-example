@@ -2,6 +2,8 @@
 
 > 상위 목표를 여러 팀으로 나누고, 각 팀의 Supervisor가 내부 Worker를 조정한 뒤 root Aggregator가 팀 산출물을 종합하는 구조입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 Creative·Delivery 팀의 Agent·Skill·context 계약을 선언합니다.
+
 [최종 통합본의 Hierarchical 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#9-hierarchical-orchestration)을 Creative 팀과 Delivery 팀으로 구현했습니다.
 
 ## 제어 흐름

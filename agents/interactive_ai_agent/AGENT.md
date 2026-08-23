@@ -1,5 +1,7 @@
 # interactive_ai_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 센서 입력에서 상태·출력·오류·복구로 이어지는 반응 로직을 설계합니다.
 
 - 사용: 터치, 인체 인식, 모션 트래킹, 실시간 추론·API

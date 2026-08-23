@@ -59,6 +59,7 @@ def json_errors() -> list[str]:
 def required_file_errors() -> list[str]:
     required = [
         "README.md",
+        "PROMPTING_GUIDE.md",
         "LICENSE",
         "멀티에이전트_오케스트레이션_최종통합본.md",
         "docs/SOURCES.md",
@@ -83,6 +84,22 @@ def distributed_guide_errors() -> list[str]:
         if marker not in root_readme:
             errors.append(f"root README is missing integrated guide section: {marker}")
 
+    definition_targets = (
+        ROOT / "README.md",
+        ROOT / "멀티에이전트_오케스트레이션_최종통합본.md",
+        ROOT / "examples" / "00_single_agent_baseline" / "README.md",
+    )
+    for path in definition_targets:
+        text = path.read_text(encoding="utf-8")
+        if "Agent = Model + Agent Harness" not in text:
+            errors.append(
+                f"agent definition must use Model + Agent Harness: {path.relative_to(ROOT)}"
+            )
+        if "Agent = 모델 + 역할" in text or "= 모델 + 역할" in text:
+            errors.append(
+                f"legacy flat agent definition remains: {path.relative_to(ROOT)}"
+            )
+
     example_readmes = sorted((ROOT / "examples").glob("[0-9][0-9]_*/README.md"))
     if len(example_readmes) != 13:
         errors.append(f"expected 13 example guides, found {len(example_readmes)}")
@@ -93,9 +110,44 @@ def distributed_guide_errors() -> list[str]:
             errors.append(
                 f"example guide is too short to be self-contained: {relative}"
             )
-        for marker in ("```mermaid", "## 코드 연결", "## 실행", "최종 통합본"):
+        for marker in (
+            "```mermaid",
+            "## 코드 연결",
+            "## 실행",
+            "최종 통합본",
+            "PROMPT.md",
+        ):
             if marker not in text:
                 errors.append(f"example guide is missing {marker!r}: {relative}")
+
+    pattern_prompts = sorted((ROOT / "examples").glob("[0-9][0-9]_*/PROMPT.md"))
+    if len(pattern_prompts) != 13:
+        errors.append(f"expected 13 pattern prompts, found {len(pattern_prompts)}")
+    for prompt in pattern_prompts:
+        text = prompt.read_text(encoding="utf-8")
+        relative = prompt.relative_to(ROOT)
+        if len(text) < 1_500:
+            errors.append(f"pattern prompt is too short: {relative}")
+        for marker in ("$find-skills", "<capability_discovery>", "<output_contract>"):
+            if marker not in text:
+                errors.append(f"pattern prompt is missing {marker!r}: {relative}")
+
+    agent_prompts = sorted((ROOT / "agents").glob("*/PROMPT.md"))
+    if len(agent_prompts) != 10:
+        errors.append(f"expected 10 agent prompts, found {len(agent_prompts)}")
+    for prompt in agent_prompts:
+        text = prompt.read_text(encoding="utf-8")
+        relative = prompt.relative_to(ROOT)
+        if len(text) < 2_000:
+            errors.append(f"agent prompt is too short: {relative}")
+        for marker in (
+            "Agent = Model + Agent Harness",
+            "$find-skills",
+            "<capability_discovery>",
+            "<output_contract>",
+        ):
+            if marker not in text:
+                errors.append(f"agent prompt is missing {marker!r}: {relative}")
     return errors
 
 

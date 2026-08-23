@@ -2,6 +2,8 @@
 
 > Supervisor가 목표를 bounded work packet으로 분해하고 전문 Worker를 호출한 뒤, 중앙에서 결과를 검증·종합하는 구조입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 Manager가 최종 답을 소유하고 Worker에게 Skill·Tool을 제한해 주는 프롬프트입니다.
+
 [최종 통합본의 Agent-as-Tools·Manager-Worker 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#131-agent-as-tools-또는-manager-worker)을 실행 가능한 fan-out/fan-in workflow로 옮겼습니다.
 
 ## 제어 흐름

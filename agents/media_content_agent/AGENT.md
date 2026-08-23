@@ -1,5 +1,7 @@
 # media_content_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 프로젝션·LED·몰입형 영상의 장면, 자산, 렌더, cue 패키지를 설계합니다.
 
 - 사용: 신규 영상, 공간 맞춤 재구성, 다면·다해상도 제작

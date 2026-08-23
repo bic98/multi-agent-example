@@ -11,6 +11,13 @@
 3. 어떤 context와 state를 전달하는가?
 4. 누가 최종 결과를 소유하며 언제 종료하는가?
 
+각 폴더에는 두 가지 실행 경로가 있습니다.
+
+- `PROMPT.md`: 코드 없이 Tool·Skill·Subagent가 있는 Harness에 붙여 넣는 긴 프롬프트
+- `main.py`: 같은 제어 구조가 Runtime에서 어떻게 동작하는지 보여 주는 Python 예제
+
+Skill이 부족하면 프롬프트가 `$find-skills`로 검색 후보를 제시하고 사용자 승인 전에는 설치하지 않도록 설계했습니다. 전체 사용법은 [프롬프트 설계 가이드](../PROMPTING_GUIDE.md)를 보십시오.
+
 ## 전체 예제
 
 | 번호 | 패턴 | 한 문장 정의 | 핵심 안전장치 |
@@ -51,6 +58,18 @@
 각 Agent의 실제 계약과 예는 [`agents/`](../agents/README.md)에 있습니다.
 
 ## 실행
+
+### 프롬프트로 실행
+
+예제 폴더의 `PROMPT.md`를 현재 Harness에 붙여 넣고 마지막 사용자 입력 예를 자신의 업무로 바꿉니다.
+
+```text
+examples/10_hybrid_stage_gate/PROMPT.md의 계약으로 이 프로젝트를 설계해줘.
+필요한 Skill과 Tool을 먼저 조사하고 없으면 `$find-skills`로 찾아 후보를 제시해줘.
+외부 쓰기·구매·발송·배포는 승인 없이 하지 마.
+```
+
+### Python으로 실행
 
 루트에서 설치합니다.
 

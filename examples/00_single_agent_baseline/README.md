@@ -2,6 +2,8 @@
 
 > 하나의 Agent가 목표·도구·상태를 이용해 전체 작업을 처리하는 가장 작은 실행 구조입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)를 복사해 현재 Harness에 붙여 넣으십시오. 필요한 Skill이 없으면 `$find-skills`로 먼저 탐색합니다.
+
 [최종 통합본의 Agent·Multi-agent 경계](../../멀티에이전트_오케스트레이션_최종통합본.md#2-agentic-ai와-multi-agent-system)를 실행 가능한 비교 기준으로 옮긴 예제입니다.
 
 ## 왜 먼저 실행하는가?
@@ -9,10 +11,30 @@
 Agentic AI가 반드시 여러 Agent로 구성될 필요는 없습니다. 하나의 Agent도 계획, Tool Calling, 상태 관리, 피드백 반복을 수행할 수 있습니다. 단일 기준선 없이 Multi-agent 구조부터 만들면 품질 개선인지 단순한 호출 증가인지 판단할 수 없습니다.
 
 ```text
-Agent
-= 모델 + 역할·지시 + 허용 Tool + 상태·기억
-+ 권한 + 입력·출력·완료 계약
+Agent = Model + Agent Harness
+
+Agent Harness
+= 역할·지시 + Context 구성 + Tool 연결·실행
++ 상태·기억 + 권한·Policy + 실행 Loop
++ 입력·출력·완료 계약 + Trace·평가
 ```
+
+### Model이 담당하는 것
+
+- Harness가 구성한 context를 해석
+- 응답, Tool 호출 요청, 다음 행동을 생성
+- Tool 실행 결과를 관찰하고 다음 판단 수행
+
+### Agent Harness가 담당하는 것
+
+- 역할·지시와 관련 context를 모델 입력으로 조립
+- 사용할 수 있는 Tool의 이름·설명·스키마 제공
+- Tool 요청 검증과 실제 함수·API 실행
+- session state, memory, 권한, 승인, budget 관리
+- model → action → observation → model 반복
+- 출력 계약 검증, 완료·중단 판정, trace·평가
+
+모델만 호출해 텍스트를 한 번 받는 것과 Agent를 실행하는 것은 다릅니다. Harness가 행동을 실행하고 결과를 상태에 기록한 뒤 다음 모델 호출로 연결할 때 Agent loop가 성립합니다.
 
 ## 제어 흐름
 
@@ -25,7 +47,7 @@ flowchart LR
     decide -->|아니오| result([AgentOutput])
 ```
 
-이 예제에서는 `brief_proposal_agent` 하나가 요구사항 구조화 결과를 반환합니다. Tool이 여러 개 붙더라도 작업 소유자가 하나라면 여전히 단일 Agent입니다.
+이 예제에서는 `brief_proposal_agent` 하나가 요구사항 구조화 결과를 반환합니다. 같은 Model을 사용해도 Harness의 역할·Tool·state·권한·완료 계약이 다르면 서로 다른 Agent가 될 수 있습니다. 반대로 Tool이 여러 개 붙더라도 Harness와 작업 소유자가 하나라면 여전히 단일 Agent입니다.
 
 ## Multi-agent와의 경계
 

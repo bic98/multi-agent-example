@@ -1,5 +1,7 @@
 # budget_procurement_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 공급업체 견적을 동일 기준으로 정규화하고 변경 전후 예산 영향을 비교합니다.
 
 - 사용: 제안 원가, 렌탈·구매 비교, change order

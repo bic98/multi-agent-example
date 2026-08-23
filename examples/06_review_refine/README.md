@@ -2,6 +2,8 @@
 
 > Generator가 초안을 만들고 Reviewer가 명시적 기준으로 평가한 뒤, 통과하지 못한 항목만 수정하여 다시 검토하는 bounded loop입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 Generator·Reviewer·deterministic validator와 최대 반복을 지시합니다.
+
 [최종 통합본의 Review–Refine 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#10-review-refine-loop)을 `media_content_agent`와 `integration_qa_agent`로 구현했습니다.
 
 ## 제어 흐름

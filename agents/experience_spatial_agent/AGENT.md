@@ -1,5 +1,7 @@
 # experience_spatial_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 관람객 동선·장면·공간·조명을 시간 순서의 경험으로 설계합니다.
 
 - 사용: 전시관, 브랜드 공간, 공공·야외 미디어아트

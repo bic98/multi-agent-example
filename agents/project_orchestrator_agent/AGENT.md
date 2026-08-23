@@ -1,5 +1,7 @@
 # project_orchestrator_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 복수 전문영역의 작업을 분해·배정하고 최종 결과와 결정 로그를 소유합니다.
 
 - 사용: 신규 프로젝트, 변경 요청, 일정·사양 충돌

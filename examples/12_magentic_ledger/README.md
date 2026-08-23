@@ -2,6 +2,8 @@
 
 > Manager가 Task Ledger와 Progress Ledger를 읽고 다음 전문 Agent를 선택하며, 진행이 멈추면 제한된 횟수로 재계획하는 동적 오케스트레이션입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 Specialist Skill 탐색, Ledger schema, stall·replan·호출 상한을 지시합니다.
+
 [최종 통합본의 Magentic 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#8-magentic-orchestration)을 작고 검증 가능한 ledger loop로 구현했습니다.
 
 ## 제어 흐름

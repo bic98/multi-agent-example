@@ -2,6 +2,8 @@
 
 > Planner가 현재 목표와 사용 가능한 Agent를 보고 `순차 stage 안의 병렬 worker` 계획을 만들고, Runtime이 계획을 검증한 뒤 실행하는 구조입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 Agent registry, Planner JSON, Runtime allowlist와 상한을 지시합니다.
+
 [최종 통합본의 Sparse·Dynamic Routing 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#133-sparse-또는-dynamic-mixture-of-agents)을 프레임워크 중립적인 동적 graph로 구현했습니다.
 
 ## 제어 흐름

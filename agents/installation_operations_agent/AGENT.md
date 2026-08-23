@@ -1,5 +1,7 @@
 # installation_operations_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 현장 반입부터 시운전·운영 인계·장애 대응·rollback까지 관리합니다.
 
 - 사용: 설치·캘리브레이션, 오픈 준비, 전시 운영, 장애 대응

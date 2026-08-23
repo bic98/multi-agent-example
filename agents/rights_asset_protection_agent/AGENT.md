@@ -1,5 +1,7 @@
 # rights_asset_protection_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 자산별 권리자·범위·증빙·금지 조건·만료일과 배포 이력을 관리합니다.
 
 - 사용: 작가 협업, 외부 영상·음원·폰트, 변형·대여·재사용

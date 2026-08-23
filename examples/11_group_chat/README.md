@@ -2,6 +2,8 @@
 
 > 여러 Agent가 공통 transcript를 보고 한 번에 한 명씩 발언하며, Selector와 종료 규칙이 다음 화자와 대화 완료를 제어하는 구조입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 참가자별 Skill, 화자 allowlist, context 요약과 round 상한을 정의합니다.
+
 [최종 통합본의 Group Chat 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#7-group-chat-orchestration)을 결정적 round-robin 예제로 구현했습니다.
 
 ## 제어 흐름

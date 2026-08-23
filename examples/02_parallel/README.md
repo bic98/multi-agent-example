@@ -2,6 +2,8 @@
 
 > 같은 입력에서 서로 의존하지 않는 하위 작업을 동시에 실행하고, Aggregator가 결과를 정규화·충돌 조정·종합하는 방식입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 실제 병렬 지원 여부를 먼저 확인하고, 역할별 Skill이 없으면 `$find-skills`로 탐색합니다.
+
 [최종 통합본의 Concurrent 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#5-concurrent-orchestration)을 실제 `asyncio` 병렬 실행으로 옮겼습니다.
 
 ## 제어 흐름

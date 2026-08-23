@@ -1,5 +1,7 @@
 # integration_qa_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 콘텐츠·소프트웨어·AV·공간·권리를 하나의 인수 기준으로 검증합니다.
 
 - 사용: prototype, alpha, 현장 반입본, 최종 납품 후보

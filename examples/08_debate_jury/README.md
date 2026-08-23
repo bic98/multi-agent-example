@@ -2,6 +2,8 @@
 
 > 여러 Proposer가 서로의 첫 답을 보지 않고 후보를 만들고, Critic이 근거·누락·반론을 검토한 뒤 독립 Jury가 rubric으로 결론을 선택하는 구조입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 독립 Proposer, Critic, Jury와 Skill 탐색·판정 rubric을 정의합니다.
+
 [최종 통합본의 Debate–Jury–Consensus 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#135-debate-jury-consensus)을 제안·비평·판정의 세 단계로 구현했습니다.
 
 ## 제어 흐름

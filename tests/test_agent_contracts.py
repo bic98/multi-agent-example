@@ -26,6 +26,7 @@ class AgentContractTests(unittest.TestCase):
             with self.subTest(agent=folder.name):
                 for filename in (
                     "AGENT.md",
+                    "PROMPT.md",
                     "agent.json",
                     "adapter.py",
                     "example.json",
@@ -44,6 +45,11 @@ class AgentContractTests(unittest.TestCase):
                 )
                 self.assertIn("input", example)
                 self.assertIn("expected", example)
+                prompt = (folder / "PROMPT.md").read_text(encoding="utf-8")
+                self.assertIn("Agent = Model + Agent Harness", prompt)
+                self.assertIn("$find-skills", prompt)
+                self.assertIn("<capability_discovery>", prompt)
+                self.assertIn("<output_contract>", prompt)
 
     def test_handoff_targets_exist(self) -> None:
         manifests = {

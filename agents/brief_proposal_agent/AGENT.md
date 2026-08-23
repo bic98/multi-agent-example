@@ -1,5 +1,7 @@
 # brief_proposal_agent
 
+> 복사해서 실행할 긴 Harness 프롬프트: [`PROMPT.md`](PROMPT.md)
+
 문의·RFP의 모호한 문장을 검증 가능한 요구, 가정, 질문, 제외 항목으로 바꿉니다.
 
 - 사용: 초기 문의, RFP, 요구범위 불명확

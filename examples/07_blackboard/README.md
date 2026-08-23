@@ -2,6 +2,8 @@
 
 > Agent들이 전체 대화를 서로 복사하지 않고, 공용 작업판의 사실·계획·산출물·검증 상태를 읽고 쓰는 협업 구조입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 Blackboard schema, key ownership, version·merge 규칙을 선언합니다.
+
 [최종 통합본의 Blackboard 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#134-blackboard-또는-shared-artifact-architecture)을 snapshot 격리와 version history가 있는 실행 예제로 옮겼습니다.
 
 ## 제어 흐름

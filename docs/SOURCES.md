@@ -4,6 +4,12 @@
 
 이 저장소는 공식 제품 문서·원본 GitHub·논문 출판 페이지를 우선해 설계했습니다. 코드 구조와 설명은 새로 작성했으며, 링크된 저장소의 예제 코드를 복사하지 않았습니다. 숫자 결과는 해당 논문의 모델·과제·예산 조건 안에서만 해석해야 합니다.
 
+## 0. Skill 탐색
+
+- [skills.sh](https://skills.sh/): 공개 Agent Skill catalog
+- Skills CLI: `npx skills find <query>`, `npx skills add <package>`, `npx skills check`, `npx skills update`
+- 이 저장소의 프롬프트는 필요한 능력이 현재 Harness에 없을 때 `$find-skills`로 후보를 탐색하도록 지시합니다. 검색과 설치를 분리하며, 설치·외부 연결은 사용자 승인 전에 실행하지 않습니다.
+
 ## 1. 최신 프레임워크와 공식 예제
 
 ### OpenAI

@@ -2,6 +2,8 @@
 
 > 현재 Agent가 요청의 성격을 판단해 다음 전문 Agent에게 현재 담당권을 넘기는 동적 라우팅 방식입니다.
 
+**코드 없이 사용:** [`PROMPT.md`](PROMPT.md)는 route allowlist, confidence, 최소 Handoff packet을 복사형 프롬프트로 제공합니다.
+
 [최종 통합본의 Handoff 설명](../../멀티에이전트_오케스트레이션_최종통합본.md#6-handoff-orchestration)을 context policy와 허용 경로가 있는 실행 예제로 분리했습니다.
 
 ## Handoff의 핵심
