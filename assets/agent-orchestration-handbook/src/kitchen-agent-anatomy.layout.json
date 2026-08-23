@@ -1,0 +1,11 @@
+{
+  "artifact": "Sub-agent kitchen anatomy comparison",
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "boxes": [
+    {"id": "header", "x": 70, "y": 48, "w": 1460, "h": 86, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "anatomy-image-card", "x": 70, "y": 160, "w": 400, "h": 610, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "anatomy-web-card", "x": 600, "y": 160, "w": 400, "h": 610, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "anatomy-api-card", "x": 1130, "y": 160, "w": 400, "h": 610, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "anatomy-footer", "x": 70, "y": 802, "w": 1460, "h": 50, "parent": "safe", "collision_group": "regions", "min_gap": 16}
+  ]
+}

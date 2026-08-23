@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-003", "goal": "20분 가족 관람 동선", "request": "입장부터 포토존과 퇴장까지 설계" },
+  "expected": { "status": "ready", "deliverables": ["visitor_journey", "zoning"], "risks": ["현장 실측 필요"] }
+}

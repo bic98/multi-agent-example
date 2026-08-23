@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-009", "goal": "4K 다면 재생 인수시험", "request": "동기화·센서 지연·재부팅 복구를 검증" },
+  "expected": { "status": "ready", "deliverables": ["test_matrix", "evidence_package", "go_no_go_recommendation"], "completion_check": ["정상·경계·실패·복구·soak test"] }
+}

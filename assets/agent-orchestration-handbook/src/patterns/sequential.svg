@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:42px;font-weight:800}.subtitle{font-size:20px;fill:#6b7280}.card-title{font-size:28px;font-weight:800}
+      .node-title{font-size:20px;font-weight:800}.body{font-size:20px}.minor{font-size:16px}.muted{fill:#6b7280}.white{fill:#fff}
+      .card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.node{fill:#fff;stroke:#cfd5dc;stroke-width:2}
+      .flow{stroke:#30363d;stroke-width:3;fill:none;marker-end:url(#arrow)}.done{stroke:#2f9b65;stroke-width:3;fill:none;marker-end:url(#greenArrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="-28" r="17" fill="#17191c"/>
+      <path d="M-22,-49 C-30,-56 -25,-68 -15,-69 C-12,-82 1,-84 6,-74 C17,-81 29,-73 26,-61 C36,-57 34,-46 25,-43 H-24 C-34,-45 -34,-55 -22,-49 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <rect x="-27" y="-8" width="54" height="68" rx="18" fill="#17191c"/>
+      <rect x="-13" y="1" width="26" height="54" rx="6" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="ticket">
+      <path d="M0 0 H74 V94 H0 V0 M12 18 H62 M12 35 H55 M12 52 H62 M12 69 H48" fill="#f3b94f" stroke="#17191c" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="58" cy="79" r="8" fill="#fff" stroke="#17191c" stroke-width="2"/>
+    </g>
+    <g id="plate">
+      <ellipse cx="0" cy="16" rx="50" ry="17" fill="#dfe3e8" stroke="#17191c" stroke-width="2"/>
+      <path d="M-34 12 C-28 -22 28 -22 34 12 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <circle cx="0" cy="-18" r="5" fill="#2f9b65"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="60" y="82" class="t title">Sequential | 한 단계씩 완성도를 이어가는 주방</text>
+  <text x="62" y="118" class="t subtitle">앞 Agent의 출력이 다음 Agent의 입력이 되는 고정 순서 파이프라인</text>
+
+  <rect x="60" y="150" width="950" height="630" rx="22" class="card"/>
+  <rect x="60" y="150" width="12" height="630" rx="6" fill="#4b79d8"/>
+  <text x="92" y="194" class="t card-title">주문표가 조사 → 분석 → 작성 → 검토 조리대를 통과한다</text>
+  <text x="92" y="225" class="t minor muted">각 파트는 직전 파트가 내놓은 결과를 재료로 받아 자기 단계만 책임진다.</text>
+
+  <g transform="translate(95 334)"><use href="#ticket"/></g>
+  <text x="132" y="459" text-anchor="middle" class="t node-title">입력</text>
+  <text x="132" y="485" text-anchor="middle" class="t minor muted">공동 주문</text>
+
+  <rect x="198" y="270" width="130" height="300" rx="18" class="node"/>
+  <rect x="198" y="270" width="130" height="8" rx="4" fill="#4b79d8"/>
+  <text x="263" y="312" text-anchor="middle" class="t node-title">1 조사</text>
+  <g transform="translate(263 410)" style="--apron:#4b79d8"><use href="#chef"/></g>
+  <rect x="220" y="489" width="86" height="36" rx="9" fill="#eaf0ff"/>
+  <text x="263" y="513" text-anchor="middle" class="t minor">근거 수집</text>
+  <text x="263" y="550" text-anchor="middle" class="t minor muted">조사 Agent</text>
+
+  <rect x="362" y="270" width="130" height="300" rx="18" class="node"/>
+  <rect x="362" y="270" width="130" height="8" rx="4" fill="#4b79d8"/>
+  <text x="427" y="312" text-anchor="middle" class="t node-title">2 분석</text>
+  <g transform="translate(427 410)" style="--apron:#4b79d8"><use href="#chef"/></g>
+  <rect x="384" y="489" width="86" height="36" rx="9" fill="#eaf0ff"/>
+  <text x="427" y="513" text-anchor="middle" class="t minor">의미 정리</text>
+  <text x="427" y="550" text-anchor="middle" class="t minor muted">분석 Agent</text>
+
+  <rect x="526" y="270" width="130" height="300" rx="18" class="node"/>
+  <rect x="526" y="270" width="130" height="8" rx="4" fill="#ef6668"/>
+  <text x="591" y="312" text-anchor="middle" class="t node-title">3 작성</text>
+  <g transform="translate(591 410)" style="--apron:#ef6668"><use href="#chef"/></g>
+  <rect x="548" y="489" width="86" height="36" rx="9" fill="#fdecec"/>
+  <text x="591" y="513" text-anchor="middle" class="t minor">초안 조리</text>
+  <text x="591" y="550" text-anchor="middle" class="t minor muted">작성 Agent</text>
+
+  <rect x="690" y="270" width="130" height="300" rx="18" class="node"/>
+  <rect x="690" y="270" width="130" height="8" rx="4" fill="#9a66d3"/>
+  <text x="755" y="312" text-anchor="middle" class="t node-title">4 검토</text>
+  <g transform="translate(755 410)" style="--apron:#9a66d3"><use href="#chef"/></g>
+  <rect x="712" y="489" width="86" height="36" rx="9" fill="#f3ecfb"/>
+  <text x="755" y="513" text-anchor="middle" class="t minor">기준 확인</text>
+  <text x="755" y="550" text-anchor="middle" class="t minor muted">검토 Agent</text>
+
+  <g transform="translate(920 385)"><use href="#plate"/></g>
+  <text x="920" y="459" text-anchor="middle" class="t node-title" fill="#2f9b65">최종 결과</text>
+  <text x="920" y="485" text-anchor="middle" class="t minor muted">승인된 접시</text>
+
+  <path d="M176 400 H194" class="flow"/>
+  <path d="M328 420 H358" class="flow"/>
+  <path d="M492 420 H522" class="flow"/>
+  <path d="M656 420 H686" class="flow"/>
+  <path d="M820 420 H856" class="done"/>
+  <rect x="259" y="616" width="552" height="56" rx="14" fill="#f7f8fa" stroke="#dfe3e8" stroke-width="2"/>
+  <text x="535" y="650" text-anchor="middle" class="t body">실행 순서와 책임을 단계별로 추적하기 쉽다</text>
+
+  <rect x="1040" y="150" width="500" height="630" rx="22" class="card"/>
+  <text x="1072" y="194" class="t card-title">패턴 설명</text>
+
+  <rect x="1072" y="218" width="436" height="95" rx="14" fill="#fff8e8" stroke="#f3b94f" stroke-width="2"/>
+  <text x="1092" y="246" class="t minor" font-weight="800" fill="#8a5a00">적합한 업무</text>
+  <text x="1092" y="282" class="t body">문서 작성 · 번역 · 데이터 처리</text>
+
+  <rect x="1072" y="331" width="436" height="135" rx="14" fill="#eef4ff" stroke="#4b79d8" stroke-width="2"/>
+  <text x="1092" y="359" class="t minor" font-weight="800" fill="#2858b5">Agent 역할</text>
+  <text x="1092" y="395" class="t body">조사 → 분석 → 작성 → 검토</text>
+  <text x="1092" y="428" class="t body">직전 결과를 다음 단계 입력으로 전달</text>
+
+  <rect x="1072" y="484" width="436" height="90" rx="14" fill="#eaf7f0" stroke="#2f9b65" stroke-width="2"/>
+  <text x="1092" y="512" class="t minor" font-weight="800" fill="#1f744b">완료 조건</text>
+  <text x="1092" y="548" class="t body">검토 승인 후 최종 결과 반환</text>
+
+  <rect x="1072" y="592" width="436" height="130" rx="14" fill="#fdf0f0" stroke="#ef6668" stroke-width="2"/>
+  <text x="1092" y="620" class="t minor" font-weight="800" fill="#b63c41">주의점</text>
+  <text x="1092" y="656" class="t body">오류 전파 · 단계별 지연 누적</text>
+  <text x="1092" y="689" class="t body">중간 컨텍스트 전달 범위를 정해야 함</text>
+
+  <rect x="60" y="814" width="1480" height="38" rx="10" fill="#17191c"/>
+  <text x="92" y="840" class="t body white">핵심: 단계 의존성이 높고 실행 순서가 고정된 업무에 가장 예측 가능한 패턴</text>
+</svg>

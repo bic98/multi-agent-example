@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/agent-manifest.schema.json",
+  "name": "experience_spatial_agent",
+  "description": "관람객 동선·장면·공간·조명을 하나의 경험으로 설계",
+  "when_to_use": ["공간 경험 설계", "관람 동선 검토", "장면 위치 배치"],
+  "inputs": ["project_context", "plan_refs", "site_photos", "audience", "safety_constraints"],
+  "outputs": ["visitor_journey", "zoning", "scene_location_matrix", "spatial_constraints"],
+  "handoff_to": ["media_content_agent", "interactive_ai_agent", "av_system_integration_agent", "integration_qa_agent"],
+  "side_effect_policy": "read_only",
+  "completion_criteria": ["장면과 위치 ID가 연결됨", "안전·접근성 미확정 항목이 표시됨"],
+  "max_attempts": 2
+}

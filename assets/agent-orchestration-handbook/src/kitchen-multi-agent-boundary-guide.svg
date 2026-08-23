@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="boundary-title boundary-desc">
+  <title id="boundary-title">이것도 Multi-agent인가?</title>
+  <desc id="boundary-desc">단일 Agent와 여러 Tool, 여러 모델 독립 호출, Agent 계약 없는 결정적 Workflow, 실제 Multi-agent를 네 개의 같은 크기 카드로 비교한다.</desc>
+
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:44px;font-weight:800;letter-spacing:-.6px}.subtitle{font-size:22px;fill:#667085}
+      .card-title{font-size:26px;font-weight:800}.body{font-size:20px}.small{font-size:16px}.muted{fill:#667085}
+      .center{text-anchor:middle;dominant-baseline:middle}.white{fill:#fff}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}
+      .flow{fill:none;stroke:#30363d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+      .return{fill:none;stroke:#2f9b65;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#green-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L13 7 L1 13 Z" fill="#30363d"/>
+    </marker>
+    <marker id="green-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L13 7 L1 13 Z" fill="#2f9b65"/>
+    </marker>
+    <g id="chef-symbol">
+      <circle cx="0" cy="0" r="15" fill="#17191c"/>
+      <path d="M-20,-20 C-28,-28 -21,-37 -13,-36 C-10,-47 2,-48 7,-40 C16,-45 27,-38 24,-29 C33,-24 29,-16 20,-15 H-20 C-30,-16 -30,-25 -20,-20 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <rect x="-23" y="21" width="46" height="55" rx="15" fill="#17191c"/>
+      <rect x="-11" y="27" width="22" height="44" rx="6" fill="var(--apron,#4b79d8)"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fff"/>
+
+  <!-- background containers -->
+  <g id="backgrounds">
+    <rect id="header-band" x="60" y="48" width="1490" height="88" fill="#fff" data-text-container="true"/>
+
+    <rect id="single-card" x="60" y="160" width="350" height="490" rx="22" class="card" data-text-container="true"/>
+    <rect x="60" y="160" width="350" height="9" rx="5" fill="#4b79d8"/>
+    <rect id="single-verdict" x="268" y="178" width="118" height="34" rx="17" fill="#fdecec" data-text-container="true"/>
+
+    <rect id="samples-card" x="440" y="160" width="350" height="490" rx="22" class="card" data-text-container="true"/>
+    <rect x="440" y="160" width="350" height="9" rx="5" fill="#9a66d3"/>
+    <rect id="samples-verdict" x="648" y="178" width="118" height="34" rx="17" fill="#fdecec" data-text-container="true"/>
+
+    <rect id="workflow-card" x="820" y="160" width="350" height="490" rx="22" class="card" data-text-container="true"/>
+    <rect x="820" y="160" width="350" height="9" rx="5" fill="#f3b94f"/>
+    <rect id="workflow-verdict" x="1028" y="178" width="118" height="34" rx="17" fill="#fdecec" data-text-container="true"/>
+
+    <rect id="multi-card" x="1200" y="160" width="350" height="490" rx="22" class="card" data-text-container="true"/>
+    <rect x="1200" y="160" width="350" height="9" rx="5" fill="#2f9b65"/>
+    <rect id="multi-verdict" x="1408" y="178" width="118" height="34" rx="17" fill="#e8f7ef" data-text-container="true"/>
+
+    <rect id="counterexample-band" x="60" y="680" width="1490" height="105" rx="20" fill="#f7f8fa" stroke="#dfe3e8" stroke-width="2" data-text-container="true"/>
+    <rect id="same-model-pill" x="550" y="699" width="455" height="54" rx="14" fill="#eaf0ff" data-text-container="true"/>
+    <rect id="manager-optional-pill" x="1025" y="699" width="495" height="54" rx="14" fill="#e8f7ef" data-text-container="true"/>
+
+    <rect id="footer-band" x="60" y="810" width="1490" height="42" rx="11" fill="#17191c" data-text-container="true"/>
+  </g>
+
+  <!-- semantic connectors -->
+  <g id="connectors">
+    <path id="single-agent-to-tools" d="M184 353 H250" class="flow" data-connector-from="single-agent-node" data-connector-to="single-tools-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+
+    <path id="prompt-to-model-1" d="M552 340 H575 V311 H646" class="flow" data-connector-from="sample-prompt" data-connector-to="sample-model-1" data-min-run-in="24" data-connector-min-run-in="24"/>
+    <path id="prompt-to-model-2" d="M552 350 H590 V354 H646" class="flow" data-connector-from="sample-prompt" data-connector-to="sample-model-2" data-min-run-in="24" data-connector-min-run-in="24"/>
+    <path id="prompt-to-model-3" d="M552 360 H575 V397 H646" class="flow" data-connector-from="sample-prompt" data-connector-to="sample-model-3" data-min-run-in="24" data-connector-min-run-in="24"/>
+
+    <path id="workflow-input-to-rule" d="M920 353 H952" class="flow" data-connector-from="workflow-input" data-connector-to="workflow-rule" data-min-run-in="24" data-connector-min-run-in="24"/>
+    <path id="workflow-rule-to-output" d="M1038 353 H1070" class="flow" data-connector-from="workflow-rule" data-connector-to="workflow-output" data-min-run-in="24" data-connector-min-run-in="24"/>
+
+    <path id="agent-a-to-b" d="M1322 318 H1428" class="flow" data-connector-from="multi-agent-a" data-connector-to="multi-agent-b" data-min-run-in="24" data-connector-min-run-in="24"/>
+    <path id="agent-b-to-a" d="M1428 360 H1322" class="return" data-connector-from="multi-agent-b" data-connector-to="multi-agent-a" data-min-run-in="24" data-connector-min-run-in="24"/>
+  </g>
+
+  <!-- diagram nodes -->
+  <g id="nodes">
+    <rect id="single-agent-node" x="88" y="294" width="92" height="118" rx="16" fill="#f7f8fa" stroke="#4b79d8" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <g transform="translate(134 331) scale(.62)" style="--apron:#4b79d8"><use href="#chef-symbol" xlink:href="#chef-symbol"/></g>
+    <rect id="single-tools-node" x="254" y="294" width="128" height="124" rx="16" fill="#f7f8fa" stroke="#4b79d8" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <rect id="single-tool-search" x="266" y="306" width="104" height="26" rx="8" fill="#eaf0ff" data-text-container="true"/>
+    <rect id="single-tool-file" x="266" y="337" width="104" height="26" rx="8" fill="#eaf0ff" data-text-container="true"/>
+    <rect id="single-tool-db" x="266" y="368" width="104" height="26" rx="8" fill="#eaf0ff" data-text-container="true"/>
+
+    <rect id="sample-prompt" x="468" y="318" width="80" height="64" rx="14" fill="#fff3d8" stroke="#e8a302" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <rect id="sample-model-1" x="650" y="294" width="86" height="34" rx="12" fill="#eaf0ff" stroke="#4b79d8" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <rect id="sample-model-2" x="650" y="337" width="86" height="34" rx="12" fill="#f3ecfb" stroke="#9a66d3" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <rect id="sample-model-3" x="650" y="380" width="86" height="34" rx="12" fill="#fdecec" stroke="#ef6668" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+
+    <rect id="workflow-input" x="846" y="324" width="70" height="58" rx="12" fill="#fff3d8" stroke="#e8a302" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <rect id="workflow-rule" x="956" y="324" width="78" height="58" rx="12" fill="#f7f8fa" stroke="#667085" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <rect id="workflow-output" x="1074" y="324" width="70" height="58" rx="12" fill="#fff3d8" stroke="#e8a302" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+
+    <rect id="multi-agent-a" x="1228" y="286" width="90" height="100" rx="16" fill="#eaf0ff" stroke="#4b79d8" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <g transform="translate(1273 315) scale(.53)" style="--apron:#4b79d8"><use href="#chef-symbol" xlink:href="#chef-symbol"/></g>
+    <rect id="multi-agent-b" x="1432" y="286" width="90" height="100" rx="16" fill="#f3ecfb" stroke="#9a66d3" stroke-width="2" data-text-container="true" data-connector-node="true" data-avoid-connectors="true"/>
+    <g transform="translate(1477 315) scale(.53)" style="--apron:#9a66d3"><use href="#chef-symbol" xlink:href="#chef-symbol"/></g>
+    <rect id="multi-protocol" x="1265" y="397" width="220" height="32" rx="10" fill="#e8f7ef" data-text-container="true" data-avoid-connectors="true"/>
+  </g>
+
+  <!-- labels -->
+  <g id="labels">
+    <text x="60" y="92" class="t title" data-fit-in="header-band" data-fit-padding="0">이것도 Multi-agent인가? — Agent · Tool · 모델 호출 · Workflow의 경계</text>
+    <text x="62" y="127" class="t subtitle" data-fit-in="header-band" data-fit-padding="0">호출 수가 아니라 독립 Agent 계약과 협업·종료 규칙으로 판정합니다.</text>
+
+    <text x="327" y="195" class="t small center" fill="#c4474a" data-center-in="single-verdict" data-fit-in="single-verdict" data-fit-padding="6">아님</text>
+    <text x="84" y="237" class="t card-title" data-fit-in="single-card" data-fit-padding="24">단일 Agent + 여러 Tool</text>
+    <text x="84" y="268" class="t body muted" data-fit-in="single-card" data-fit-padding="24">Tool은 기능일 뿐</text>
+    <text x="134" y="400" class="t small center" data-fit-in="single-agent-node" data-fit-padding="4">Agent 1</text>
+    <text x="318" y="319" class="t small center" data-center-in="single-tool-search" data-fit-in="single-tool-search" data-fit-padding="3">검색</text>
+    <text x="318" y="350" class="t small center" data-center-in="single-tool-file" data-fit-in="single-tool-file" data-fit-padding="3">파일</text>
+    <text x="318" y="381" class="t small center" data-center-in="single-tool-db" data-fit-in="single-tool-db" data-fit-padding="3">DB</text>
+    <text x="318" y="403" class="t small center" data-fit-in="single-tools-node" data-fit-padding="4">TOOLS</text>
+    <text x="84" y="470" class="t body" data-fit-in="single-card" data-fit-padding="24">소유자 수 · 1명</text>
+    <text x="84" y="508" class="t body" data-fit-in="single-card" data-fit-padding="24">독립 계약 · 없음</text>
+    <text x="84" y="546" class="t body" data-fit-in="single-card" data-fit-padding="24">상호작용 · Tool 호출</text>
+    <text x="84" y="584" class="t body" data-fit-in="single-card" data-fit-padding="24">통합/종료 · 한 Agent가 결정</text>
+    <text x="84" y="618" class="t small muted" data-fit-in="single-card" data-fit-padding="24">Tool 수를 Agent 수로 세지 않음</text>
+
+    <text x="707" y="195" class="t small center" fill="#c4474a" data-center-in="samples-verdict" data-fit-in="samples-verdict" data-fit-padding="6">아님</text>
+    <text x="464" y="237" class="t card-title" data-fit-in="samples-card" data-fit-padding="24">여러 모델 독립 호출</text>
+    <text x="464" y="268" class="t body muted" data-fit-in="samples-card" data-fit-padding="24">호출 수 ≠ Agent 수</text>
+    <text x="508" y="350" class="t small center" data-center-in="sample-prompt" data-fit-in="sample-prompt" data-fit-padding="6">Prompt</text>
+    <text x="693" y="311" class="t small center" data-center-in="sample-model-1" data-fit-in="sample-model-1" data-fit-padding="4">M1</text>
+    <text x="693" y="354" class="t small center" data-center-in="sample-model-2" data-fit-in="sample-model-2" data-fit-padding="4">M2</text>
+    <text x="693" y="397" class="t small center" data-center-in="sample-model-3" data-fit-in="sample-model-3" data-fit-padding="4">M3</text>
+    <text x="464" y="470" class="t body" data-fit-in="samples-card" data-fit-padding="24">소유자 수 · 없음 (샘플)</text>
+    <text x="464" y="508" class="t body" data-fit-in="samples-card" data-fit-padding="24">독립 계약 · 없음</text>
+    <text x="464" y="546" class="t body" data-fit-in="samples-card" data-fit-padding="24">상호작용 · 서로 보지 않음</text>
+    <text x="464" y="584" class="t body" data-fit-in="samples-card" data-fit-padding="24">통합/종료 · 사람·단순 집계</text>
+    <text x="464" y="618" class="t small muted" data-fit-in="samples-card" data-fit-padding="24">다른 모델이어도 자동 성립 아님</text>
+
+    <text x="1087" y="195" class="t small center" fill="#c4474a" data-center-in="workflow-verdict" data-fit-in="workflow-verdict" data-fit-padding="6">아님</text>
+    <text x="844" y="237" class="t card-title" data-fit-in="workflow-card" data-fit-padding="24">계약 없는 결정적 Workflow</text>
+    <text x="844" y="268" class="t body muted" data-fit-in="workflow-card" data-fit-padding="24">노드 수 ≠ Agent 수</text>
+    <text x="881" y="353" class="t small center" data-center-in="workflow-input" data-fit-in="workflow-input" data-fit-padding="6">입력</text>
+    <text x="995" y="353" class="t small center" data-center-in="workflow-rule" data-fit-in="workflow-rule" data-fit-padding="6">규칙</text>
+    <text x="1109" y="353" class="t small center" data-center-in="workflow-output" data-fit-in="workflow-output" data-fit-padding="6">출력</text>
+    <text x="844" y="470" class="t body" data-fit-in="workflow-card" data-fit-padding="24">소유자 수 · 코드가 제어</text>
+    <text x="844" y="508" class="t body" data-fit-in="workflow-card" data-fit-padding="24">독립 계약 · 함수·노드 수준</text>
+    <text x="844" y="546" class="t body" data-fit-in="workflow-card" data-fit-padding="24">상호작용 · 고정 데이터 전달</text>
+    <text x="844" y="584" class="t body" data-fit-in="workflow-card" data-fit-padding="24">통합/종료 · 코드 규칙</text>
+    <text x="844" y="618" class="t small muted" data-fit-in="workflow-card" data-fit-padding="24">Agent 정체성이 없으면 일반 Workflow</text>
+
+    <text x="1467" y="195" class="t small center" fill="#24774d" data-center-in="multi-verdict" data-fit-in="multi-verdict" data-fit-padding="6">성립</text>
+    <text x="1224" y="237" class="t card-title" data-fit-in="multi-card" data-fit-padding="24">실제 Multi-agent</text>
+    <text x="1224" y="268" class="t body muted" data-fit-in="multi-card" data-fit-padding="24">계약 + Protocol + 종료</text>
+    <text x="1273" y="374" class="t small center" data-fit-in="multi-agent-a" data-fit-padding="4">Agent A</text>
+    <text x="1477" y="374" class="t small center" data-fit-in="multi-agent-b" data-fit-padding="4">Agent B</text>
+    <text x="1375" y="413" class="t small center" fill="#24774d" data-center-in="multi-protocol" data-fit-in="multi-protocol" data-fit-padding="6">메시지 · Handoff · 공유 산출물</text>
+    <text x="1224" y="470" class="t body" data-fit-in="multi-card" data-fit-padding="24">소유자 수 · 2개 이상</text>
+    <text x="1224" y="508" class="t body" data-fit-in="multi-card" data-fit-padding="24">독립 계약 · 역할·상태·권한</text>
+    <text x="1224" y="546" class="t body" data-fit-in="multi-card" data-fit-padding="24">상호작용 · 메시지·Handoff</text>
+    <text x="1224" y="584" class="t body" data-fit-in="multi-card" data-fit-padding="24">통합/종료 · 명시적 규칙</text>
+    <text x="1224" y="618" class="t small" fill="#24774d" data-fit-in="multi-card" data-fit-padding="24">공유 목표와 실행 경계가 분명함</text>
+
+    <text x="84" y="721" class="t card-title" data-fit-in="counterexample-band" data-fit-padding="16">헷갈리는 반례</text>
+    <text x="84" y="749" class="t body muted" data-fit-in="counterexample-band" data-fit-padding="16">모델 종류와 Agent 수는 같은 개념이 아닙니다.</text>
+    <text x="777.5" y="726" class="t body center" fill="#2858b5" data-center-in="same-model-pill" data-fit-in="same-model-pill" data-fit-padding="10">같은 모델도 계약이 분리되면 여러 Agent 가능</text>
+    <text x="1272.5" y="726" class="t body center" fill="#24774d" data-center-in="manager-optional-pill" data-fit-in="manager-optional-pill" data-fit-padding="10">중앙 Manager는 선택 사항 · 코드·Handoff도 조정 가능</text>
+
+    <text x="88" y="838" class="t body white" data-fit-in="footer-band" data-fit-padding="8">핵심: Tool 수·모델 호출 수가 아니라 독립 Agent 계약과 상호작용·통합·종료 규칙을 셉니다.</text>
+  </g>
+</svg>

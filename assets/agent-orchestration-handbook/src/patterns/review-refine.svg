@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:40px;font-weight:800}.sub{font-size:20px;fill:#667085}.h{font-size:30px;font-weight:800}.sh{font-size:20px;font-weight:800}.body{font-size:20px}.small{font-size:16px}.muted{fill:#667085}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.line{stroke:#30363d;stroke-width:3;fill:none;marker-end:url(#arrow)}.return{stroke:#2f9b65;stroke-width:3;fill:none;marker-end:url(#green-arrow)}.retry{stroke:#ef6668;stroke-width:3;fill:none;marker-end:url(#coral-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <marker id="coral-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#ef6668"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="0" r="15" fill="#17191c"/>
+      <path d="M-20,-20 C-28,-28 -21,-37 -13,-36 C-10,-47 2,-48 7,-40 C16,-45 27,-38 24,-29 C33,-24 29,-16 20,-15 H-20 C-30,-16 -30,-25 -20,-20 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <rect x="-23" y="21" width="46" height="55" rx="15" fill="#17191c"/>
+      <rect x="-11" y="27" width="22" height="44" rx="6" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="person">
+      <circle cx="0" cy="0" r="15" fill="#17191c"/>
+      <rect x="-22" y="22" width="44" height="52" rx="17" fill="#17191c"/>
+      <rect x="-10" y="29" width="20" height="38" rx="5" fill="#9a66d3"/>
+    </g>
+    <g id="plate">
+      <ellipse cx="0" cy="0" rx="36" ry="10" fill="#dfe3e8"/>
+      <ellipse cx="0" cy="-7" rx="27" ry="8" fill="#fff" stroke="var(--dish,#ef6668)" stroke-width="2"/>
+      <path d="M-15,-8 Q0,-26 15,-8" fill="var(--dish-fill,#fdecec)" stroke="var(--dish,#ef6668)" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="60" y="82" class="t title">Review–Refine — 요리하고, 시식하고, 기준을 넘을 때까지 고치는 루프</text>
+  <text x="60" y="116" class="t sub">생성 Agent와 검토 Agent를 분리하고, 실패 시 수정 피드백을 되돌리되 반복 한도에서는 사용자가 판단한다.</text>
+
+  <rect x="60" y="150" width="950" height="630" rx="22" fill="#fbfcfd" stroke="#dfe3e8" stroke-width="2"/>
+  <rect x="60" y="150" width="12" height="630" rx="6" fill="#2f9b65"/>
+  <text x="92" y="184" class="t small muted">초안 생성 → 독립 검토 → 통과 또는 피드백 · 한도 도달 시 사용자 검토</text>
+
+  <rect x="90" y="215" width="140" height="70" rx="12" fill="#fff3d8" stroke="#e8a302" stroke-width="2"/>
+  <text x="160" y="244" text-anchor="middle" class="t sh">요구사항</text>
+  <text x="160" y="269" text-anchor="middle" class="t small muted">기준표 · 테스트</text>
+  <path d="M230 250 H266" class="line"/>
+
+  <g transform="translate(335 239)" style="--apron:#4b79d8"><use href="#chef"/></g>
+  <text x="335" y="337" text-anchor="middle" class="t sh">생성 Agent</text>
+  <text x="335" y="358" text-anchor="middle" class="t small muted">초안 제작</text>
+  <path d="M400 252 H436" class="line"/>
+
+  <rect id="draft-card" data-text-container="true" x="440" y="220" width="140" height="76" rx="13" fill="#fdecec" stroke="#ef6668" stroke-width="2"/>
+  <g transform="translate(475 265) scale(.65)" style="--dish:#ef6668;--dish-fill:#fff"><use href="#plate"/></g>
+  <text x="520" y="248" class="t sh" data-fit-in="draft-card" data-fit-padding="8">초안</text>
+  <text x="520" y="274" class="t small muted" data-fit-in="draft-card" data-fit-padding="8">v1…vn</text>
+  <path d="M580 252 H606" class="line"/>
+
+  <g transform="translate(675 239)" style="--apron:#9a66d3"><use href="#chef"/></g>
+  <text x="675" y="337" text-anchor="middle" class="t sh">검토 Agent</text>
+  <text x="675" y="358" text-anchor="middle" class="t small muted">기준표로 시식</text>
+  <path d="M740 252 H786" class="line"/>
+
+  <polygon id="quality-gate" data-text-container="true" points="870,220 950,275 870,330 790,275" fill="#fff" stroke="#2f9b65" stroke-width="2.5"/>
+  <text x="870" y="270" text-anchor="middle" class="t sh" data-fit-in="quality-gate" data-fit-padding="12">품질 기준</text>
+  <text x="870" y="294" text-anchor="middle" class="t small muted" data-fit-in="quality-gate" data-fit-padding="12">충족?</text>
+
+  <path d="M920 314 V585 H890 V611" class="return"/>
+  <rect id="quality-yes-caption" data-text-container="true" x="927" y="366" width="42" height="26" rx="7" fill="#e8f7ef"/>
+  <text x="948" y="379" class="t small center" fill="#2f9b65" data-center-in="quality-yes-caption" data-fit-in="quality-yes-caption" data-fit-padding="3">예</text>
+
+  <path d="M820 314 V412 H690 V426" class="retry"/>
+  <rect id="quality-no-caption" data-text-container="true" x="734" y="373" width="58" height="26" rx="7" fill="#fdecec"/>
+  <text x="763" y="386" class="t small center" fill="#c4474a" data-center-in="quality-no-caption" data-fit-in="quality-no-caption" data-fit-padding="3">아니오</text>
+
+  <polygon id="iteration-gate" data-text-container="true" points="690,430 770,485 690,540 610,485" fill="#fff" stroke="#ef6668" stroke-width="2.5"/>
+  <text x="690" y="480" text-anchor="middle" class="t sh" data-fit-in="iteration-gate" data-fit-padding="12">반복 한도</text>
+  <text x="690" y="504" text-anchor="middle" class="t small muted" data-fit-in="iteration-gate" data-fit-padding="12">도달?</text>
+
+  <path d="M610 485 H608 V500 H504" class="retry"/>
+  <rect id="limit-no-caption" data-text-container="true" x="530" y="451" width="76" height="26" rx="7" fill="#fdecec"/>
+  <text x="568" y="464" class="t small center" fill="#c4474a" data-center-in="limit-no-caption" data-fit-in="limit-no-caption" data-fit-padding="3">아니오</text>
+  <rect id="feedback-card" data-text-container="true" x="330" y="470" width="170" height="80" rx="13" fill="#fdecec" stroke="#ef6668" stroke-width="2"/>
+  <text x="415" y="503" text-anchor="middle" class="t sh" data-fit-in="feedback-card" data-fit-padding="12">수정 피드백</text>
+  <text x="415" y="530" text-anchor="middle" class="t small muted" data-fit-in="feedback-card" data-fit-padding="12">실패 기준 · 수정 지시</text>
+  <path d="M415 470 V402 H285 V364" class="retry"/>
+
+  <path d="M690 540 V611" class="line"/>
+  <rect id="limit-yes-caption" data-text-container="true" x="702" y="565" width="42" height="26" rx="7" fill="#f7f8fa"/>
+  <text x="723" y="578" class="t small center" data-center-in="limit-yes-caption" data-fit-in="limit-yes-caption" data-fit-padding="3">예</text>
+  <rect id="human-review-card" data-text-container="true" x="555" y="615" width="220" height="100" rx="14" fill="#f3ecfb" stroke="#9a66d3" stroke-width="2"/>
+  <g transform="translate(590 658) scale(.55)"><use href="#person"/></g>
+  <text x="625" y="651" class="t sh" data-fit-in="human-review-card" data-fit-padding="12">사용자 검토</text>
+  <text x="625" y="680" class="t small muted" data-fit-in="human-review-card" data-fit-padding="12">승인 또는 보완 결정</text>
+  <path d="M775 665 H796" class="return"/>
+
+  <rect id="final-output-card" data-text-container="true" x="800" y="615" width="180" height="100" rx="14" fill="#e8f7ef" stroke="#2f9b65" stroke-width="2"/>
+  <g transform="translate(835 665) scale(.85)" style="--dish:#2f9b65;--dish-fill:#e8f7ef"><use href="#plate"/></g>
+  <text x="870" y="651" class="t sh" data-fit-in="final-output-card" data-fit-padding="12">최종 결과</text>
+  <text x="870" y="680" class="t small muted" data-fit-in="final-output-card" data-fit-padding="12">통과·승인본</text>
+
+  <rect x="1040" y="150" width="500" height="630" rx="22" class="card"/>
+  <rect x="1070" y="178" width="214" height="30" rx="8" fill="#e8f7ef"/>
+  <text x="1177" y="199" text-anchor="middle" class="t small" fill="#24774d">확장 설계 패턴 · 품질 반복 정책</text>
+  <text x="1070" y="246" class="t h">Review–Refine</text>
+  <text x="1070" y="272" class="t body muted">생성과 평가를 분리해 기준을 넘을 때까지 개선한다.</text>
+
+  <rect x="1070" y="280" width="440" height="100" rx="14" fill="#fffaf0"/>
+  <text x="1092" y="311" class="t sh">적합한 업무</text>
+  <text x="1092" y="340" class="t body">정확성 · 규정 준수 · 문체 품질이 중요한 일</text>
+  <text x="1092" y="366" class="t body">명시적 평가 기준이나 자동 테스트가 있는 일</text>
+
+  <rect x="1070" y="402" width="440" height="116" rx="14" fill="#f7f8fa"/>
+  <text x="1092" y="433" class="t sh">Agent 역할</text>
+  <text x="1092" y="462" class="t body">생성 Agent: 초안 작성 · 피드백 반영</text>
+  <text x="1092" y="490" class="t body">검토 Agent: 독립 기준 평가 · 수정 근거 반환</text>
+
+  <rect x="1070" y="540" width="440" height="84" rx="14" fill="#e8f7ef"/>
+  <text x="1092" y="571" class="t sh">완료 조건</text>
+  <text x="1092" y="601" class="t body">품질 기준 통과 또는 반복 한도 뒤 사용자 승인</text>
+
+  <rect x="1070" y="646" width="440" height="104" rx="14" fill="#fdecec"/>
+  <text x="1092" y="677" class="t sh">주의점</text>
+  <text x="1092" y="706" class="t body">승인 기준 · 최대 반복 · 비용 한도를 먼저 고정</text>
+  <text x="1092" y="734" class="t body">생성과 검토의 역할·평가 기준을 분리</text>
+
+  <rect x="60" y="814" width="1480" height="38" rx="10" fill="#17191c"/>
+  <text x="94" y="840" class="t body white">핵심: Review–Refine은 독립 패턴이면서 Group Chat·Sequential·Hierarchical 내부에 넣을 수 있는 품질 정책이다.</text>
+</svg>

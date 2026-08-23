@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:40px;font-weight:800}.subtitle{font-size:21px;fill:#667085}
+      .panel-title{font-size:26px;font-weight:800}.stage{font-size:16px;font-weight:700;fill:#667085;letter-spacing:.4px}
+      .node-title{font-size:18px;font-weight:800}.node-sub{font-size:16px;fill:#667085}
+      .section-title{font-size:20px;font-weight:800}.section-body{font-size:20px}
+      .footer{font-size:18px;font-weight:700;fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}
+      .card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.soft{fill:#f8fafc;stroke:#dfe3e8;stroke-width:2}
+      .flow{stroke:#2d333b;stroke-width:2.7;fill:none;marker-end:url(#arrow)}
+      .result{stroke:#2f9b65;stroke-width:2.7;fill:none;marker-end:url(#green-arrow)}
+      .retry{stroke:#ef6668;stroke-width:2.8;fill:none;marker-end:url(#coral-arrow)}
+      .muted-flow{stroke:#aeb6c1;stroke-width:2.4;stroke-dasharray:7 6;fill:none;marker-end:url(#gray-arrow)}
+      .readwrite{stroke:#4b79d8;stroke-width:2.5;fill:none;marker-start:url(#blue-start);marker-end:url(#blue-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2d333b"/></marker>
+    <marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <marker id="coral-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#ef6668"/></marker>
+    <marker id="gray-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#aeb6c1"/></marker>
+    <marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#4b79d8"/></marker>
+    <marker id="blue-start" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto"><path d="M9 0 L9 6 L0 3 z" fill="#4b79d8"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="-35" r="25" fill="#17191c"/>
+      <path d="M-32,-66 C-44,-75 -38,-92 -24,-94 C-20,-112 0,-116 8,-101 C25,-110 43,-98 39,-82 C52,-77 50,-60 37,-56 L-34,-56 C-47,-58 -48,-73 -32,-66 Z" fill="#fff" stroke="#17191c" stroke-width="3"/>
+      <rect x="-38" y="-5" width="76" height="92" rx="25" fill="#17191c"/>
+      <rect x="-19" y="8" width="38" height="74" rx="9" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="ticket">
+      <path d="M0 0 H112 V70 L101 64 L90 70 L79 64 L68 70 L57 64 L46 70 L35 64 L24 70 L13 64 L0 70 Z" fill="#fff4d6" stroke="#f3b94f" stroke-width="2"/>
+      <rect x="18" y="17" width="76" height="5" rx="2.5" fill="#f3b94f"/>
+      <rect x="18" y="32" width="60" height="5" rx="2.5" fill="#d89c2d"/>
+      <rect x="18" y="47" width="68" height="5" rx="2.5" fill="#d89c2d"/>
+    </g>
+    <g id="plate">
+      <ellipse cx="0" cy="0" rx="29" ry="10" fill="#e8edf3" stroke="#77808c" stroke-width="2"/>
+      <path d="M-19 -4 Q0 -20 19 -4" fill="#fff" stroke="#77808c" stroke-width="2"/>
+      <circle cx="0" cy="-20" r="3" fill="#ef6668"/>
+    </g>
+    <g id="check">
+      <circle cx="0" cy="0" r="14" fill="#dcf4e7" stroke="#2f9b65" stroke-width="2"/>
+      <path d="M-7 0 L-2 6 L8 -7" fill="none" stroke="#2f9b65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="60" y="82" class="t title">Mixture-of-Agents — 후보를 계층별로 정제하는 주방</text>
+  <text x="60" y="120" class="t subtitle">같은 주문을 여러 셰프가 독립 조리하고, 다음 계층이 모든 후보를 참고해 품질을 높인다.</text>
+  <rect x="60" y="150" width="950" height="630" rx="24" class="soft"/>
+
+  <text x="88" y="188" class="t stage">PROMPT → PROPOSE → SHARE ALL → REFINE → AGGREGATE</text>
+  <text x="106" y="235" class="t stage">같은 주문</text>
+  <g transform="translate(91 370)"><use href="#ticket"/></g>
+  <text x="147" y="466" text-anchor="middle" class="t node-title">Prompt</text>
+
+  <text x="228" y="222" class="t stage">1계층 · 후보 생성</text>
+  <rect id="moa-proposal-a" data-text-container="true" x="205" y="240" width="150" height="112" rx="16" fill="#eef3ff" stroke="#b9c9ee" stroke-width="2"/>
+  <g transform="translate(245 312) scale(.30)" style="--apron:#4b79d8"><use href="#chef"/></g>
+  <text x="283" y="283" class="t node-title" data-fit-in="moa-proposal-a" data-fit-padding="12">제안 A</text><text x="283" y="310" class="t node-sub" data-fit-in="moa-proposal-a" data-fit-padding="12">독립 후보</text>
+  <rect id="moa-proposal-b" data-text-container="true" x="205" y="385" width="150" height="112" rx="16" fill="#f4eefb" stroke="#d8c3ed" stroke-width="2"/>
+  <g transform="translate(245 457) scale(.30)" style="--apron:#9a66d3"><use href="#chef"/></g>
+  <text x="283" y="428" class="t node-title" data-fit-in="moa-proposal-b" data-fit-padding="12">제안 B</text><text x="283" y="455" class="t node-sub" data-fit-in="moa-proposal-b" data-fit-padding="12">독립 후보</text>
+  <rect id="moa-proposal-c" data-text-container="true" x="205" y="530" width="150" height="112" rx="16" fill="#fff0f0" stroke="#f2c2c3" stroke-width="2"/>
+  <g transform="translate(245 602) scale(.30)" style="--apron:#ef6668"><use href="#chef"/></g>
+  <text x="283" y="573" class="t node-title" data-fit-in="moa-proposal-c" data-fit-padding="12">제안 C</text><text x="283" y="600" class="t node-sub" data-fit-in="moa-proposal-c" data-fit-padding="12">독립 후보</text>
+
+  <path d="M203 405 C192 405 192 296 203 296" class="flow"/>
+  <path d="M203 405 H203" class="flow"/>
+  <path d="M203 405 C192 405 192 586 203 586" class="flow"/>
+
+  <rect x="390" y="300" width="135" height="285" rx="18" fill="#fff" stroke="#f3b94f" stroke-width="2.5"/>
+  <rect id="moa-layer1-header" data-text-container="true" x="390" y="300" width="135" height="45" rx="18" fill="#fff4d6"/><rect x="390" y="327" width="135" height="18" fill="#fff4d6"/>
+  <text x="457.5" y="322.5" class="t node-title center" data-center-in="moa-layer1-header" data-fit-in="moa-layer1-header" data-fit-padding="6">1계층 출력</text>
+  <g transform="translate(458 395)"><use href="#plate"/></g><g transform="translate(458 465)"><use href="#plate"/></g><g transform="translate(458 535)"><use href="#plate"/></g>
+  <text x="458" y="568" text-anchor="middle" class="t node-sub">모든 후보 공유</text>
+  <path d="M355 296 C372 296 372 395 390 395" class="flow"/><path d="M355 441 H390" class="flow"/><path d="M355 586 C372 586 372 535 390 535" class="flow"/>
+
+  <text x="556" y="252" class="t stage">2계층 · 전체 후보 참고</text>
+  <rect x="560" y="280" width="145" height="125" rx="16" fill="#eef3ff" stroke="#b9c9ee" stroke-width="2"/>
+  <g transform="translate(604 360) scale(.32)" style="--apron:#4b79d8"><use href="#chef"/></g><text x="652" y="326" class="t node-title">개선 A</text><text x="652" y="354" class="t node-sub">정제</text>
+  <rect x="560" y="475" width="145" height="125" rx="16" fill="#f4eefb" stroke="#d8c3ed" stroke-width="2"/>
+  <g transform="translate(604 555) scale(.32)" style="--apron:#9a66d3"><use href="#chef"/></g><text x="652" y="521" class="t node-title">개선 B</text><text x="652" y="549" class="t node-sub">정제</text>
+  <path d="M525 420 C543 420 542 343 560 343" class="flow"/><path d="M525 465 C543 465 542 538 560 538" class="flow"/>
+
+  <rect x="740" y="335" width="112" height="220" rx="18" fill="#fff" stroke="#4b79d8" stroke-width="2.5"/>
+  <text x="796" y="370" text-anchor="middle" class="t node-title">2계층 출력</text>
+  <g transform="translate(796 430)"><use href="#plate"/></g><g transform="translate(796 495)"><use href="#plate"/></g>
+  <text x="796" y="535" text-anchor="middle" class="t node-sub">정제 후보</text>
+  <path d="M705 343 C723 343 722 430 740 430" class="flow"/><path d="M705 538 C723 538 722 495 740 495" class="flow"/>
+
+  <rect x="875" y="305" width="105" height="220" rx="18" fill="#edf8f2" stroke="#79bd99" stroke-width="2.5"/>
+  <g transform="translate(928 410) scale(.38)" style="--apron:#2f9b65"><use href="#chef"/></g>
+  <text x="928" y="475" text-anchor="middle" class="t node-title">최종 집계</text><text x="928" y="500" text-anchor="middle" class="t node-sub">Aggregator</text>
+  <path d="M852 445 H875" class="result"/>
+  <rect x="870" y="575" width="115" height="76" rx="16" fill="#dcf4e7" stroke="#2f9b65" stroke-width="2"/>
+  <g transform="translate(928 607) scale(.72)"><use href="#plate"/></g><text x="928" y="641" text-anchor="middle" class="t node-title">최종 응답</text>
+  <path d="M928 525 V573" class="result"/>
+
+<rect x="1040" y="150" width="500" height="630" rx="24" class="card"/>
+<text x="1070" y="194" class="t panel-title">활용 설계</text>
+<text x="1508" y="192" text-anchor="end" class="t stage">USE · ROLE · DONE · RISK</text>
+<rect x="1070" y="220" width="440" height="112" rx="16" fill="#fff8e8"/>
+<rect x="1092" y="240" width="14" height="14" rx="4" fill="#f3b94f"/>
+<text x="1118" y="254" class="t section-title">적합한 업무</text>
+<text x="1092" y="287" class="t section-body">서로 다른 모델의 장점을 묶어</text>
+<text x="1092" y="313" class="t section-body">생성 품질·다양성을 높일 때</text>
+<rect x="1070" y="344" width="440" height="112" rx="16" fill="#eef3ff"/>
+<rect x="1092" y="364" width="14" height="14" rx="4" fill="#4b79d8"/>
+<text x="1118" y="378" class="t section-title">Agent 역할</text>
+<text x="1092" y="411" class="t section-body">제안 셰프 → 정제 셰프</text>
+<text x="1092" y="437" class="t section-body">집계 셰프가 최종 한 접시 선택</text>
+<rect x="1070" y="468" width="440" height="112" rx="16" fill="#edf8f2"/>
+<rect x="1092" y="488" width="14" height="14" rx="4" fill="#2f9b65"/>
+<text x="1118" y="502" class="t section-title">완료 조건</text>
+<text x="1092" y="535" class="t section-body">모든 계층 출력이 모이고</text>
+<text x="1092" y="561" class="t section-body">집계 기준을 통과한 최종 응답</text>
+<rect x="1070" y="592" width="440" height="158" rx="16" fill="#fff0f0"/>
+<rect x="1092" y="612" width="14" height="14" rx="4" fill="#ef6668"/>
+<text x="1118" y="626" class="t section-title">주의점</text>
+<text x="1092" y="659" class="t section-body">계층이 늘면 비용·지연이 급증</text>
+<text x="1092" y="685" class="t section-body">유사 모델은 같은 오류를 반복</text>
+<text x="1092" y="711" class="t section-body">집계 Agent 편향을 별도 점검</text>
+  <rect x="60" y="814" width="1480" height="38" rx="11" fill="#17191c"/>
+  <text x="88" y="840" class="t footer">핵심 흐름: 같은 Prompt → 다양한 후보 → 모든 출력 공유 → 계층 정제 → 최종 집계</text>
+</svg>

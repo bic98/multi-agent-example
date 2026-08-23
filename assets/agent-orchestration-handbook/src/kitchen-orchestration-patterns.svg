@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:42px;font-weight:800}.h{font-size:27px;font-weight:800}.b{font-size:19px}.s{font-size:16px}.muted{fill:#6b7280}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.node{fill:#f3f5f7;stroke:#8f99a5;stroke-width:2}.line{stroke:#30363d;stroke-width:2.5;fill:none;marker-end:url(#a)}.loop{stroke:#ef6668;stroke-width:2.5;fill:none;marker-end:url(#r)}
+    </style>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="r" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#ef6668"/></marker>
+    <g id="chefSmall">
+      <circle cx="0" cy="0" r="14" fill="#17191c"/>
+      <path d="M-18,-18 C-24,-24 -18,-33 -11,-32 C-8,-41 2,-42 6,-35 C14,-40 23,-34 21,-26 C29,-22 25,-14 18,-14 H-18 C-27,-15 -27,-23 -18,-18 Z" fill="#fff" stroke="#17191c" stroke-width="1.8"/>
+      <rect x="-21" y="19" width="42" height="48" rx="14" fill="#17191c"/>
+      <rect x="-10" y="24" width="20" height="39" rx="5" fill="var(--apron,#4b79d8)"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="60" y="82" class="t title">오케스트레이션 = 주방의 작업 동선을 어떻게 짜는가</text>
+  <text x="62" y="122" class="t b muted">Agent 수보다 중요한 것은 순서, 병렬성, 담당권, 공유 상태, 재계획, 종료 조건이다.</text>
+
+  <!-- Sequential -->
+  <g transform="translate(50 145)">
+    <rect width="350" height="305" rx="20" class="card"/><rect width="350" height="9" rx="5" fill="#4b79d8"/>
+    <text x="24" y="48" class="t h">1. 순차 처리</text><text x="24" y="76" class="t s muted">앞 단계 결과가 다음 단계 재료</text>
+    <rect id="seq-prep" x="28" y="118" width="72" height="54" rx="10" fill="#f3b94f"/><text x="64" y="145" class="t b center" data-center-in="seq-prep">손질</text>
+    <path d="M105 145 H137" class="line"/><rect id="seq-cook" x="143" y="118" width="72" height="54" rx="10" fill="#4b79d8"/><text x="179" y="145" class="t b white center" data-center-in="seq-cook">조리</text>
+    <path d="M220 145 H252" class="line"/><rect id="seq-review" x="258" y="118" width="66" height="54" rx="10" fill="#ef6668"/><text x="291" y="145" class="t b white center" data-center-in="seq-review">검수</text>
+    <text x="24" y="218" class="t b">문서 작성 · 번역 · 승인 절차</text>
+    <text x="24" y="254" class="t s muted">장점: 예측 가능</text><text x="180" y="254" class="t s muted">위험: 오류 전파</text>
+  </g>
+
+  <!-- Concurrent -->
+  <g transform="translate(430 145)">
+    <rect width="350" height="305" rx="20" class="card"/><rect width="350" height="9" rx="5" fill="#4b79d8"/>
+    <text x="24" y="48" class="t h">2. 병렬 분산</text><text x="24" y="76" class="t s muted">독립 파트를 동시에 가동</text>
+    <circle id="concurrent-order" cx="55" cy="146" r="25" fill="#f3b94f"/><text x="55" y="146" class="t b center" data-center-in="concurrent-order">주문</text>
+    <path d="M82 135 C120 105 130 100 164 100" class="line"/><path d="M82 146 H164" class="line"/><path d="M82 157 C120 188 130 192 164 192" class="line"/>
+    <rect x="170" y="78" width="58" height="42" rx="8" fill="#eaf0ff"/><rect x="170" y="125" width="58" height="42" rx="8" fill="#eaf0ff"/><rect x="170" y="172" width="58" height="42" rx="8" fill="#eaf0ff"/>
+    <path d="M233 100 C265 110 275 120 293 137" class="line"/><path d="M233 146 H293" class="line"/><path d="M233 192 C265 182 275 170 293 155" class="line"/>
+    <rect x="299" y="119" width="35" height="55" rx="8" fill="#ef6668"/>
+    <text x="24" y="238" class="t b">다중 조사 · 후보 생성 · 테스트</text>
+    <text x="24" y="270" class="t s muted">장점: 속도</text><text x="180" y="270" class="t s muted">위험: 비용·충돌</text>
+  </g>
+
+  <!-- Handoff -->
+  <g transform="translate(815 145)">
+    <rect width="350" height="305" rx="20" class="card"/><rect width="350" height="9" rx="5" fill="#9a66d3"/>
+    <text x="24" y="48" class="t h">3. Handoff</text><text x="24" y="76" class="t s muted">주문표와 담당권을 함께 넘김</text>
+    <g transform="translate(66 144) scale(.75)" style="--apron:#4b79d8"><use href="#chefSmall"/></g><g transform="translate(175 144) scale(.75)" style="--apron:#9a66d3"><use href="#chefSmall"/></g><g transform="translate(286 144) scale(.75)" style="--apron:#ef6668"><use href="#chefSmall"/></g>
+    <path d="M92 144 H143" class="line"/><path d="M201 144 H254" class="line"/>
+    <rect x="108" y="108" width="52" height="28" rx="5" fill="#f3b94f"/><rect x="218" y="108" width="52" height="28" rx="5" fill="#f3b94f"/>
+    <text x="24" y="228" class="t b">고객지원 · 전문가 연결</text>
+    <text x="24" y="260" class="t s muted">장점: 동적 담당</text><text x="175" y="260" class="t s muted">위험: 전달 루프</text>
+  </g>
+
+  <!-- Group Chat -->
+  <g transform="translate(1200 145)">
+    <rect width="350" height="305" rx="20" class="card"/><rect width="350" height="9" rx="5" fill="#9a66d3"/>
+    <text x="24" y="48" class="t h">4. 그룹 채팅</text><text x="24" y="76" class="t s muted">같은 주문 보드를 보고 협의</text>
+    <rect x="118" y="113" width="114" height="70" rx="10" fill="#f3b94f"/><text x="175" y="148" class="t s" text-anchor="middle"><tspan x="175" dy="-10">공유 주문</tspan><tspan x="175" dy="22">보드</tspan></text>
+    <g transform="translate(62 151) scale(.62)" style="--apron:#4b79d8"><use href="#chefSmall"/></g><g transform="translate(288 151) scale(.62)" style="--apron:#ef6668"><use href="#chefSmall"/></g><g transform="translate(175 220) scale(.62)" style="--apron:#9a66d3"><use href="#chefSmall"/></g>
+    <path d="M88 151 H113" class="line"/><path d="M262 151 H237" class="line"/><path d="M175 191 V198" class="line"/>
+    <text x="24" y="282" class="t b">설계 회의 · 편집 · 다중 관점</text>
+  </g>
+
+  <!-- Magentic -->
+  <g transform="translate(175 500)">
+    <rect id="magentic-card" data-text-container="true" width="380" height="305" rx="20" class="card"/><rect width="380" height="9" rx="5" fill="#ef6668"/>
+    <text x="24" y="48" class="t h" data-fit-in="magentic-card" data-fit-padding="12">5. Magentic</text><text x="24" y="76" class="t s muted" data-fit-in="magentic-card" data-fit-padding="12">헤드 셰프가 상황에 따라 다음 파트 선택</text>
+    <g transform="translate(65 155) scale(.72)" style="--apron:#ef6668"><use href="#chefSmall"/></g>
+    <rect id="magentic-task-ledger" data-text-container="true" x="117" y="99" width="100" height="55" rx="8" fill="#f3b94f"/><text x="167" y="126" class="t s" text-anchor="middle" data-fit-in="magentic-task-ledger" data-fit-padding="4"><tspan x="167" dy="-8">Task</tspan><tspan x="167" dy="20">Ledger</tspan></text>
+    <rect id="magentic-progress-ledger" data-text-container="true" x="117" y="166" width="100" height="55" rx="8" fill="#eaf0ff"/><text x="167" y="193" class="t s" text-anchor="middle" data-fit-in="magentic-progress-ledger" data-fit-padding="4"><tspan x="167" dy="-8">Progress</tspan><tspan x="167" dy="20">Ledger</tspan></text>
+    <rect x="265" y="88" width="62" height="42" rx="8" fill="#eaf0ff"/><rect x="265" y="139" width="62" height="42" rx="8" fill="#eaf0ff"/><rect x="265" y="190" width="62" height="42" rx="8" fill="#eaf0ff"/>
+    <path d="M219 125 H258" class="line"/><path d="M219 193 H258" class="line"/><path d="M292 238 C245 242 100 242 76 205" class="loop"/>
+    <text x="24" y="273" class="t b" data-fit-in="magentic-card" data-fit-padding="12">개방형 조사 · 실패 감지 · 재계획</text>
+  </g>
+
+  <!-- Hierarchical -->
+  <g transform="translate(610 500)">
+    <rect width="380" height="305" rx="20" class="card"/><rect width="380" height="9" rx="5" fill="#ef6668"/>
+    <text x="24" y="48" class="t h">6. 계층형</text><text x="24" y="76" class="t s muted">총괄 셰프 → 파트장 → 라인 요리사</text>
+    <g transform="translate(190 113) scale(.55)" style="--apron:#ef6668"><use href="#chefSmall"/></g>
+    <g transform="translate(112 178) scale(.48)" style="--apron:#4b79d8"><use href="#chefSmall"/></g><g transform="translate(268 178) scale(.48)" style="--apron:#9a66d3"><use href="#chefSmall"/></g>
+    <circle cx="76" cy="236" r="16" fill="#d8dde2"/><circle cx="130" cy="236" r="16" fill="#d8dde2"/><circle cx="241" cy="236" r="16" fill="#d8dde2"/><circle cx="295" cy="236" r="16" fill="#d8dde2"/>
+    <path d="M190 142 L112 158" class="line"/><path d="M190 142 L268 158" class="line"/><path d="M112 205 L76 217" class="line"/><path d="M112 205 L130 217" class="line"/><path d="M268 205 L241 217" class="line"/><path d="M268 205 L295 217" class="line"/>
+    <text x="24" y="278" class="t b">대규모 프로젝트 · 팀별 책임 분리</text>
+  </g>
+
+  <!-- Review -->
+  <g transform="translate(1045 500)">
+    <rect id="review-card" data-text-container="true" width="380" height="305" rx="20" class="card"/><rect width="380" height="9" rx="5" fill="#2f9b65"/>
+    <text x="24" y="48" class="t h" data-fit-in="review-card" data-fit-padding="12">7. 리뷰·수정 루프</text><text x="24" y="76" class="t s muted" data-fit-in="review-card" data-fit-padding="12">조리 → 시식 → 피드백 → 재조리</text>
+    <g transform="translate(88 155) scale(.72)" style="--apron:#4b79d8"><use href="#chefSmall"/></g><g transform="translate(286 155) scale(.72)" style="--apron:#9a66d3"><use href="#chefSmall"/></g>
+    <rect id="review-dish" data-text-container="true" x="154" y="121" width="68" height="48" rx="9" fill="#ef6668"/><text x="188" y="145" class="t s white center" data-center-in="review-dish" data-fit-in="review-dish" data-fit-padding="8">접시</text>
+    <path d="M115 142 H148" class="line"/><path d="M226 142 H260" class="line"/><path d="M285 190 C250 208 110 208 90 193" class="loop"/>
+    <rect id="review-feedback-label" data-text-container="true" x="110" y="211" width="160" height="34" rx="8" fill="#fff0f0"/>
+    <text x="190" y="228" class="t s center" fill="#ef6668" data-center-in="review-feedback-label" data-fit-in="review-feedback-label" data-fit-padding="6">기준 미달이면 수정</text>
+    <text x="24" y="275" class="t b" data-fit-in="review-card" data-fit-padding="12">코드·규정·품질 검증</text>
+  </g>
+
+  <rect x="50" y="814" width="1500" height="38" rx="10" fill="#17191c"/>
+  <text x="110" y="840" class="t b white">현재 업무에서 가장 효율적인 구조는 ‘유행하는 패턴’이 아니라 의존성·담당권·공유 상태·비용·종료 조건으로 선택한다.</text>
+</svg>

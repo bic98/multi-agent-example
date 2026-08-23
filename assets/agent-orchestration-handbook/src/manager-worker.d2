@@ -1,0 +1,40 @@
+direction: right
+
+user: 사용자 요청 {
+  shape: person
+  style.fill: "#FFFFFF"
+  style.stroke: "#1E293B"
+}
+
+manager: Manager Agent {
+  shape: hexagon
+  style.fill: "#C2E5FF"
+  style.stroke: "#2563EB"
+}
+
+workers: 전문 Agent Pool {
+  style.fill: "#F7FAFC"
+  style.stroke: "#B8C6D9"
+
+  research: Research
+  code: Code
+  analysis: Analysis
+  review: Review
+}
+
+result: 최종 응답 {
+  shape: page
+  style.fill: "#CDF4D3"
+  style.stroke: "#3E9B4B"
+}
+
+user -> manager: 목표
+manager -> workers.research: 조사 위임
+manager -> workers.code: 구현 위임
+manager -> workers.analysis: 분석 위임
+manager -> workers.review: 검증 위임
+workers.research -> manager: 근거
+workers.code -> manager: 산출물
+workers.analysis -> manager: 판단
+workers.review -> manager: 피드백
+manager -> result: 합성

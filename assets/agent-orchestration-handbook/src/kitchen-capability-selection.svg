@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:42px;font-weight:800}.h{font-size:27px;font-weight:800}.b{font-size:20px}.s{font-size:16px}.muted{fill:#6b7280}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.line{stroke:#30363d;stroke-width:3;fill:none;marker-end:url(#a)}.green{stroke:#2f9b65;stroke-width:3;fill:none;marker-end:url(#g)}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <g id="modelChef"><circle cx="0" cy="0" r="22" fill="#17191c"/><path d="M-29,-29 C-40,-38 -33,-52 -20,-52 C-16,-67 2,-70 9,-58 C23,-66 39,-55 35,-42 C47,-36 44,-23 32,-22 H-31 C-43,-23 -43,-37 -29,-29 Z" fill="#fff" stroke="#17191c" stroke-width="2.5"/><rect x="-35" y="30" width="70" height="84" rx="23" fill="#17191c"/><rect x="-17" y="41" width="34" height="66" rx="8" fill="#ef6668"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="58" y="82" class="t title">AI는 Name · Description · Schema를 보고 Skill과 Tool을 선택한다</text>
+  <text x="60" y="122" class="t b muted">하네스가 능력 목록을 노출하고, 모델은 현재 목표·허용 범위와 설명을 비교해 호출 여부를 결정한다.</text>
+
+  <rect id="goal" data-text-container="true" x="55" y="158" width="270" height="646" rx="22" class="card"/>
+  <text x="83" y="208" class="t h" data-fit-in="goal" data-fit-padding="12">1. 사용자 목표</text>
+  <rect x="86" y="260" width="208" height="150" rx="16" fill="#f3b94f"/>
+  <text x="110" y="302" class="t b" data-fit-in="goal" data-fit-padding="12">“제안서 PDF를 읽고</text><text x="110" y="339" class="t b" data-fit-in="goal" data-fit-padding="12">요구사항 표를 만든 뒤</text><text x="110" y="376" class="t b" data-fit-in="goal" data-fit-padding="12">누락을 검토해줘”</text>
+  <text x="86" y="462" class="t b" font-weight="700" data-fit-in="goal" data-fit-padding="12">목표</text><text x="150" y="462" class="t b" data-fit-in="goal" data-fit-padding="12">무엇을 완료?</text>
+  <text x="86" y="504" class="t b" font-weight="700" data-fit-in="goal" data-fit-padding="12">맥락</text><text x="150" y="504" class="t b" data-fit-in="goal" data-fit-padding="12">어떤 파일·상태?</text>
+  <text x="86" y="546" class="t b" font-weight="700" data-fit-in="goal" data-fit-padding="12">제약</text><text x="150" y="546" class="t b" data-fit-in="goal" data-fit-padding="12">권한·형식·기준?</text>
+  <text x="86" y="620" class="t s muted" data-fit-in="goal" data-fit-padding="12">이 목표를 하네스가 모델과</text><text x="86" y="646" class="t s muted" data-fit-in="goal" data-fit-padding="12">현재 허용된 능력 목록에 전달</text>
+
+  <path d="M325 478 H350" class="line"/>
+
+  <rect id="catalog" data-text-container="true" x="360" y="158" width="650" height="646" rx="22" fill="#f7f8fa" stroke="#cfd5dc" stroke-width="2"/>
+  <text x="392" y="208" class="t h" data-fit-in="catalog" data-fit-padding="12">2. 하네스의 능력 카탈로그</text>
+  <text x="392" y="239" class="t s muted" data-fit-in="catalog" data-fit-padding="12">모든 본문과 구현을 한꺼번에 보여 주지 않고 선택에 필요한 메타데이터를 노출</text>
+
+  <rect id="skill-card" data-text-container="true" x="392" y="275" width="586" height="205" rx="18" class="card"/>
+  <rect x="392" y="275" width="14" height="205" rx="7" fill="#f3b94f"/>
+  <text x="430" y="316" class="t h" data-fit-in="skill-card" data-fit-padding="12">Skill · 레시피 카드</text>
+  <rect x="430" y="340" width="154" height="42" rx="9" fill="#fff3d8"/><text x="452" y="367" class="t s" data-fit-in="skill-card" data-fit-padding="12">name</text>
+  <rect x="598" y="340" width="192" height="42" rx="9" fill="#fff3d8"/><text x="620" y="367" class="t s" data-fit-in="skill-card" data-fit-padding="12">description</text>
+  <text x="430" y="413" class="t b" data-fit-in="skill-card" data-fit-padding="12">선택 전: 이름·설명으로 “언제 쓰는 절차인지” 판단</text>
+  <text x="430" y="449" class="t b" data-fit-in="skill-card" data-fit-padding="12">선택 후: SKILL.md와 필요한 참고자료·스크립트를 읽음</text>
+
+  <rect id="tool-card" data-text-container="true" x="392" y="510" width="586" height="235" rx="18" class="card"/>
+  <rect x="392" y="510" width="14" height="235" rx="7" fill="#4b79d8"/>
+  <text x="430" y="551" class="t h" data-fit-in="tool-card" data-fit-padding="12">MCP Tool · 표준 조리도구</text>
+  <rect x="430" y="574" width="122" height="42" rx="9" fill="#eaf0ff"/><text x="454" y="601" class="t s" data-fit-in="tool-card" data-fit-padding="12">name</text>
+  <rect x="564" y="574" width="166" height="42" rx="9" fill="#eaf0ff"/><text x="586" y="601" class="t s" data-fit-in="tool-card" data-fit-padding="12">description</text>
+  <rect x="742" y="574" width="192" height="42" rx="9" fill="#eaf0ff"/><text x="766" y="601" class="t s" data-fit-in="tool-card" data-fit-padding="12">input schema</text>
+  <text x="430" y="650" class="t b" data-fit-in="tool-card" data-fit-padding="12">MCP 서버가 Tool 목록을 제공하고 하네스가 선별해 모델에 노출</text>
+  <text x="430" y="686" class="t b" data-fit-in="tool-card" data-fit-padding="12">모델은 선택한 이름과 인수를 구조화된 Tool Call로 출력</text>
+  <text x="430" y="722" class="t s muted" data-fit-in="tool-card" data-fit-padding="12">실제 실행·권한·오류 처리는 모델이 아니라 Runtime과 MCP 서버가 담당</text>
+
+  <path d="M1010 478 H1045" class="line"/>
+
+  <rect id="selection" data-text-container="true" x="1055" y="158" width="490" height="646" rx="22" class="card"/>
+  <text x="1087" y="208" class="t h" data-fit-in="selection" data-fit-padding="12">3. 모델의 선택과 호출</text>
+  <g transform="translate(1137 326)"><use href="#modelChef"/></g>
+  <text x="1210" y="277" class="t h" data-fit-in="selection" data-fit-padding="12">MODEL</text>
+  <text x="1210" y="314" class="t b" data-fit-in="selection" data-fit-padding="12">목표와 카탈로그 설명을 비교</text>
+  <text x="1210" y="348" class="t b" data-fit-in="selection" data-fit-padding="12">필요 없으면 답변만 생성</text>
+
+  <rect x="1090" y="450" width="420" height="58" rx="12" fill="#fff3d8"/><text x="1118" y="487" class="t b" data-fit-in="selection" data-fit-padding="12">Skill 선택 → 절차 본문을 읽고 작업 방식 적용</text>
+  <rect x="1090" y="526" width="420" height="58" rx="12" fill="#eaf0ff"/><text x="1118" y="563" class="t b" data-fit-in="selection" data-fit-padding="12">Tool 선택 → 이름 + 인수로 구조화된 호출 생성</text>
+  <rect x="1090" y="602" width="420" height="58" rx="12" fill="#f3ecfb"/><text x="1118" y="639" class="t b" data-fit-in="selection" data-fit-padding="12">제한 적용 → auto · required · allowed subset</text>
+  <path d="M1300 676 V718" class="green"/>
+  <rect id="result-button" data-text-container="true" x="1130" y="720" width="340" height="52" rx="11" fill="#2f9b65"/><text x="1300" y="746" class="t b white center" data-center-in="result-button" data-fit-in="result-button" data-fit-padding="12">실행 결과를 관찰하고 다음 행동 결정</text>
+
+  <rect x="55" y="814" width="1490" height="38" rx="10" fill="#17191c"/>
+  <text x="105" y="840" class="t b white">좋은 Name·Description = 무엇을 하는지 + 언제 쓰는지 + 입력·출력 + 부작용·권한 + 실패 조건을 짧고 구별되게 설명한다.</text>
+</svg>

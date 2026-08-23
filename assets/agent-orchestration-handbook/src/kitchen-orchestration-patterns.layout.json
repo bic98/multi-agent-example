@@ -1,0 +1,19 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1490, "h": 82, "parent": "safe"},
+    {"id": "sequential", "x": 50, "y": 145, "w": 350, "h": 305, "parent": "safe", "collision_group": "top", "min_gap": 20},
+    {"id": "concurrent", "x": 430, "y": 145, "w": 350, "h": 305, "parent": "safe", "collision_group": "top", "min_gap": 20},
+    {"id": "handoff", "x": 815, "y": 145, "w": 350, "h": 305, "parent": "safe", "collision_group": "top", "min_gap": 20},
+    {"id": "group-chat", "x": 1200, "y": 145, "w": 350, "h": 305, "parent": "safe", "collision_group": "top", "min_gap": 20},
+    {"id": "magentic-card", "x": 175, "y": 500, "w": 380, "h": 305, "parent": "safe", "collision_group": "bottom", "min_gap": 20},
+    {"id": "magentic-task-ledger", "x": 292, "y": 599, "w": 100, "h": 55, "parent": "magentic-card", "collision_group": "magentic-ledgers", "min_gap": 12},
+    {"id": "magentic-progress-ledger", "x": 292, "y": 666, "w": 100, "h": 55, "parent": "magentic-card", "collision_group": "magentic-ledgers", "min_gap": 12},
+    {"id": "magentic-feedback-lane", "x": 251, "y": 705, "w": 216, "h": 40, "parent": "magentic-card"},
+    {"id": "hierarchical", "x": 610, "y": 500, "w": 380, "h": 305, "parent": "safe", "collision_group": "bottom", "min_gap": 20},
+    {"id": "review-card", "x": 1045, "y": 500, "w": 380, "h": 305, "parent": "safe", "collision_group": "bottom", "min_gap": 20},
+    {"id": "review-dish", "x": 1199, "y": 621, "w": 68, "h": 48, "parent": "review-card", "collision_group": "review-content", "min_gap": 12},
+    {"id": "review-feedback-label", "x": 1155, "y": 711, "w": 160, "h": 34, "parent": "review-card", "collision_group": "review-content", "min_gap": 12},
+    {"id": "footer", "x": 50, "y": 814, "w": 1500, "h": 38, "parent": "safe"}
+  ]
+}

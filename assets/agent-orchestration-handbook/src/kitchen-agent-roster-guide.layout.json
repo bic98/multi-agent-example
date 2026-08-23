@@ -1,0 +1,16 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 24},
+  "semantic_mapping": "주문표 = 사용자 요청, 메뉴판을 읽는 헤드 셰프 = 모델·라우터, 세 파트 셰프 카드 = 호출 가능한 전문 Agent 목록, 패스 벨 = Runtime 활성화, roster·team·participants = 프레임워크마다 다른 목록의 별칭",
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 84, "parent": "safe"},
+    {"id": "main", "x": 50, "y": 150, "w": 1500, "h": 650, "parent": "safe"},
+    {"id": "footer", "x": 60, "y": 812, "w": 1480, "h": 40, "parent": "safe", "data_text_container": true},
+    {"id": "user-request", "x": 70, "y": 180, "w": 280, "h": 120, "parent": "main", "collision_group": "top", "data_text_container": true},
+    {"id": "model-router", "x": 430, "y": 180, "w": 340, "h": 120, "parent": "main", "collision_group": "top", "data_text_container": true},
+    {"id": "framework-aliases", "x": 850, "y": 180, "w": 670, "h": 120, "parent": "main", "collision_group": "top", "data_text_container": true},
+    {"id": "research-agent", "x": 70, "y": 345, "w": 330, "h": 340, "parent": "main", "collision_group": "agents", "data_text_container": true},
+    {"id": "billing-agent", "x": 440, "y": 345, "w": 330, "h": 340, "parent": "main", "collision_group": "agents", "data_text_container": true},
+    {"id": "review-agent", "x": 810, "y": 345, "w": 330, "h": 340, "parent": "main", "collision_group": "agents", "data_text_container": true},
+    {"id": "runtime", "x": 500, "y": 715, "w": 600, "h": 85, "parent": "main", "data_text_container": true}
+  ]
+}

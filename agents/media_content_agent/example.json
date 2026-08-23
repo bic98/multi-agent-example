@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-004", "goal": "수변 미디어아트 영상", "request": "LED와 프로젝션용 두 비율로 제작" },
+  "expected": { "status": "ready", "deliverables": ["storyboard", "asset_manifest", "render_spec"], "rights_status": "review_required" }
+}

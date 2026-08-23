@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-010", "goal": "오픈 전 시운전", "request": "정렬·동기화·자동 시작·예비 전환을 확인" },
+  "expected": { "status": "needs_human_approval", "deliverables": ["commissioning_log", "operator_runbook"], "risks": ["현장 설정 변경 승인 필요"] }
+}

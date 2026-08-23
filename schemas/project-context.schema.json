@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bic98/multi-agent-example/schemas/project-context.schema.json",
+  "title": "ProjectContext",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "goal", "client_request", "approval_state"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "goal": { "type": "string", "minLength": 1 },
+    "client_request": { "type": "string" },
+    "site_and_audience": { "type": ["string", "null"] },
+    "budget_range": { "type": ["string", "null"] },
+    "deadline": { "type": ["string", "null"] },
+    "approved_sources": { "type": "array", "items": { "type": "string" } },
+    "asset_and_rights_refs": { "type": "array", "items": { "type": "string" } },
+    "approval_state": { "enum": ["draft", "reviewed", "approved"] }
+  }
+}

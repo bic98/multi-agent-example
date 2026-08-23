@@ -1,0 +1,21 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48},
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 80, "parent": "safe", "collision_group": "frame"},
+    {"id": "visual", "x": 60, "y": 150, "w": 950, "h": 630, "parent": "safe", "collision_group": "frame"},
+    {"id": "explain", "x": 1040, "y": 150, "w": 500, "h": 630, "parent": "safe", "collision_group": "frame"},
+    {"id": "footer", "x": 60, "y": 814, "w": 1480, "h": 38, "parent": "safe", "collision_group": "frame"},
+    {"id": "workflow-decision", "x": 896, "y": 300, "w": 104, "h": 146, "parent": "visual"},
+    {"id": "workflow-yes-label", "x": 910, "y": 469, "w": 32, "h": 24, "parent": "visual", "collision_group": "decision-labels", "min_gap": 4},
+    {"id": "workflow-no-label", "x": 946, "y": 467, "w": 52, "h": 28, "parent": "visual", "collision_group": "decision-labels", "min_gap": 4},
+    {"id": "workflow-registry-card", "x": 825, "y": 505, "w": 160, "h": 110, "parent": "visual", "collision_group": "workflow-output", "min_gap": 20},
+    {"id": "workflow-selected-card", "x": 825, "y": 635, "w": 160, "h": 90, "parent": "visual", "collision_group": "workflow-output", "min_gap": 20},
+    {"id": "workflow-replan-card", "x": 525, "y": 625, "w": 235, "h": 70, "parent": "visual"},
+    {"id": "workflow-retry-lane", "x": 1000, "y": 373, "w": 5, "h": 367, "parent": "visual"},
+    {"id": "workflow-retry-return", "x": 643, "y": 697, "w": 362, "h": 43, "parent": "visual"},
+    {"id": "fit", "x": 1070, "y": 220, "w": 440, "h": 112, "parent": "explain", "collision_group": "right-sections"},
+    {"id": "roles", "x": 1070, "y": 344, "w": 440, "h": 112, "parent": "explain", "collision_group": "right-sections"},
+    {"id": "done", "x": 1070, "y": 468, "w": 440, "h": 112, "parent": "explain", "collision_group": "right-sections"},
+    {"id": "caution", "x": 1070, "y": 592, "w": 440, "h": 158, "parent": "explain", "collision_group": "right-sections"}
+  ]
+}

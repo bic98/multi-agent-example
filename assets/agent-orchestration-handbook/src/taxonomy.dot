@@ -1,0 +1,44 @@
+digraph MultiAgentTaxonomy {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad=0.3, nodesep=0.45, ranksep=0.7, fontname="Noto Sans CJK KR"];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK KR", fontsize=13, color="#3DADFF", fillcolor="#F4FAFF", margin="0.15,0.08"];
+  edge [fontname="Noto Sans CJK KR", fontsize=10, color="#5B6B82", arrowsize=0.75];
+
+  root [label="Multi-agent\nOrchestration", shape=hexagon, fillcolor="#DCEBFF", color="#2563EB", penwidth=2];
+  basic [label="기본 제어 흐름", fillcolor="#C2E5FF"];
+  extension [label="확장 설계", fillcolor="#DCCCFF", color="#874FFF"];
+  research [label="연구·응용 구조", fillcolor="#C6FAF6", color="#24A69A"];
+
+  root -> basic;
+  root -> extension;
+  root -> research;
+
+  basic -> sequential [label="고정 순서"];
+  basic -> concurrent [label="병렬 집계"];
+  basic -> handoff [label="소유권 이전"];
+  basic -> groupchat [label="공유 대화"];
+  basic -> magentic [label="동적 계획"];
+
+  extension -> hierarchical [label="계층 위임"];
+  extension -> review [label="품질 반복"];
+  extension -> managerworker [label="중앙 책임"];
+
+  research -> moa [label="계층 앙상블"];
+  research -> sparse [label="희소 라우팅"];
+  research -> blackboard [label="공유 산출물"];
+  research -> debate [label="토론·판정"];
+  research -> search [label="그래프 탐색"];
+
+  sequential [label="Sequential"];
+  concurrent [label="Concurrent"];
+  handoff [label="Handoff / Swarm"];
+  groupchat [label="Group Chat"];
+  magentic [label="Magentic"];
+  hierarchical [label="Hierarchical"];
+  review [label="Review-Refine"];
+  managerworker [label="Agent-as-Tools"];
+  moa [label="Mixture-of-Agents"];
+  sparse [label="Sparse / Dynamic MoA"];
+  blackboard [label="Blackboard"];
+  debate [label="Debate / Jury"];
+  search [label="Workflow Search"];
+}

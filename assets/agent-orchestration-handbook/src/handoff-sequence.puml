@@ -1,0 +1,20 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #6D28D9
+  ParticipantBorderColor #874FFF
+  ParticipantBackgroundColor #F7F3FF
+}
+actor "고객" as User
+participant "Triage Agent" as Triage
+participant "Billing Agent" as Billing
+participant "Technical Agent" as Tech
+
+User -> Triage: 결제 후 서비스가 열리지 않음
+Triage -> Billing: 결제 상태 확인을 Handoff
+Billing --> Triage: 결제 정상, 기술 문제 가능성
+Triage -> Tech: 전체 맥락과 제어권 Handoff
+Tech -> Tech: 계정 권한 동기화
+Tech --> User: 해결 결과 안내
+@enduml

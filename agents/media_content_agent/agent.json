@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/agent-manifest.schema.json",
+  "name": "media_content_agent",
+  "description": "프로젝션·LED·몰입형 영상 제작 패키지와 자산 manifest 설계",
+  "when_to_use": ["영상 신규 제작", "공간 맞춤 재구성", "다중 버전 제작"],
+  "inputs": ["project_context", "creative_brief", "scene_surface_ids", "approved_assets"],
+  "outputs": ["storyboard", "scene_list", "asset_manifest", "render_spec"],
+  "handoff_to": ["rights_asset_protection_agent", "interactive_ai_agent", "integration_qa_agent"],
+  "side_effect_policy": "draft_only",
+  "completion_criteria": ["master 사양과 cue가 연결됨", "자산별 권리 상태가 기록됨"],
+  "max_attempts": 3
+}

@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-008", "goal": "외부 음원 포함 납품", "request": "지역·기간·매체별 권리 확인" },
+  "expected": { "status": "blocked", "deliverables": ["rights_matrix", "blocked_assets"], "rights_status": "blocked" }
+}

@@ -1,0 +1,27 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "semantic_mapping": {
+    "active_context": "chef worktop holding the current tokens",
+    "session_history": "service ledger for this conversation",
+    "long_term_memory": "archive pantry queried on demand",
+    "shared_blackboard": "shared order board read and written by multiple agents",
+    "retrieval_pass": "selector that loads only relevant fragments",
+    "agent_tray": "the small context bundle used by one execution"
+  },
+  "boxes": [
+    {"id": "context-header", "x": 60, "y": 48, "w": 1480, "h": 80, "parent": "safe"},
+    {"id": "context-main", "x": 60, "y": 150, "w": 1480, "h": 630, "parent": "safe"},
+    {"id": "active-context", "x": 90, "y": 190, "w": 820, "h": 112, "parent": "context-main", "collision_group": "memory-layers", "min_gap": 16},
+    {"id": "session-history", "x": 90, "y": 318, "w": 820, "h": 112, "parent": "context-main", "collision_group": "memory-layers", "min_gap": 16},
+    {"id": "long-term-memory", "x": 90, "y": 446, "w": 820, "h": 112, "parent": "context-main", "collision_group": "memory-layers", "min_gap": 16},
+    {"id": "shared-blackboard", "x": 90, "y": 574, "w": 820, "h": 112, "parent": "context-main", "collision_group": "memory-layers", "min_gap": 16},
+    {"id": "retrieval-pass", "x": 970, "y": 330, "w": 160, "h": 240, "parent": "context-main"},
+    {"id": "agent-a", "x": 1180, "y": 230, "w": 320, "h": 190, "parent": "context-main", "collision_group": "agents", "min_gap": 60},
+    {"id": "agent-b", "x": 1180, "y": 500, "w": 320, "h": 190, "parent": "context-main", "collision_group": "agents", "min_gap": 60},
+    {"id": "agent-a-tray", "x": 1290, "y": 342, "w": 180, "h": 42, "parent": "agent-a"},
+    {"id": "agent-b-tray", "x": 1290, "y": 612, "w": 180, "h": 42, "parent": "agent-b"},
+    {"id": "return-lane-a", "x": 911, "y": 325, "w": 604, "h": 399, "parent": "context-main"},
+    {"id": "return-lane-b", "x": 911, "y": 640, "w": 269, "h": 70, "parent": "context-main"},
+    {"id": "context-footer", "x": 60, "y": 812, "w": 1480, "h": 40, "parent": "safe"}
+  ]
+}

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .muted{fill:#6b7280}.title{font-size:42px;font-weight:800}.h{font-size:29px;font-weight:800}.b{font-size:22px}.s{font-size:18px}.white{fill:#fff}
+      .card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.thin{stroke:#cfd5dc;stroke-width:2;fill:none}
+    </style>
+    <marker id="ga" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f9b65"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="-28" r="21" fill="#17191c"/>
+      <path d="M-27,-54 C-38,-62 -32,-78 -20,-79 C-16,-94 0,-98 7,-86 C21,-94 36,-84 33,-70 C44,-65 42,-52 31,-48 L-29,-48 C-39,-50 -40,-62 -27,-54 Z" fill="#fff" stroke="#17191c" stroke-width="2.5"/>
+      <rect x="-32" y="-3" width="64" height="78" rx="22" fill="#17191c"/>
+      <rect x="-16" y="7" width="32" height="63" rx="8" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="kitchen">
+      <rect x="0" y="0" width="400" height="610" rx="22" class="card"/>
+      <rect x="0" y="0" width="400" height="10" rx="5" fill="var(--accent,#4b79d8)"/>
+      <rect x="28" y="94" width="132" height="62" rx="10" fill="#f3b94f"/>
+      <rect x="182" y="98" width="184" height="50" rx="8" fill="#d8dde2"/>
+      <rect x="198" y="108" width="35" height="30" rx="4" fill="#4b79d8"/>
+      <rect x="245" y="108" width="35" height="30" rx="4" fill="#4b79d8"/>
+      <rect x="292" y="108" width="35" height="30" rx="4" fill="#4b79d8"/>
+      <rect x="339" y="108" width="18" height="30" rx="4" fill="#4b79d8"/>
+      <rect x="173" y="252" width="193" height="38" rx="10" fill="#ef6668"/>
+      <rect x="344" y="177" width="22" height="45" rx="6" fill="#9a66d3"/>
+      <path d="M170 315 H363" stroke="#2f9b65" stroke-width="3" marker-end="url(#ga)"/>
+      <text x="48" y="132" class="t s" font-weight="700">전용 지시서</text>
+      <text x="210" y="180" class="t s muted">필요한 도구만</text>
+      <text x="205" y="278" class="t s white">별도·축약 컨텍스트</text>
+      <text x="326" y="242" class="t s muted">안전</text>
+      <text x="204" y="345" class="t s" fill="#2f9b65">목표 → 실행 → 확인</text>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="70" y="82" class="t title">서브에이전트는 ‘사람’만 보내는 것이 아니라 작은 주방을 통째로 할당한다</text>
+  <text x="72" y="124" class="t b muted">각 파트는 같은 만능 도구를 갖지 않는다. 역할에 맞는 지시·도구·컨텍스트·권한·완료 기준만 받는다.</text>
+
+  <g transform="translate(70 160)" style="--accent:#4b79d8">
+    <use href="#kitchen"/>
+    <rect id="anatomy-image-card" x="0" y="0" width="400" height="610" fill="none" stroke="none" pointer-events="none" data-text-container="true"/>
+    <text x="28" y="52" class="t h" data-fit-in="anatomy-image-card" data-fit-padding="16">이미지 생성 Agent</text>
+    <g transform="translate(90 255)" style="--apron:#4b79d8"><use href="#chef"/></g>
+    <text x="28" y="405" class="t b" font-weight="700" data-fit-in="anatomy-image-card" data-fit-padding="16">입력</text><text x="100" y="405" class="t b" data-fit-in="anatomy-image-card" data-fit-padding="16">브리프 · 레퍼런스 · 비율</text>
+    <text x="28" y="445" class="t b" font-weight="700" data-fit-in="anatomy-image-card" data-fit-padding="16">도구</text><text x="100" y="445" class="t b" data-fit-in="anatomy-image-card" data-fit-padding="16">생성 · 편집 · 파일 저장</text>
+    <text x="28" y="485" class="t b" font-weight="700" data-fit-in="anatomy-image-card" data-fit-padding="16">권한</text><text x="100" y="485" class="t b" data-fit-in="anatomy-image-card" data-fit-padding="16">출력 폴더만 쓰기</text>
+    <text x="28" y="525" class="t b" font-weight="700" data-fit-in="anatomy-image-card" data-fit-padding="16">완료</text><text x="100" y="525" class="t b" data-fit-in="anatomy-image-card" data-fit-padding="16">시안 3개 + 경로 반환</text>
+    <rect x="28" y="552" width="344" height="35" rx="9" fill="#eaf0ff"/>
+    <text x="52" y="576" class="t s" data-fit-in="anatomy-image-card" data-fit-padding="16">잘못된 이미지 사용 금지 · 텍스트 정확도 확인</text>
+  </g>
+
+  <g transform="translate(600 160)" style="--accent:#9a66d3">
+    <use href="#kitchen"/>
+    <rect id="anatomy-web-card" x="0" y="0" width="400" height="610" fill="none" stroke="none" pointer-events="none" data-text-container="true"/>
+    <text x="28" y="52" class="t h" data-fit-in="anatomy-web-card" data-fit-padding="16">웹 조사 Agent</text>
+    <g transform="translate(90 255)" style="--apron:#9a66d3"><use href="#chef"/></g>
+    <text x="28" y="405" class="t b" font-weight="700" data-fit-in="anatomy-web-card" data-fit-padding="16">입력</text><text x="100" y="405" class="t b" data-fit-in="anatomy-web-card" data-fit-padding="16">질문 · 날짜 · 출처 기준</text>
+    <text x="28" y="445" class="t b" font-weight="700" data-fit-in="anatomy-web-card" data-fit-padding="16">도구</text><text x="100" y="445" class="t b" data-fit-in="anatomy-web-card" data-fit-padding="16">검색 · 브라우저 · PDF</text>
+    <text x="28" y="485" class="t b" font-weight="700" data-fit-in="anatomy-web-card" data-fit-padding="16">권한</text><text x="100" y="485" class="t b" data-fit-in="anatomy-web-card" data-fit-padding="16">웹 읽기 전용</text>
+    <text x="28" y="525" class="t b" font-weight="700" data-fit-in="anatomy-web-card" data-fit-padding="16">완료</text><text x="100" y="525" class="t b" data-fit-in="anatomy-web-card" data-fit-padding="16">요약 + URL + 확인일</text>
+    <rect x="28" y="552" width="344" height="35" rx="9" fill="#f3ecfb"/>
+    <text x="52" y="576" class="t s" data-fit-in="anatomy-web-card" data-fit-padding="16">검색결과 제목만 믿지 말고 원문 직접 확인</text>
+  </g>
+
+  <g transform="translate(1130 160)" style="--accent:#ef6668">
+    <use href="#kitchen"/>
+    <rect id="anatomy-api-card" x="0" y="0" width="400" height="610" fill="none" stroke="none" pointer-events="none" data-text-container="true"/>
+    <text x="28" y="52" class="t h" data-fit-in="anatomy-api-card" data-fit-padding="16">API·데이터 Agent</text>
+    <g transform="translate(90 255)" style="--apron:#ef6668"><use href="#chef"/></g>
+    <text x="28" y="405" class="t b" font-weight="700" data-fit-in="anatomy-api-card" data-fit-padding="16">입력</text><text x="100" y="405" class="t b" data-fit-in="anatomy-api-card" data-fit-padding="16">스키마 · ID · 계산 기준</text>
+    <text x="28" y="445" class="t b" font-weight="700" data-fit-in="anatomy-api-card" data-fit-padding="16">도구</text><text x="100" y="445" class="t b" data-fit-in="anatomy-api-card" data-fit-padding="16">API · DB · Calculator</text>
+    <text x="28" y="485" class="t b" font-weight="700" data-fit-in="anatomy-api-card" data-fit-padding="16">권한</text><text x="100" y="485" class="t b" data-fit-in="anatomy-api-card" data-fit-padding="16">조회 · 승인된 변경</text>
+    <text x="28" y="525" class="t b" font-weight="700" data-fit-in="anatomy-api-card" data-fit-padding="16">완료</text><text x="100" y="525" class="t b" data-fit-in="anatomy-api-card" data-fit-padding="16">구조화 결과 + 실행 로그</text>
+    <rect x="28" y="552" width="344" height="35" rx="9" fill="#fdecec"/>
+    <text x="52" y="576" class="t s" data-fit-in="anatomy-api-card" data-fit-padding="16">변경 전 대상·범위·되돌리기 방법 확인</text>
+  </g>
+
+  <rect id="anatomy-footer" x="70" y="802" width="1460" height="50" rx="12" fill="#17191c" data-text-container="true"/>
+  <text x="125" y="835" class="t b white" data-fit-in="anatomy-footer" data-fit-padding="4">효율적인 멀티 에이전트 = Agent마다 다른 역할과 작은 주방을 주고, 헤드 셰프에게 결과·근거만 돌려준다.</text>
+</svg>

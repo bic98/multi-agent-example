@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:40px;font-weight:800}.subtitle{font-size:21px;fill:#667085}
+      .panel-title{font-size:26px;font-weight:800}.stage{font-size:16px;font-weight:700;fill:#667085;letter-spacing:.4px}
+      .node-title{font-size:18px;font-weight:800}.node-sub{font-size:16px;fill:#667085}
+      .section-title{font-size:20px;font-weight:800}.section-body{font-size:20px}
+      .footer{font-size:18px;font-weight:700;fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}
+      .card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.soft{fill:#f8fafc;stroke:#dfe3e8;stroke-width:2}
+      .flow{stroke:#2d333b;stroke-width:2.7;fill:none;marker-end:url(#arrow)}
+      .result{stroke:#2f9b65;stroke-width:2.7;fill:none;marker-end:url(#green-arrow)}
+      .retry{stroke:#ef6668;stroke-width:2.8;fill:none;marker-end:url(#coral-arrow)}
+      .muted-flow{stroke:#aeb6c1;stroke-width:2.4;stroke-dasharray:7 6;fill:none;marker-end:url(#gray-arrow)}
+      .readwrite{stroke:#4b79d8;stroke-width:2.5;fill:none;marker-start:url(#blue-start);marker-end:url(#blue-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2d333b"/></marker>
+    <marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <marker id="coral-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#ef6668"/></marker>
+    <marker id="gray-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#aeb6c1"/></marker>
+    <marker id="blue-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#4b79d8"/></marker>
+    <marker id="blue-start" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto"><path d="M9 0 L9 6 L0 3 z" fill="#4b79d8"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="-35" r="25" fill="#17191c"/>
+      <path d="M-32,-66 C-44,-75 -38,-92 -24,-94 C-20,-112 0,-116 8,-101 C25,-110 43,-98 39,-82 C52,-77 50,-60 37,-56 L-34,-56 C-47,-58 -48,-73 -32,-66 Z" fill="#fff" stroke="#17191c" stroke-width="3"/>
+      <rect x="-38" y="-5" width="76" height="92" rx="25" fill="#17191c"/>
+      <rect x="-19" y="8" width="38" height="74" rx="9" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="ticket">
+      <path d="M0 0 H112 V70 L101 64 L90 70 L79 64 L68 70 L57 64 L46 70 L35 64 L24 70 L13 64 L0 70 Z" fill="#fff4d6" stroke="#f3b94f" stroke-width="2"/>
+      <rect x="18" y="17" width="76" height="5" rx="2.5" fill="#f3b94f"/>
+      <rect x="18" y="32" width="60" height="5" rx="2.5" fill="#d89c2d"/>
+      <rect x="18" y="47" width="68" height="5" rx="2.5" fill="#d89c2d"/>
+    </g>
+    <g id="plate">
+      <ellipse cx="0" cy="0" rx="29" ry="10" fill="#e8edf3" stroke="#77808c" stroke-width="2"/>
+      <path d="M-19 -4 Q0 -20 19 -4" fill="#fff" stroke="#77808c" stroke-width="2"/>
+      <circle cx="0" cy="-20" r="3" fill="#ef6668"/>
+    </g>
+    <g id="check">
+      <circle cx="0" cy="0" r="14" fill="#dcf4e7" stroke="#2f9b65" stroke-width="2"/>
+      <path d="M-7 0 L-2 6 L8 -7" fill="none" stroke="#2f9b65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="60" y="82" class="t title">Self-Optimizing Workflow·AFlow — 레시피 자체를 탐색</text>
+  <text x="60" y="120" class="t subtitle">Meta-Optimizer가 후보 실행 그래프를 만들고 검증·평가하며, 더 좋은 구조와 Prompt를 반복 탐색한다.</text>
+  <rect x="60" y="150" width="950" height="630" rx="24" class="soft"/>
+
+  <text x="88" y="188" class="t stage">OBJECTIVE → META-OPTIMIZER → CANDIDATE GRAPH → VALIDATE → SCORE → KEEP / REVISE</text>
+  <g transform="translate(82 330)"><use href="#ticket"/></g><text x="138" y="426" text-anchor="middle" class="t node-title">작업 + 평가 지표</text>
+  <path d="M194 365 H225" class="flow"/>
+
+  <rect x="225" y="260" width="165" height="225" rx="20" fill="#fff8e8" stroke="#f3b94f" stroke-width="2.5"/>
+  <g transform="translate(307 370) scale(.47)" style="--apron:#f3b94f"><use href="#chef"/></g>
+  <text x="307" y="430" text-anchor="middle" class="t node-title">Meta-Optimizer</text><text x="307" y="458" text-anchor="middle" class="t node-sub">MCTS로 구조 탐색</text>
+
+  <rect x="425" y="278" width="145" height="190" rx="18" fill="#eef3ff" stroke="#4b79d8" stroke-width="2.5"/>
+  <text x="498" y="311" text-anchor="middle" class="t node-title">후보 Workflow</text>
+  <circle cx="462" cy="360" r="17" fill="#4b79d8"/><circle cx="525" cy="348" r="17" fill="#9a66d3"/><circle cx="485" cy="414" r="17" fill="#ef6668"/><circle cx="540" cy="418" r="17" fill="#2f9b65"/>
+  <path d="M479 356 L507 351 M470 375 L480 397 M516 364 L494 401 M501 414 H521" stroke="#2d333b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="498" y="452" text-anchor="middle" class="t node-sub">코드형 실행 그래프</text>
+  <path d="M390 373 H425" class="flow"/>
+
+  <rect x="605" y="275" width="135" height="195" rx="18" fill="#fff" stroke="#9a66d3" stroke-width="2.5"/>
+  <g transform="translate(673 370) scale(.39)" style="--apron:#9a66d3"><use href="#chef"/></g><text x="673" y="425" text-anchor="middle" class="t node-title">검증 세트 실행</text><text x="673" y="451" text-anchor="middle" class="t node-sub">반복 테스트</text>
+  <path d="M570 373 H605" class="flow"/>
+
+  <rect x="775" y="282" width="120" height="182" rx="18" fill="#fff" stroke="#ef6668" stroke-width="2.5"/>
+  <text x="835" y="316" text-anchor="middle" class="t node-title">성능·비용</text>
+  <path d="M800 412 A42 42 0 0 1 870 412" fill="none" stroke="#dfe3e8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M800 412 A42 42 0 0 1 852 379" fill="none" stroke="#ef6668" stroke-width="12" stroke-linecap="round"/>
+  <path d="M835 412 L853 386" stroke="#17191c" stroke-width="3" stroke-linecap="round"/><circle cx="835" cy="412" r="5" fill="#17191c"/>
+  <text x="835" y="449" text-anchor="middle" class="t node-sub">평가 점수</text>
+  <path d="M740 373 H775" class="flow"/>
+
+  <path d="M948 300 L1000 373 L948 446 L896 373 Z" fill="#fff8e8" stroke="#f3b94f" stroke-width="2.5"/><text x="948" y="366" text-anchor="middle" class="t node-title">더 우수?</text><text x="948" y="393" text-anchor="middle" class="t node-sub">기준 비교</text>
+  <path d="M895 373 H896" class="flow"/>
+  <path d="M948 446 V458 H905 V503" class="result"/>
+  <path d="M1000 373 H1005 V740 H643 V697" class="retry"/>
+  <rect id="workflow-yes-label" data-text-container="true" x="910" y="469" width="32" height="24" rx="7" fill="#edf8f2"/>
+  <text x="926" y="481" class="t node-sub center" fill="#2f9b65" data-center-in="workflow-yes-label" data-fit-in="workflow-yes-label" data-fit-padding="1">예</text>
+  <rect id="workflow-no-label" data-text-container="true" x="946" y="467" width="52" height="28" rx="7" fill="#fff0f0"/>
+  <text x="972" y="481" class="t node-sub center" fill="#ef6668" data-center-in="workflow-no-label" data-fit-in="workflow-no-label" data-fit-padding="4">아니오</text>
+
+  <rect id="workflow-registry-card" data-text-container="true" x="825" y="505" width="160" height="110" rx="16" fill="#edf8f2" stroke="#2f9b65" stroke-width="2.5"/>
+  <circle cx="905" cy="535" r="18" fill="#f3b94f"/><path d="M896 533 L903 540 L914 526" fill="none" stroke="#17191c" stroke-width="3"/>
+  <text x="905" y="575" text-anchor="middle" class="t node-title" data-fit-in="workflow-registry-card" data-fit-padding="8">Best Registry</text>
+  <text x="905" y="599" text-anchor="middle" class="t node-sub" data-fit-in="workflow-registry-card" data-fit-padding="8">최고 그래프 저장</text>
+  <rect id="workflow-selected-card" data-text-container="true" x="825" y="635" width="160" height="90" rx="16" fill="#dcf4e7" stroke="#2f9b65" stroke-width="2"/>
+  <g transform="translate(905 659) scale(.65)"><use href="#plate"/></g>
+  <text x="905" y="690" text-anchor="middle" class="t node-title" data-fit-in="workflow-selected-card" data-fit-padding="6">선택 Workflow</text>
+  <text x="905" y="713" text-anchor="middle" class="t node-sub" data-fit-in="workflow-selected-card" data-fit-padding="6">배포</text>
+  <path d="M905 615 V633" class="result"/>
+
+  <rect id="workflow-replan-card" data-text-container="true" x="525" y="625" width="235" height="70" rx="15" fill="#fff0f0" stroke="#ef6668" stroke-width="2"/><text x="643" y="655" text-anchor="middle" class="t node-title" data-fit-in="workflow-replan-card" data-fit-padding="8">구조 + Prompt 수정</text><text x="643" y="681" text-anchor="middle" class="t node-sub" data-fit-in="workflow-replan-card" data-fit-padding="8">새 탐색 후보 생성</text>
+  <path d="M525 660 H307 V487" class="retry"/>
+  <rect x="90" y="680" width="340" height="52" rx="14" fill="#f4f5f7"/><text x="260" y="713" text-anchor="middle" class="t node-title">운영 요청마다가 아닌 설계·최적화 단계</text>
+
+<rect x="1040" y="150" width="500" height="630" rx="24" class="card"/>
+<text x="1070" y="194" class="t panel-title">활용 설계</text>
+<text x="1508" y="192" text-anchor="end" class="t stage">USE · ROLE · DONE · RISK</text>
+<rect x="1070" y="220" width="440" height="112" rx="16" fill="#fff8e8"/>
+<rect x="1092" y="240" width="14" height="14" rx="4" fill="#f3b94f"/>
+<text x="1118" y="254" class="t section-title">적합한 업무</text>
+<text x="1092" y="287" class="t section-body">반복 과제와 자동 평가 지표</text>
+<text x="1092" y="313" class="t section-body">품질·비용·지연 동시 최적화</text>
+<rect x="1070" y="344" width="440" height="112" rx="16" fill="#eef3ff"/>
+<rect x="1092" y="364" width="14" height="14" rx="4" fill="#4b79d8"/>
+<text x="1118" y="378" class="t section-title">Agent 역할</text>
+<text x="1092" y="411" class="t section-body">Meta-Optimizer가 그래프 생성</text>
+<text x="1092" y="437" class="t section-body">실행·평가 뒤 구조·Prompt 수정</text>
+<rect x="1070" y="468" width="440" height="112" rx="16" fill="#edf8f2"/>
+<rect x="1092" y="488" width="14" height="14" rx="4" fill="#2f9b65"/>
+<text x="1118" y="502" class="t section-title">완료 조건</text>
+<text x="1092" y="535" class="t section-body">기준보다 우수한 그래프를</text>
+<text x="1092" y="561" class="t section-body">Best Registry에 등록·배포</text>
+<rect x="1070" y="592" width="440" height="158" rx="16" fill="#fff0f0"/>
+<rect x="1092" y="612" width="14" height="14" rx="4" fill="#ef6668"/>
+<text x="1118" y="626" class="t section-title">주의점</text>
+<text x="1092" y="659" class="t section-body">실행시가 아닌 설계·탐색 구조</text>
+<text x="1092" y="685" class="t section-body">별도 테스트로 과적합 방지</text>
+<text x="1092" y="711" class="t section-body">탐색 비용과 재현성을 관리</text>
+  <rect x="60" y="814" width="1480" height="38" rx="11" fill="#17191c"/>
+  <text x="88" y="840" class="t footer">핵심 흐름: 목표·지표 → 후보 그래프 생성 → 검증 실행 → 성능·비용 평가 → Best 저장 또는 재탐색</text>
+</svg>

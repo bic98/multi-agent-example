@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:42px;font-weight:800}.subtitle{font-size:20px;fill:#667085}
+      .card-title{font-size:26px;font-weight:800}.section{font-size:18px;font-weight:800}.body{font-size:20px}.minor{font-size:16px}.muted{fill:#667085}.white{fill:#fff}
+      .center{text-anchor:middle;dominant-baseline:middle}
+      .connector{fill:none;stroke:#30363d;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#30363d"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="-18" r="13" fill="#17191c"/>
+      <path d="M-17 -34 C-23 -40 -18 -48 -10 -48 C-7 -57 2 -58 6 -51 C14 -56 22 -50 20 -42 C27 -39 25 -32 18 -30 H-18 C-25 -31 -25 -39 -17 -34 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <rect x="-20" y="0" width="40" height="48" rx="13" fill="#17191c"/><rect x="-9" y="6" width="18" height="37" rx="5" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="ticket"><path d="M0 0 H78 V72 L68 66 L58 72 L48 66 L38 72 L28 66 L18 72 L8 66 L0 72 Z" fill="#fff3d8" stroke="#e8a302" stroke-width="2"/><path d="M14 18 H64 M14 34 H58 M14 50 H64" stroke="#c88900" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="bell"><path d="M-28 18 H28" stroke="#17191c" stroke-width="3" stroke-linecap="round"/><path d="M-20 14 Q-17 -17 0 -22 Q17 -17 20 14 Z" fill="#fff" stroke="#17191c" stroke-width="3"/><circle cx="0" cy="-28" r="5" fill="#2f9b65"/></g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="60" y="82" class="t title">전문 Agent 목록은 “누구를 언제 부를지” 설명하는 메뉴판이다</text>
+  <text x="60" y="120" class="t subtitle">모델·라우터는 name, description, 호출 조건과 입출력 계약을 비교하고 Runtime은 선택된 Agent만 활성화한다.</text>
+  <rect x="50" y="150" width="1500" height="650" rx="24" fill="#f7f9fc" stroke="#dfe3e8" stroke-width="2"/>
+
+  <g id="connectors">
+    <path id="request-to-router" d="M350 240 H430" class="connector" data-connector-from="user-request" data-connector-to="model-router" data-connector-min-run-in="24"/>
+    <path id="router-to-research" d="M500 300 V319 H235 V345" class="connector" data-connector-from="model-router" data-connector-to="research-agent" data-connector-min-run-in="24"/>
+    <path id="router-to-billing" d="M600 300 V345" class="connector" data-connector-from="model-router" data-connector-to="billing-agent" data-connector-min-run-in="24"/>
+    <path id="router-to-review" d="M700 300 V319 H975 V345" class="connector" data-connector-from="model-router" data-connector-to="review-agent" data-connector-min-run-in="24"/>
+    <path id="research-to-runtime" d="M235 685 V690 H560 V715" class="connector" data-connector-from="research-agent" data-connector-to="runtime" data-connector-min-run-in="24"/>
+    <path id="billing-to-runtime" d="M605 685 V715" class="connector" data-connector-from="billing-agent" data-connector-to="runtime" data-connector-min-run-in="24"/>
+    <path id="review-to-runtime" d="M975 685 V715" class="connector" data-connector-from="review-agent" data-connector-to="runtime" data-connector-min-run-in="24"/>
+  </g>
+
+  <rect id="user-request" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="70" y="180" width="280" height="120" rx="18" fill="#fff8e8" stroke="#f3b94f" stroke-width="2.5"/>
+  <use href="#ticket" transform="translate(94 203) scale(.72)"/>
+  <text x="170" y="219" class="t card-title" data-fit-in="user-request" data-fit-padding="14">사용자 요청</text>
+  <text x="165" y="252" class="t body" data-fit-in="user-request" data-fit-padding="14">도시 입지 분석 보고서</text>
+  <text x="165" y="279" class="t minor muted" data-fit-in="user-request" data-fit-padding="14">같은 목표 · 다른 전문 경로</text>
+
+  <rect id="model-router" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="430" y="180" width="340" height="120" rx="18" fill="#fdecec" stroke="#ef6668" stroke-width="2.5"/>
+  <use href="#chef" transform="translate(480 244) scale(.72)" style="--apron:#ef6668"/>
+  <text x="535" y="219" class="t card-title" data-fit-in="model-router" data-fit-padding="14">모델 / 라우터</text>
+  <text x="535" y="251" class="t body" data-fit-in="model-router" data-fit-padding="14">요청·설명·권한을 비교</text>
+  <text x="535" y="278" class="t minor muted" data-fit-in="model-router" data-fit-padding="14">호출 후보와 전달 범위를 선택</text>
+
+  <rect id="framework-aliases" data-text-container="true" data-avoid-connectors="true" x="850" y="180" width="670" height="120" rx="18" fill="#fff" stroke="#cfd5dc" stroke-width="2"/>
+  <text x="878" y="214" class="t section" data-fit-in="framework-aliases" data-fit-padding="14">프레임워크별 목록 별칭</text>
+  <rect id="alias-roster" data-text-container="true" x="1080" y="198" width="112" height="34" rx="9" fill="#eaf0ff"/><text x="1136" y="215" class="t minor center" data-center-in="alias-roster" data-fit-in="alias-roster" data-fit-padding="6">roster</text>
+  <rect id="alias-team" data-text-container="true" x="1206" y="198" width="100" height="34" rx="9" fill="#f3ecfb"/><text x="1256" y="215" class="t minor center" data-center-in="alias-team" data-fit-in="alias-team" data-fit-padding="6">team</text>
+  <rect id="alias-participants" data-text-container="true" x="1320" y="198" width="166" height="34" rx="9" fill="#eaf7f0"/><text x="1403" y="215" class="t minor center" data-center-in="alias-participants" data-fit-in="alias-participants" data-fit-padding="6">participants</text>
+  <text x="878" y="274" class="t body" data-fit-in="framework-aliases" data-fit-padding="14">이름만 다르고 “전문 Agent 후보 목록”이라는 의미는 같다.</text>
+
+  <rect id="research-agent" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="70" y="345" width="330" height="340" rx="20" fill="#fff" stroke="#4b79d8" stroke-width="2.5"/>
+  <rect x="70" y="345" width="10" height="340" rx="5" fill="#4b79d8"/>
+  <rect id="research-name" data-text-container="true" x="94" y="368" width="196" height="38" rx="9" fill="#eaf0ff"/><text x="192" y="387" class="t section center" data-center-in="research-name" data-fit-in="research-name" data-fit-padding="7">research_agent</text>
+  <use href="#chef" transform="translate(344 388) scale(.38)" style="--apron:#4b79d8"/>
+  <text x="94" y="441" class="t card-title" data-fit-in="research-agent" data-fit-padding="16">출처와 근거를 조사</text>
+  <rect id="research-when" data-text-container="true" x="94" y="452" width="282" height="66" rx="11" fill="#f7f8fa"/><text x="110" y="479" class="t section" data-fit-in="research-when" data-fit-padding="8">언제 호출</text><text x="110" y="502" class="t minor" data-fit-in="research-when" data-fit-padding="8">검증 가능한 자료가 필요할 때</text>
+  <rect id="research-io" data-text-container="true" x="94" y="526" width="282" height="76" rx="11" fill="#f7f8fa"/><text x="110" y="551" class="t minor" data-fit-in="research-io" data-fit-padding="10">입력  질문 · 범위 · 기준</text><text x="110" y="581" class="t minor" data-fit-in="research-io" data-fit-padding="10">출력  근거 묶음 · URL · 요약</text>
+  <rect id="research-handoff" data-text-container="true" x="94" y="614" width="282" height="48" rx="11" fill="#eaf7f0"/><text x="235" y="638" class="t minor center" data-center-in="research-handoff" data-fit-in="research-handoff" data-fit-padding="10">handoff 허용 → review_agent</text>
+
+  <rect id="billing-agent" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="440" y="345" width="330" height="340" rx="20" fill="#fff" stroke="#9a66d3" stroke-width="2.5"/>
+  <rect x="440" y="345" width="10" height="340" rx="5" fill="#9a66d3"/>
+  <rect id="billing-name" data-text-container="true" x="464" y="368" width="190" height="38" rx="9" fill="#f3ecfb"/><text x="559" y="387" class="t section center" data-center-in="billing-name" data-fit-in="billing-name" data-fit-padding="7">billing_agent</text>
+  <use href="#chef" transform="translate(714 388) scale(.38)" style="--apron:#9a66d3"/>
+  <text x="464" y="441" class="t card-title" data-fit-in="billing-agent" data-fit-padding="16">결제 상태와 조치 확인</text>
+  <rect id="billing-when" data-text-container="true" x="464" y="452" width="282" height="66" rx="11" fill="#f7f8fa"/><text x="480" y="479" class="t section" data-fit-in="billing-when" data-fit-padding="8">언제 호출</text><text x="480" y="502" class="t minor" data-fit-in="billing-when" data-fit-padding="8">결제·환불 문의를 분류했을 때</text>
+  <rect id="billing-io" data-text-container="true" x="464" y="526" width="282" height="76" rx="11" fill="#f7f8fa"/><text x="480" y="551" class="t minor" data-fit-in="billing-io" data-fit-padding="10">입력  고객 ID · 주문 ID</text><text x="480" y="581" class="t minor" data-fit-in="billing-io" data-fit-padding="10">출력  상태 · 다음 조치</text>
+  <rect id="billing-handoff" data-text-container="true" x="464" y="614" width="282" height="48" rx="11" fill="#eaf7f0"/><text x="605" y="638" class="t minor center" data-center-in="billing-handoff" data-fit-in="billing-handoff" data-fit-padding="10">handoff 허용 → router</text>
+
+  <rect id="review-agent" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="810" y="345" width="330" height="340" rx="20" fill="#fff" stroke="#ef6668" stroke-width="2.5"/>
+  <rect x="810" y="345" width="10" height="340" rx="5" fill="#ef6668"/>
+  <rect id="review-name" data-text-container="true" x="834" y="368" width="190" height="38" rx="9" fill="#fdecec"/><text x="929" y="387" class="t section center" data-center-in="review-name" data-fit-in="review-name" data-fit-padding="7">review_agent</text>
+  <use href="#chef" transform="translate(1084 388) scale(.38)" style="--apron:#ef6668"/>
+  <text x="834" y="441" class="t card-title" data-fit-in="review-agent" data-fit-padding="16">기준 검사와 실패 피드백</text>
+  <rect id="review-when" data-text-container="true" x="834" y="452" width="282" height="66" rx="11" fill="#f7f8fa"/><text x="850" y="479" class="t section" data-fit-in="review-when" data-fit-padding="8">언제 호출</text><text x="850" y="502" class="t minor" data-fit-in="review-when" data-fit-padding="8">산출물을 독립 기준으로 검토할 때</text>
+  <rect id="review-io" data-text-container="true" x="834" y="526" width="282" height="76" rx="11" fill="#f7f8fa"/><text x="850" y="551" class="t minor" data-fit-in="review-io" data-fit-padding="10">입력  초안 · 평가 기준</text><text x="850" y="581" class="t minor" data-fit-in="review-io" data-fit-padding="10">출력  실패 항목 · 수정 근거</text>
+  <rect id="review-handoff" data-text-container="true" x="834" y="614" width="282" height="48" rx="11" fill="#fff3d8"/><text x="975" y="638" class="t minor center" data-center-in="review-handoff" data-fit-in="review-handoff" data-fit-padding="10">handoff 허용 안 함</text>
+
+  <rect id="runtime" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="500" y="715" width="600" height="85" rx="18" fill="#eaf7f0" stroke="#2f9b65" stroke-width="2.5"/>
+  <use href="#bell" transform="translate(548 760) scale(.70)"/>
+  <text x="590" y="750" class="t card-title" data-fit-in="runtime" data-fit-padding="10">Runtime가 선택된 Agent를 활성화</text>
+  <text x="590" y="778" class="t minor muted" data-fit-in="runtime" data-fit-padding="10">허용된 입력만 전달하고 반환 계약을 확인</text>
+
+  <rect id="footer" data-text-container="true" x="60" y="812" width="1480" height="40" rx="11" fill="#17191c"/>
+  <text x="90" y="839" class="t body white" data-fit-in="footer" data-fit-padding="8">핵심: Agent 목록은 자동 실행 목록이 아니라, 모델이 역할·호출 조건·입출력·handoff 권한을 비교하는 선택 메뉴다.</text>
+</svg>

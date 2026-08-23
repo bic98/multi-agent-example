@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/agent-manifest.schema.json",
+  "name": "brief_proposal_agent",
+  "description": "문의와 RFP를 검증 가능한 요구사항과 제안 구조로 변환",
+  "when_to_use": ["초기 문의", "RFP 분석", "범위 옵션 작성"],
+  "inputs": ["project_context", "client_request", "rfp_refs"],
+  "outputs": ["requirement_matrix", "clarification_questions", "scope_options", "exclusions"],
+  "handoff_to": ["experience_spatial_agent", "media_content_agent", "interactive_ai_agent", "av_system_integration_agent", "budget_procurement_agent", "rights_asset_protection_agent"],
+  "side_effect_policy": "read_only",
+  "completion_criteria": ["모호한 요구가 사실·가정·질문으로 분류됨", "책임 Agent가 지정됨"],
+  "max_attempts": 2
+}

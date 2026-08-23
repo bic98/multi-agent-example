@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam activity {
+  BorderColor #5B6B82
+  BackgroundColor #F8FAFC
+  DiamondBackgroundColor #FFECBD
+  DiamondBorderColor #E8A302
+}
+
+start
+:질문과 평가 기준 고정;
+fork
+  :제안 Agent A\n독립 답안과 근거;
+fork again
+  :제안 Agent B\n독립 답안과 근거;
+fork again
+  :제안 Agent C\n독립 답안과 근거;
+end fork
+:Critic이 주장·근거 교차 검토;
+:Judge가 점수·투표·합의 계산;
+if (합의 기준 충족?) then (예)
+  :최종 결론과 소수 의견 기록;
+else (아니오)
+  :쟁점만 다음 라운드로 전달;
+  :최대 라운드에서 사용자 검토;
+endif
+stop
+@enduml

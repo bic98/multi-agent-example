@@ -1,0 +1,13 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 25},
+  "boxes": [
+    {"id": "header", "x": 55, "y": 48, "w": 1490, "h": 82, "parent": "safe"},
+    {"id": "roster", "x": 55, "y": 142, "w": 1490, "h": 150, "parent": "safe", "data_text_container": true, "text_padding": 12},
+    {"id": "agent-tool", "x": 55, "y": 330, "w": 350, "h": 470, "parent": "safe", "collision_group": "modes", "data_text_container": true, "text_padding": 12},
+    {"id": "handoff", "x": 430, "y": 330, "w": 350, "h": 470, "parent": "safe", "collision_group": "modes", "data_text_container": true, "text_padding": 12},
+    {"id": "handoff-ticket", "x": 569, "y": 458, "w": 72, "h": 48, "parent": "handoff", "data_text_container": true, "text_padding": 8},
+    {"id": "manager", "x": 805, "y": 330, "w": 350, "h": 470, "parent": "safe", "collision_group": "modes", "data_text_container": true, "text_padding": 12},
+    {"id": "deterministic", "x": 1180, "y": 330, "w": 365, "h": 470, "parent": "safe", "collision_group": "modes", "data_text_container": true, "text_padding": 12},
+    {"id": "footer", "x": 55, "y": 814, "w": 1490, "h": 38, "parent": "safe"}
+  ]
+}

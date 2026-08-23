@@ -1,0 +1,21 @@
+{
+  "semantic_mapping": "주문표 = 입력, 파트 셰프 = 단계별 Agent, 다음 조리대로 넘기는 접시 = 이전 단계 출력, 완성 접시 = 최종 결과",
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 18},
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 80, "parent": "safe", "collision_group": "page"},
+    {"id": "main_visual", "x": 60, "y": 150, "w": 950, "h": 630, "parent": "safe", "collision_group": "page"},
+    {"id": "explanation", "x": 1040, "y": 150, "w": 500, "h": 630, "parent": "safe", "collision_group": "page"},
+    {"id": "footer", "x": 60, "y": 814, "w": 1480, "h": 38, "parent": "safe", "collision_group": "page"},
+    {"id": "visual_header", "x": 88, "y": 178, "w": 894, "h": 62, "parent": "main_visual"},
+    {"id": "input_ticket", "x": 88, "y": 318, "w": 88, "h": 130, "parent": "main_visual", "collision_group": "sequence"},
+    {"id": "research_agent", "x": 198, "y": 270, "w": 130, "h": 300, "parent": "main_visual", "collision_group": "sequence"},
+    {"id": "analysis_agent", "x": 362, "y": 270, "w": 130, "h": 300, "parent": "main_visual", "collision_group": "sequence"},
+    {"id": "writing_agent", "x": 526, "y": 270, "w": 130, "h": 300, "parent": "main_visual", "collision_group": "sequence"},
+    {"id": "review_agent", "x": 690, "y": 270, "w": 130, "h": 300, "parent": "main_visual", "collision_group": "sequence"},
+    {"id": "output_plate", "x": 860, "y": 318, "w": 120, "h": 130, "parent": "main_visual", "collision_group": "sequence"},
+    {"id": "suitable", "x": 1072, "y": 218, "w": 436, "h": 95, "parent": "explanation", "collision_group": "explain"},
+    {"id": "roles", "x": 1072, "y": 331, "w": 436, "h": 135, "parent": "explanation", "collision_group": "explain"},
+    {"id": "completion", "x": 1072, "y": 484, "w": 436, "h": 90, "parent": "explanation", "collision_group": "explain"},
+    {"id": "caution", "x": 1072, "y": 592, "w": 436, "h": 130, "parent": "explanation", "collision_group": "explain"}
+  ]
+}

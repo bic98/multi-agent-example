@@ -1,0 +1,16 @@
+{
+  "canvas": {"width": 1600, "height": 720, "safe_margin": 48, "min_gap": 0},
+  "boxes": [
+    {"id": "header", "x": 65, "y": 48, "w": 1470, "h": 82, "parent": "safe"},
+    {"id": "request", "x": 55, "y": 170, "w": 260, "h": 390, "parent": "safe", "collision_group": "steps", "min_gap": 28},
+    {"id": "model", "x": 400, "y": 170, "w": 320, "h": 390, "parent": "safe", "collision_group": "steps", "min_gap": 28},
+    {"id": "model-copy", "x": 550, "y": 272, "w": 158, "h": 93, "parent": "model"},
+    {"id": "tool-call-code", "x": 438, "y": 462, "w": 246, "h": 66, "parent": "model"},
+    {"id": "harness", "x": 805, "y": 170, "w": 300, "h": 390, "parent": "safe", "collision_group": "steps", "min_gap": 28},
+    {"id": "harness-allow", "x": 842, "y": 260, "w": 226, "h": 58, "parent": "harness", "collision_group": "harness-checks", "min_gap": 16},
+    {"id": "harness-safety", "x": 842, "y": 334, "w": 226, "h": 58, "parent": "harness", "collision_group": "harness-checks", "min_gap": 16},
+    {"id": "harness-scope", "x": 842, "y": 408, "w": 226, "h": 58, "parent": "harness", "collision_group": "harness-checks", "min_gap": 16},
+    {"id": "tools", "x": 1190, "y": 145, "w": 350, "h": 440, "parent": "safe", "collision_group": "steps", "min_gap": 28},
+    {"id": "return-label", "x": 470, "y": 600, "w": 760, "h": 48, "parent": "safe"}
+  ]
+}

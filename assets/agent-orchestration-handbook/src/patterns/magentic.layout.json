@@ -1,0 +1,35 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "semantic_mapping": {
+    "head_chef": "Magentic Manager",
+    "order_and_task_board": "complex task and Task Ledger",
+    "part_chefs": "specialist Agent roster",
+    "progress_board": "Progress Ledger",
+    "kitchen_route": "select, observe, complete-or-replan control loop"
+  },
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 76, "parent": "safe"},
+    {"id": "main", "x": 60, "y": 150, "w": 950, "h": 630, "parent": "safe", "collision_group": "cards", "min_gap": 24},
+    {"id": "explanation", "x": 1040, "y": 150, "w": 500, "h": 630, "parent": "safe", "collision_group": "cards", "min_gap": 24},
+    {"id": "footer", "x": 60, "y": 814, "w": 1480, "h": 38, "parent": "safe"},
+    {"id": "magentic-task-card", "x": 90, "y": 205, "w": 120, "h": 70, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "manager", "x": 230, "y": 190, "w": 125, "h": 165, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "magentic-task-ledger", "x": 390, "y": 205, "w": 170, "h": 92, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "magentic-selector", "x": 610, "y": 215, "w": 140, "h": 70, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "magentic-roster", "x": 790, "y": 185, "w": 185, "h": 165, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "magentic-progress-ledger", "x": 760, "y": 410, "w": 200, "h": 90, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "complete", "x": 570, "y": 415, "w": 150, "h": 115, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "progressing", "x": 370, "y": 430, "w": 150, "h": 110, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "magentic-incomplete-no", "x": 530, "y": 438, "w": 58, "h": 26, "parent": "main", "collision_group": "connector-labels"},
+    {"id": "magentic-continue-label", "x": 510, "y": 365, "w": 112, "h": 27, "parent": "main", "collision_group": "connector-labels"},
+    {"id": "magentic-complete-yes", "x": 656, "y": 548, "w": 42, "h": 26, "parent": "main", "collision_group": "connector-labels"},
+    {"id": "magentic-replan", "x": 205, "y": 565, "w": 145, "h": 68, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "magentic-final-card", "x": 585, "y": 600, "w": 220, "h": 100, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "magentic-final-plate", "x": 597, "y": 627, "w": 84, "h": 40, "parent": "magentic-final-card"},
+    {"id": "magentic-final-copy", "x": 685, "y": 626, "w": 108, "h": 55, "parent": "magentic-final-card"},
+    {"id": "use_case", "x": 1070, "y": 280, "w": 440, "h": 100, "parent": "explanation", "collision_group": "explanation_sections", "min_gap": 14},
+    {"id": "roles", "x": 1070, "y": 402, "w": 440, "h": 116, "parent": "explanation", "collision_group": "explanation_sections", "min_gap": 14},
+    {"id": "done", "x": 1070, "y": 540, "w": 440, "h": 84, "parent": "explanation", "collision_group": "explanation_sections", "min_gap": 14},
+    {"id": "caution", "x": 1070, "y": 646, "w": 440, "h": 104, "parent": "explanation", "collision_group": "explanation_sections", "min_gap": 14}
+  ]
+}

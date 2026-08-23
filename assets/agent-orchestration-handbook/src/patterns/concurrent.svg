@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:42px;font-weight:800}.subtitle{font-size:20px;fill:#6b7280}.card-title{font-size:28px;font-weight:800}
+      .node-title{font-size:20px;font-weight:800}.body{font-size:20px}.minor{font-size:16px}.muted{fill:#6b7280}.white{fill:#fff}
+      .card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.node{fill:#fff;stroke:#cfd5dc;stroke-width:2}
+      .flow{stroke:#30363d;stroke-width:3;fill:none;marker-end:url(#arrow)}.result{stroke:#2f9b65;stroke-width:3;fill:none;marker-end:url(#greenArrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="-22" r="14" fill="#17191c"/>
+      <path d="M-18,-39 C-25,-45 -21,-55 -12,-56 C-10,-66 1,-68 5,-60 C14,-66 23,-59 21,-50 C29,-47 27,-38 20,-35 H-19 C-27,-36 -27,-45 -18,-39 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <rect x="-22" y="-5" width="44" height="55" rx="14" fill="#17191c"/>
+      <rect x="-10" y="2" width="20" height="43" rx="5" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="ticket">
+      <path d="M0 0 H74 V94 H0 V0 M12 18 H62 M12 35 H55 M12 52 H62 M12 69 H48" fill="#f3b94f" stroke="#17191c" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="58" cy="79" r="8" fill="#fff" stroke="#17191c" stroke-width="2"/>
+    </g>
+    <g id="plate">
+      <ellipse cx="0" cy="16" rx="36" ry="13" fill="#dfe3e8" stroke="#17191c" stroke-width="2"/>
+      <path d="M-26 12 C-22 -18 22 -18 26 12 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <circle cx="0" cy="-14" r="4" fill="#2f9b65"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="60" y="82" class="t title">Concurrent | 주문 하나를 여러 파트가 동시에 조리하는 주방</text>
+  <text x="62" y="118" class="t subtitle">독립 하위 작업을 병렬로 실행하고 집계기가 결과를 모으는 Fan-out / Fan-in 구조</text>
+
+  <rect x="60" y="150" width="950" height="630" rx="22" class="card"/>
+  <rect x="60" y="150" width="12" height="630" rx="6" fill="#4b79d8"/>
+  <text x="92" y="194" class="t card-title">분배 셰프가 세 파트에 동시에 주문하고 패스에서 합친다</text>
+  <text x="92" y="225" class="t minor muted">검은선 = 독립 작업 위임 · 초록선 = 각 파트 결과를 집계기로 모으는 Fan-in</text>
+
+  <g transform="translate(97 377)"><use href="#ticket"/></g>
+  <text x="134" y="507" text-anchor="middle" class="t node-title">동일 입력</text>
+
+  <rect x="215" y="325" width="160" height="210" rx="18" class="node"/>
+  <rect x="215" y="325" width="160" height="8" rx="4" fill="#f3b94f"/>
+  <text x="295" y="367" text-anchor="middle" class="t node-title">작업 분배</text>
+  <g transform="translate(295 445) scale(1.15)" style="--apron:#ef6668"><use href="#chef"/></g>
+  <text x="295" y="513" text-anchor="middle" class="t minor muted">같은 입력 또는</text>
+  <text x="295" y="533" text-anchor="middle" class="t minor muted">독립 하위 작업</text>
+
+  <rect x="435" y="250" width="230" height="110" rx="16" class="node"/>
+  <rect x="435" y="250" width="10" height="110" rx="5" fill="#4b79d8"/>
+  <g transform="translate(487 310)" style="--apron:#4b79d8"><use href="#chef"/></g>
+  <text x="535" y="291" class="t node-title">조사 Agent</text>
+  <text x="535" y="323" class="t minor muted">자료·근거 조사</text>
+
+  <rect x="435" y="390" width="230" height="110" rx="16" class="node"/>
+  <rect x="435" y="390" width="10" height="110" rx="5" fill="#9a66d3"/>
+  <g transform="translate(487 450)" style="--apron:#9a66d3"><use href="#chef"/></g>
+  <text x="535" y="431" class="t node-title">위험 Agent</text>
+  <text x="535" y="463" class="t minor muted">위험·제약 분석</text>
+
+  <rect x="435" y="530" width="230" height="110" rx="16" class="node"/>
+  <rect x="435" y="530" width="10" height="110" rx="5" fill="#ef6668"/>
+  <g transform="translate(487 590)" style="--apron:#ef6668"><use href="#chef"/></g>
+  <text x="535" y="571" class="t node-title">비용 Agent</text>
+  <text x="535" y="603" class="t minor muted">비용·일정 계산</text>
+
+  <rect x="730" y="325" width="140" height="210" rx="18" class="node"/>
+  <rect x="730" y="325" width="140" height="8" rx="4" fill="#2f9b65"/>
+  <text x="800" y="367" text-anchor="middle" class="t node-title">결과 집계</text>
+  <rect x="758" y="395" width="84" height="82" rx="10" fill="#eaf7f0" stroke="#2f9b65" stroke-width="2"/>
+  <path d="M772 415 H828 M772 433 H828 M772 451 H816" stroke="#2f9b65" stroke-width="3" stroke-linecap="round"/>
+  <text x="800" y="509" text-anchor="middle" class="t minor muted">충돌 해결</text>
+  <text x="800" y="530" text-anchor="middle" class="t minor muted">통합 규칙</text>
+
+  <g transform="translate(939 415)"><use href="#plate"/></g>
+  <text x="939" y="483" text-anchor="middle" class="t node-title" fill="#2f9b65">통합 결과</text>
+
+  <path d="M171 425 H211" class="flow"/>
+  <path d="M375 375 C400 375 402 305 431 305" class="flow"/>
+  <path d="M375 430 C400 430 402 445 431 445" class="flow"/>
+  <path d="M375 485 C400 485 402 585 431 585" class="flow"/>
+  <path d="M665 305 C700 305 700 383 726 395" class="result"/>
+  <path d="M665 445 H726" class="result"/>
+  <path d="M665 585 C700 585 700 477 726 465" class="result"/>
+  <path d="M870 430 H897" class="result"/>
+
+  <rect x="220" y="664" width="610" height="56" rx="14" fill="#f7f8fa" stroke="#dfe3e8" stroke-width="2"/>
+  <text x="525" y="698" text-anchor="middle" class="t body">세 파트는 서로의 선행 결과를 기다리지 않고 동시에 실행된다</text>
+
+  <rect x="1040" y="150" width="500" height="630" rx="22" class="card"/>
+  <text x="1072" y="194" class="t card-title">패턴 설명</text>
+
+  <rect x="1072" y="218" width="436" height="95" rx="14" fill="#fff8e8" stroke="#f3b94f" stroke-width="2"/>
+  <text x="1092" y="246" class="t minor" font-weight="800" fill="#8a5a00">적합한 업무</text>
+  <text x="1092" y="282" class="t body">독립 하위 작업 · 다중 관점 · 빠른 응답</text>
+
+  <rect x="1072" y="331" width="436" height="135" rx="14" fill="#eef4ff" stroke="#4b79d8" stroke-width="2"/>
+  <text x="1092" y="359" class="t minor" font-weight="800" fill="#2858b5">Agent 역할</text>
+  <text x="1092" y="394" class="t body">분배기: 입력·하위 작업 배분</text>
+  <text x="1092" y="425" class="t body">전문 Agent: 서로 독립적으로 실행</text>
+  <text x="1092" y="456" class="t body">집계기: 결과 충돌 해결·통합</text>
+
+  <rect x="1072" y="484" width="436" height="90" rx="14" fill="#eaf7f0" stroke="#2f9b65" stroke-width="2"/>
+  <text x="1092" y="512" class="t minor" font-weight="800" fill="#1f744b">완료 조건</text>
+  <text x="1092" y="548" class="t body">필수 결과 수집 + 통합 규칙 통과</text>
+
+  <rect x="1072" y="592" width="436" height="130" rx="14" fill="#fdf0f0" stroke="#ef6668" stroke-width="2"/>
+  <text x="1092" y="620" class="t minor" font-weight="800" fill="#b63c41">주의점</text>
+  <text x="1092" y="656" class="t body">병렬 수만큼 비용 증가 · 결과 충돌 가능</text>
+  <text x="1092" y="689" class="t body">선행 결과가 필요한 작업에는 부적합</text>
+
+  <rect x="60" y="814" width="1480" height="38" rx="10" fill="#17191c"/>
+  <text x="92" y="840" class="t body white">핵심: 병렬성은 Agent 수가 아니라 하위 작업의 독립성과 집계 규칙으로 결정한다</text>
+</svg>

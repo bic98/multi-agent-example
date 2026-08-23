@@ -1,0 +1,38 @@
+direction: right
+
+coordinator: Coordinator {
+  shape: hexagon
+  style.fill: "#C2E5FF"
+  style.stroke: "#2563EB"
+}
+
+board: Shared Blackboard {
+  shape: stored_data
+  style.fill: "#FFF8E6"
+  style.stroke: "#E8A302"
+}
+
+agents: Specialist Agents {
+  style.fill: "#F7FAFC"
+  researcher: Researcher
+  planner: Planner
+  builder: Builder
+  verifier: Verifier
+}
+
+output: Versioned Artifact {
+  shape: page
+  style.fill: "#CDF4D3"
+  style.stroke: "#3E9B4B"
+}
+
+coordinator -> board: 작업·상태 등록
+board -> agents.researcher: 미해결 근거
+agents.researcher -> board: 출처·사실
+board -> agents.planner: 최신 상태
+agents.planner -> board: 계획·결정
+board -> agents.builder: 승인 작업
+agents.builder -> board: 산출물·변경
+board -> agents.verifier: 검증 요청
+agents.verifier -> board: 테스트·판정
+board -> output: 승인 버전

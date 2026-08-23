@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:40px;font-weight:800}.sub{font-size:20px;fill:#667085}
+      .h{font-size:26px;font-weight:800}.body{font-size:20px}.small{font-size:16px}.muted{fill:#667085}.white{fill:#fff}
+      .center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}
+      .flow{fill:none;stroke:#30363d;stroke-width:3;marker-end:url(#arrow)}
+      .pass{fill:none;stroke:#2f9b65;stroke-width:3;marker-end:url(#green-arrow)}
+      .block{fill:none;stroke:#ef6668;stroke-width:3;marker-end:url(#coral-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L13 7 L1 13 Z" fill="#30363d"/>
+    </marker>
+    <marker id="green-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L13 7 L1 13 Z" fill="#2f9b65"/>
+    </marker>
+    <marker id="coral-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L13 7 L1 13 Z" fill="#ef6668"/>
+    </marker>
+    <g id="ticket-icon">
+      <path d="M-34 -30 H34 V28 L24 22 L14 28 L4 22 L-6 28 L-16 22 L-26 28 L-34 22 Z" fill="#fff4d6" stroke="#d89c2d" stroke-width="2"/>
+      <path d="M-22 -14 H20 M-22 0 H12 M-22 14 H18" stroke="#d89c2d" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="chef-mini">
+      <circle cx="0" cy="-12" r="14" fill="#17191c"/>
+      <path d="M-18,-29 C-25,-35 -20,-44 -11,-44 C-8,-54 3,-55 7,-47 C16,-52 25,-45 22,-37 C31,-33 28,-25 18,-24 H-18 C-27,-25 -27,-34 -18,-29 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <rect x="-21" y="7" width="42" height="52" rx="14" fill="#17191c"/>
+      <rect x="-10" y="13" width="20" height="40" rx="5" fill="var(--apron,#ef6668)"/>
+    </g>
+    <g id="shield-icon">
+      <path d="M0 -35 L30 -23 V2 Q26 28 0 40 Q-26 28 -30 2 V-23 Z" fill="#eef3ff" stroke="#4b79d8" stroke-width="3"/>
+      <path d="M-14 1 L-3 13 L17 -13" fill="none" stroke="#2f9b65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="audit-icon">
+      <rect x="-34" y="-32" width="68" height="64" rx="10" fill="#edf8f2" stroke="#2f9b65" stroke-width="2"/>
+      <path d="M-20 -14 H20 M-20 0 H14 M-20 14 H5" stroke="#2f9b65" stroke-width="5" stroke-linecap="round"/>
+      <path d="M12 13 L20 21 L33 4" fill="none" stroke="#17191c" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <rect id="guard-header" data-text-container="true" x="60" y="48" width="1480" height="80" fill="none"/>
+  <text x="60" y="86" class="t title" data-fit-in="guard-header" data-fit-padding="0">Production Guardrails — 모델의 제안을 안전한 실행으로 바꾸는 검수 라인</text>
+  <text x="60" y="120" class="t sub" data-fit-in="guard-header" data-fit-padding="0">모델은 호출을 제안하고, 하네스가 schema·permission·policy·승인·감사·rollback을 강제한다.</text>
+
+  <rect x="60" y="150" width="1480" height="630" rx="24" fill="#f8fafc" stroke="#dfe3e8" stroke-width="2"/>
+
+  <!-- Main and branch connectors -->
+  <path id="request-to-proposal" d="M270 325 H329" class="flow" data-connector-from="request-node" data-connector-to="proposal-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="proposal-to-gate" d="M570 325 H629" class="flow" data-connector-from="proposal-node" data-connector-to="gate-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="gate-to-approval" d="M910 320 H989" class="flow" data-connector-from="gate-node" data-connector-to="approval-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="approval-to-runtime" d="M1210 320 H1319" class="flow" data-connector-from="approval-node" data-connector-to="runtime-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="gate-auto-pass" d="M770 200 V175 H1425 V249" class="pass" data-connector-from="gate-node" data-connector-to="runtime-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="gate-block" d="M770 430 V559" class="block" data-connector-from="gate-node" data-connector-to="blocked-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="approval-block" d="M1100 400 V500 H770 V559" class="block" data-connector-from="approval-node" data-connector-to="blocked-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="runtime-to-audit" d="M1425 400 V480 H1305 V559" class="pass" data-connector-from="runtime-node" data-connector-to="audit-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+
+  <rect id="auto-pass-label" data-text-container="true" data-avoid-connectors="true" x="1050" y="135" width="140" height="30" rx="8" fill="#edf8f2"/>
+  <text x="1120" y="150" class="t small center" fill="#2f9b65" data-center-in="auto-pass-label" data-fit-in="auto-pass-label" data-fit-padding="5">저위험 · 자동 통과</text>
+
+  <!-- Request -->
+  <rect id="request-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="70" y="250" width="200" height="150" rx="20" fill="#fff8e8" stroke="#f3b94f" stroke-width="2"/>
+  <g transform="translate(118 330)"><use href="#ticket-icon"/></g>
+  <text x="100" y="291" class="t h" data-fit-in="request-node" data-fit-padding="16">사용자 요청</text>
+  <text x="155" y="325" class="t body" data-fit-in="request-node" data-fit-padding="16">목표 · 입력</text>
+  <text x="155" y="351" class="t small muted" data-fit-in="request-node" data-fit-padding="16">변경 범위 · 기준</text>
+
+  <!-- Model proposal -->
+  <rect id="proposal-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="330" y="220" width="240" height="210" rx="20" fill="#ffffff" stroke="#ef6668" stroke-width="2"/>
+  <g transform="translate(370 318) scale(.85)" style="--apron:#ef6668"><use href="#chef-mini"/></g>
+  <text x="408" y="260" class="t h" data-fit-in="proposal-node" data-fit-padding="12">모델 제안</text>
+  <text x="408" y="291" class="t body" data-fit-in="proposal-node" data-fit-padding="12">Tool / Agent 호출</text>
+  <text x="408" y="317" class="t small muted" data-fit-in="proposal-node" data-fit-padding="12">이름 · 인수 · 기대 결과</text>
+  <rect id="proposal-payload" data-text-container="true" x="365" y="355" width="170" height="48" rx="10" fill="#17191c"/>
+  <text x="450" y="379" class="t small white center" data-center-in="proposal-payload" data-fit-in="proposal-payload" data-fit-padding="6">call(args) 제안</text>
+
+  <!-- Gate -->
+  <rect id="gate-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="630" y="200" width="280" height="230" rx="22" fill="#ffffff" stroke="#4b79d8" stroke-width="2.5"/>
+  <g transform="translate(680 250) scale(.65)"><use href="#shield-icon"/></g>
+  <text x="730" y="245" class="t h" data-fit-in="gate-node" data-fit-padding="18">하네스 검수대</text>
+  <text x="714" y="272" class="t small muted" data-fit-in="gate-node" data-fit-padding="18">실행 전에 결정론적으로 확인</text>
+  <rect id="schema-chip" data-text-container="true" x="660" y="286" width="220" height="36" rx="9" fill="#eaf0ff"/>
+  <text x="770" y="304" class="t small center" data-center-in="schema-chip" data-fit-in="schema-chip" data-fit-padding="6">SCHEMA · 형식/필수 인수</text>
+  <rect id="permission-chip" data-text-container="true" x="660" y="332" width="220" height="36" rx="9" fill="#f3ecfb"/>
+  <text x="770" y="350" class="t small center" data-center-in="permission-chip" data-fit-in="permission-chip" data-fit-padding="6">PERMISSION · 허용 범위</text>
+  <rect id="policy-chip" data-text-container="true" x="660" y="378" width="220" height="36" rx="9" fill="#fdecec"/>
+  <text x="770" y="396" class="t small center" data-center-in="policy-chip" data-fit-in="policy-chip" data-fit-padding="6">POLICY · 조직 규칙</text>
+
+  <!-- Human approval -->
+  <rect id="approval-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="990" y="240" width="220" height="160" rx="20" fill="#ffffff" stroke="#9a66d3" stroke-width="2"/>
+  <circle cx="1035" cy="320" r="25" fill="#f3ecfb" stroke="#9a66d3" stroke-width="2"/>
+  <path d="M1024 320 L1032 328 L1048 309" fill="none" stroke="#9a66d3" stroke-width="4" stroke-linecap="round"/>
+  <text x="1075" y="277" class="t h" data-fit-in="approval-node" data-fit-padding="12">Human</text>
+  <text x="1075" y="305" class="t h" data-fit-in="approval-node" data-fit-padding="12">approval</text>
+  <text x="1075" y="330" class="t small" data-fit-in="approval-node" data-fit-padding="12">금액 · 외부 전송</text>
+  <text x="1075" y="354" class="t small muted" data-fit-in="approval-node" data-fit-padding="12">파괴적 변경은 서명</text>
+  <rect id="approval-risk" data-text-container="true" x="1030" y="356" width="145" height="28" rx="8" fill="#f3ecfb"/>
+  <text x="1102.5" y="370" class="t small center" data-center-in="approval-risk" data-fit-in="approval-risk" data-fit-padding="4">필요할 때만 개입</text>
+
+  <!-- Runtime -->
+  <rect id="runtime-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1320" y="250" width="210" height="150" rx="20" fill="#ffffff" stroke="#2f9b65" stroke-width="2"/>
+  <g transform="translate(1360 340) scale(.72)" style="--apron:#2f9b65"><use href="#chef-mini"/></g>
+  <text x="1400" y="287" class="t h" data-fit-in="runtime-node" data-fit-padding="12">Runtime</text>
+  <text x="1400" y="315" class="t h" data-fit-in="runtime-node" data-fit-padding="12">실행</text>
+  <text x="1400" y="342" class="t body" data-fit-in="runtime-node" data-fit-padding="12">파일 · 웹 · API</text>
+  <text x="1400" y="368" class="t small muted" data-fit-in="runtime-node" data-fit-padding="12">실제 부작용</text>
+
+  <!-- Blocked branch -->
+  <rect id="blocked-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="630" y="560" width="280" height="120" rx="18" fill="#fff0f0" stroke="#ef6668" stroke-width="2"/>
+  <circle cx="680" cy="620" r="24" fill="#ef6668"/>
+  <path d="M668 608 L692 632 M692 608 L668 632" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <text x="720" y="600" class="t h" data-fit-in="blocked-node" data-fit-padding="16">차단 · 수정 요청</text>
+  <text x="720" y="632" class="t body" data-fit-in="blocked-node" data-fit-padding="16">실행하지 않고 반환</text>
+  <text x="720" y="658" class="t small muted" data-fit-in="blocked-node" data-fit-padding="16">사유와 고칠 필드를 제시</text>
+
+  <!-- Audit / rollback -->
+  <rect id="audit-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1080" y="560" width="450" height="140" rx="20" fill="#edf8f2" stroke="#2f9b65" stroke-width="2"/>
+  <g transform="translate(1130 625)"><use href="#audit-icon"/></g>
+  <text x="1180" y="601" class="t h" data-fit-in="audit-node" data-fit-padding="12">Audit / rollback 결과</text>
+  <text x="1180" y="627" class="t body" data-fit-in="audit-node" data-fit-padding="12">누가 · 무엇을 · 언제 실행했는지 기록</text>
+  <text x="1180" y="653" class="t small muted" data-fit-in="audit-node" data-fit-padding="12">실패 시 보상 작업·되돌리기 경로 보존</text>
+  <rect id="audit-trace" data-text-container="true" x="1180" y="663" width="80" height="30" rx="7" fill="#ffffff"/>
+  <text x="1220" y="678" class="t small center" data-center-in="audit-trace" data-fit-in="audit-trace" data-fit-padding="3">TRACE</text>
+  <rect id="audit-change" data-text-container="true" x="1272" y="663" width="130" height="30" rx="7" fill="#ffffff"/>
+  <text x="1337" y="678" class="t small center" data-center-in="audit-change" data-fit-in="audit-change" data-fit-padding="3">BEFORE/AFTER</text>
+  <rect id="audit-rollback" data-text-container="true" x="1414" y="663" width="86" height="30" rx="7" fill="#ffffff"/>
+  <text x="1457" y="678" class="t small center" data-center-in="audit-rollback" data-fit-in="audit-rollback" data-fit-padding="3">ROLLBACK</text>
+
+  <rect id="guard-footer" data-text-container="true" x="60" y="812" width="1480" height="40" rx="11" fill="#17191c"/>
+  <text x="90" y="838" class="t body white" data-fit-in="guard-footer" data-fit-padding="8">핵심: 모델은 실행을 제안할 뿐, 하네스가 검증·승인·기록·되돌리기를 강제한다.</text>
+</svg>

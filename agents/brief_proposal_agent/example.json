@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-002", "goal": "야간 미디어아트 제안", "request": "국가유산을 활용한 야간 콘텐츠가 필요하다" },
+  "expected": { "status": "needs_input", "deliverables": ["requirement_matrix", "clarification_questions"], "open_questions": ["대상 장소와 운영 기간은 무엇인가?"] }
+}

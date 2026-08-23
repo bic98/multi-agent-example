@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/agent-manifest.schema.json",
+  "name": "av_system_integration_agent",
+  "description": "프로젝터·LED·음향·센서·서버·네트워크 시스템 통합",
+  "when_to_use": ["장비 설계", "신호 흐름 검토", "현장 시스템 업그레이드"],
+  "inputs": ["project_context", "spatial_spec", "display_scene_spec", "inventory"],
+  "outputs": ["BOM", "signal_flow", "rack_cable_map", "redundancy_plan"],
+  "handoff_to": ["budget_procurement_agent", "integration_qa_agent", "installation_operations_agent"],
+  "side_effect_policy": "approval_required",
+  "completion_criteria": ["미지정 연결이 없음", "단일 장애점과 예비 경로가 표시됨"],
+  "max_attempts": 2
+}

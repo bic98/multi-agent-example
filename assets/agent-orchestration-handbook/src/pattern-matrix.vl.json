@@ -1,0 +1,35 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Multi-agent orchestration pattern trade-off matrix",
+  "width": 760,
+  "height": 360,
+  "data": {
+    "values": [
+      {"pattern":"Sequential","latency":4,"cost":2,"control":5,"adaptability":1,"quality":3},
+      {"pattern":"Concurrent","latency":2,"cost":4,"control":4,"adaptability":2,"quality":4},
+      {"pattern":"Handoff","latency":3,"cost":3,"control":3,"adaptability":4,"quality":3},
+      {"pattern":"Group Chat","latency":4,"cost":5,"control":2,"adaptability":4,"quality":4},
+      {"pattern":"Magentic","latency":5,"cost":5,"control":2,"adaptability":5,"quality":5},
+      {"pattern":"Review-Refine","latency":4,"cost":4,"control":4,"adaptability":3,"quality":5},
+      {"pattern":"Agent-as-Tools","latency":3,"cost":3,"control":5,"adaptability":3,"quality":4},
+      {"pattern":"MoA","latency":5,"cost":5,"control":3,"adaptability":3,"quality":5},
+      {"pattern":"Blackboard","latency":3,"cost":3,"control":4,"adaptability":4,"quality":4}
+    ]
+  },
+  "transform": [
+    {"fold":["latency","cost","control","adaptability","quality"],"as":["metric","score"]},
+    {"calculate":"datum.metric === 'latency' ? '지연' : datum.metric === 'cost' ? '비용' : datum.metric === 'control' ? '통제성' : datum.metric === 'adaptability' ? '적응성' : '품질 잠재력'","as":"metricLabel"}
+  ],
+  "mark": {"type":"rect","cornerRadius":3},
+  "encoding": {
+    "x": {"field":"metricLabel","type":"nominal","title":null,"sort":["지연","비용","통제성","적응성","품질 잠재력"],"axis":{"labelAngle":0}},
+    "y": {"field":"pattern","type":"nominal","title":null,"sort":["Sequential","Concurrent","Handoff","Group Chat","Magentic","Review-Refine","Agent-as-Tools","MoA","Blackboard"]},
+    "color": {"field":"score","type":"quantitative","scale":{"domain":[1,5],"range":["#E8F3FF","#2563EB"]},"legend":{"title":"상대 점수"}},
+    "tooltip": [
+      {"field":"pattern","title":"패턴"},
+      {"field":"metricLabel","title":"지표"},
+      {"field":"score","title":"점수"}
+    ]
+  },
+  "config": {"view":{"stroke":null},"font":"Noto Sans CJK KR","axis":{"labelFontSize":12},"legend":{"labelFontSize":11,"titleFontSize":12}}
+}

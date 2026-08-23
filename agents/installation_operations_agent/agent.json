@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/agent-manifest.schema.json",
+  "name": "installation_operations_agent",
+  "description": "설치·캘리브레이션·시운전·운영 인계·장애 대응 관리",
+  "when_to_use": ["현장 반입", "오픈 준비", "운영 장애 대응"],
+  "inputs": ["project_context", "approved_build", "BOM", "site_schedule", "runbook"],
+  "outputs": ["installation_plan", "commissioning_log", "operator_runbook", "incident_and_rollback_log"],
+  "handoff_to": ["integration_qa_agent", "av_system_integration_agent", "interactive_ai_agent", "project_orchestrator_agent"],
+  "side_effect_policy": "approval_required",
+  "completion_criteria": ["commissioning과 soak test가 기록됨", "백업·rollback·escalation이 검증됨"],
+  "max_attempts": 2
+}

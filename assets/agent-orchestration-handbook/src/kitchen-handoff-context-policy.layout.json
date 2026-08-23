@@ -1,0 +1,16 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 24},
+  "semantic_mapping": "현재 셰프 = 현재 Agent, 재료 선반 = 대화·요약·state 후보, 체 = context policy, 봉인된 인계 상자 = 선택된 메시지·요약·state 패킷, 다음 셰프 = 담당권을 넘겨받는 target Agent",
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 84, "parent": "safe"},
+    {"id": "main", "x": 50, "y": 155, "w": 1500, "h": 635, "parent": "safe"},
+    {"id": "footer", "x": 60, "y": 812, "w": 1480, "h": 40, "parent": "safe", "data_text_container": true},
+    {"id": "ownership-caption", "x": 650, "y": 162, "w": 300, "h": 42, "parent": "main", "data_text_container": true},
+    {"id": "current-agent", "x": 70, "y": 250, "w": 250, "h": 400, "parent": "main", "collision_group": "stages", "data_text_container": true},
+    {"id": "context-pool", "x": 360, "y": 250, "w": 300, "h": 400, "parent": "main", "collision_group": "stages", "data_text_container": true},
+    {"id": "policy-sieve", "x": 720, "y": 315, "w": 200, "h": 270, "parent": "main", "collision_group": "stages", "data_text_container": true},
+    {"id": "handoff-packet", "x": 980, "y": 250, "w": 300, "h": 400, "parent": "main", "collision_group": "stages", "data_text_container": true},
+    {"id": "target-agent", "x": 1340, "y": 250, "w": 200, "h": 400, "parent": "main", "collision_group": "stages", "data_text_container": true},
+    {"id": "context-window-note", "x": 430, "y": 690, "w": 740, "h": 100, "parent": "main", "data_text_container": true}
+  ]
+}

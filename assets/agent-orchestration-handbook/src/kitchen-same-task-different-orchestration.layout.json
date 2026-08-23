@@ -1,0 +1,26 @@
+{
+  "semantic_mapping": "동일 주문표 = 같은 도시 입지 분석 과제, 네 개 주방 동선 = Sequential·Concurrent·Handoff·Magentic, 접시 이동 = 결과·담당권·재계획 흐름",
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 20},
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 82, "parent": "safe"},
+    {"id": "sequential-card", "x": 60, "y": 160, "w": 350, "h": 620, "parent": "safe", "collision_group": "pattern-cards"},
+    {"id": "concurrent-card", "x": 430, "y": 160, "w": 350, "h": 620, "parent": "safe", "collision_group": "pattern-cards"},
+    {"id": "handoff-card", "x": 800, "y": 160, "w": 350, "h": 620, "parent": "safe", "collision_group": "pattern-cards"},
+    {"id": "magentic-card", "x": 1170, "y": 160, "w": 350, "h": 620, "parent": "safe", "collision_group": "pattern-cards"},
+    {"id": "footer", "x": 60, "y": 814, "w": 1460, "h": 38, "parent": "safe"},
+    {"id": "seq-input", "x": 90, "y": 330, "w": 55, "h": 80, "parent": "sequential-card", "collision_group": "seq-nodes"},
+    {"id": "seq-research", "x": 170, "y": 330, "w": 55, "h": 80, "parent": "sequential-card", "collision_group": "seq-nodes"},
+    {"id": "seq-analysis", "x": 250, "y": 330, "w": 55, "h": 80, "parent": "sequential-card", "collision_group": "seq-nodes"},
+    {"id": "seq-report", "x": 330, "y": 330, "w": 55, "h": 80, "parent": "sequential-card", "collision_group": "seq-nodes"},
+    {"id": "con-request", "x": 460, "y": 330, "w": 55, "h": 60, "parent": "concurrent-card", "collision_group": "con-nodes"},
+    {"id": "con-market", "x": 555, "y": 285, "w": 70, "h": 60, "parent": "concurrent-card", "collision_group": "con-nodes"},
+    {"id": "con-risk", "x": 555, "y": 385, "w": 70, "h": 60, "parent": "concurrent-card", "collision_group": "con-nodes"},
+    {"id": "con-aggregate", "x": 690, "y": 330, "w": 65, "h": 60, "parent": "concurrent-card", "collision_group": "con-nodes"},
+    {"id": "hand-triage", "x": 825, "y": 320, "w": 75, "h": 90, "parent": "handoff-card", "collision_group": "hand-nodes"},
+    {"id": "hand-packet", "x": 935, "y": 320, "w": 80, "h": 90, "parent": "handoff-card", "collision_group": "hand-nodes"},
+    {"id": "hand-target", "x": 1050, "y": 320, "w": 80, "h": 90, "parent": "handoff-card", "collision_group": "hand-nodes"},
+    {"id": "mag-manager", "x": 1195, "y": 320, "w": 80, "h": 90, "parent": "magentic-card", "collision_group": "mag-nodes"},
+    {"id": "mag-ledger", "x": 1320, "y": 320, "w": 80, "h": 90, "parent": "magentic-card", "collision_group": "mag-nodes"},
+    {"id": "mag-agent", "x": 1445, "y": 320, "w": 55, "h": 90, "parent": "magentic-card", "collision_group": "mag-nodes"}
+  ]
+}

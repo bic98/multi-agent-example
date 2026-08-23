@@ -1,0 +1,33 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "semantic_mapping": {
+    "request": "customer order ticket",
+    "proposal": "model-authored tool or agent work order",
+    "gate": "schema, permission, and policy inspection station",
+    "approval": "human supervisor sign-off when risk requires it",
+    "runtime": "actual kitchen execution line",
+    "blocked": "quarantine bin and correction request",
+    "audit_rollback": "receipt, trace, and reversible recovery station"
+  },
+  "boxes": [
+    {"id": "guard-header", "x": 60, "y": 48, "w": 1480, "h": 80, "parent": "safe"},
+    {"id": "guard-main", "x": 60, "y": 150, "w": 1480, "h": 630, "parent": "safe"},
+    {"id": "request-node", "x": 70, "y": 250, "w": 200, "h": 150, "parent": "guard-main", "collision_group": "top-flow", "min_gap": 32},
+    {"id": "proposal-node", "x": 330, "y": 220, "w": 240, "h": 210, "parent": "guard-main", "collision_group": "top-flow", "min_gap": 32},
+    {"id": "proposal-payload", "x": 365, "y": 355, "w": 170, "h": 48, "parent": "proposal-node"},
+    {"id": "gate-node", "x": 630, "y": 200, "w": 280, "h": 230, "parent": "guard-main", "collision_group": "top-flow", "min_gap": 32},
+    {"id": "approval-node", "x": 990, "y": 240, "w": 220, "h": 160, "parent": "guard-main", "collision_group": "top-flow", "min_gap": 32},
+    {"id": "approval-risk", "x": 1030, "y": 356, "w": 145, "h": 28, "parent": "approval-node"},
+    {"id": "runtime-node", "x": 1320, "y": 250, "w": 210, "h": 150, "parent": "guard-main", "collision_group": "top-flow", "min_gap": 32},
+    {"id": "schema-chip", "x": 660, "y": 286, "w": 220, "h": 36, "parent": "gate-node", "collision_group": "gate-checks", "min_gap": 10},
+    {"id": "permission-chip", "x": 660, "y": 332, "w": 220, "h": 36, "parent": "gate-node", "collision_group": "gate-checks", "min_gap": 10},
+    {"id": "policy-chip", "x": 660, "y": 378, "w": 220, "h": 36, "parent": "gate-node", "collision_group": "gate-checks", "min_gap": 10},
+    {"id": "auto-pass-label", "x": 1050, "y": 135, "w": 140, "h": 30, "parent": "safe"},
+    {"id": "blocked-node", "x": 630, "y": 560, "w": 280, "h": 120, "parent": "guard-main", "collision_group": "bottom-flow", "min_gap": 40},
+    {"id": "audit-node", "x": 1080, "y": 560, "w": 450, "h": 140, "parent": "guard-main", "collision_group": "bottom-flow", "min_gap": 40},
+    {"id": "audit-trace", "x": 1180, "y": 663, "w": 80, "h": 30, "parent": "audit-node", "collision_group": "audit-chips", "min_gap": 12},
+    {"id": "audit-change", "x": 1272, "y": 663, "w": 130, "h": 30, "parent": "audit-node", "collision_group": "audit-chips", "min_gap": 12},
+    {"id": "audit-rollback", "x": 1414, "y": 663, "w": 86, "h": 30, "parent": "audit-node", "collision_group": "audit-chips", "min_gap": 12},
+    {"id": "guard-footer", "x": 60, "y": 812, "w": 1480, "h": 40, "parent": "safe"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "boxes": [
+    {"id": "header", "x": 70, "y": 48, "w": 1460, "h": 84, "parent": "safe"},
+    {"id": "owner-card", "x": 65, "y": 165, "w": 430, "h": 625, "parent": "safe", "collision_group": "main"},
+    {"id": "owner-kitchen", "x": 95, "y": 300, "w": 369, "h": 124, "parent": "owner-card"},
+    {"id": "instruction-label-1", "x": 505, "y": 258, "w": 143, "h": 36, "parent": "safe", "collision_group": "instruction-labels"},
+    {"id": "instruction-label-2", "x": 505, "y": 428, "w": 143, "h": 36, "parent": "safe", "collision_group": "instruction-labels"},
+    {"id": "instruction-label-3", "x": 505, "y": 598, "w": 143, "h": 36, "parent": "safe", "collision_group": "instruction-labels"},
+    {"id": "image-card", "x": 650, "y": 155, "w": 880, "h": 195, "parent": "safe", "collision_group": "specialists", "min_gap": 15},
+    {"id": "research-card", "x": 650, "y": 365, "w": 880, "h": 195, "parent": "safe", "collision_group": "specialists", "min_gap": 15},
+    {"id": "web-search-chip", "x": 825, "y": 472, "w": 135, "h": 44, "parent": "research-card", "collision_group": "research-chips", "min_gap": 10},
+    {"id": "browser-chip", "x": 970, "y": 472, "w": 120, "h": 44, "parent": "research-card", "collision_group": "research-chips", "min_gap": 10},
+    {"id": "citation-chip", "x": 1105, "y": 472, "w": 125, "h": 44, "parent": "research-card", "collision_group": "research-chips", "min_gap": 10},
+    {"id": "api-card", "x": 650, "y": 575, "w": 880, "h": 195, "parent": "safe", "collision_group": "specialists", "min_gap": 15},
+    {"id": "footer", "x": 65, "y": 810, "w": 1465, "h": 42, "parent": "safe"}
+  ]
+}

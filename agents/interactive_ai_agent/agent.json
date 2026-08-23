@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/agent-manifest.schema.json",
+  "name": "interactive_ai_agent",
+  "description": "센서·터치·모션 트래킹·AI 반응 로직과 안전 fallback 설계",
+  "when_to_use": ["관람객 반응형 콘텐츠", "센서 연동", "실시간 AI 추론"],
+  "inputs": ["project_context", "interaction_goal", "sensor_inventory", "privacy_limits"],
+  "outputs": ["state_machine", "sensor_mapping", "API_contract", "telemetry_and_fallback"],
+  "handoff_to": ["av_system_integration_agent", "integration_qa_agent", "installation_operations_agent"],
+  "side_effect_policy": "draft_only",
+  "completion_criteria": ["실패·복구 상태가 정의됨", "개인정보 비저장 조건이 검증됨"],
+  "max_attempts": 3
+}

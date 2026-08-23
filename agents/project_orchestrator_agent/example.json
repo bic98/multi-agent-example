@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-001", "goal": "몰입형 전시 제안", "request": "공간·영상·센서·예산을 통합해 달라" },
+  "expected": { "status": "ready", "deliverables": ["project_status", "work_packets", "decision_log"], "handoff_to": ["experience_spatial_agent", "media_content_agent", "interactive_ai_agent"] }
+}

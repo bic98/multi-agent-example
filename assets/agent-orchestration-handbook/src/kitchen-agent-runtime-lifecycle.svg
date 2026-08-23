@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:40px;font-weight:800}.sub{font-size:20px;fill:#667085}
+      .lane{font-size:20px;font-weight:800}.node-title{font-size:20px;font-weight:800}.body{font-size:20px}.small{font-size:16px}.muted{fill:#667085}.white{fill:#fff}
+      .center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}
+      .flow{fill:none;stroke:#30363d;stroke-width:3;marker-end:url(#arrow)}
+      .data{fill:none;stroke:#4b79d8;stroke-width:3;marker-end:url(#blue-arrow)}
+      .handoff{fill:none;stroke:#9a66d3;stroke-width:3;marker-end:url(#violet-arrow)}
+      .done{fill:none;stroke:#2f9b65;stroke-width:3;marker-end:url(#green-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#30363d"/></marker>
+    <marker id="blue-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#4b79d8"/></marker>
+    <marker id="violet-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#9a66d3"/></marker>
+    <marker id="green-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#2f9b65"/></marker>
+    <g id="chef-mini">
+      <circle cx="0" cy="-12" r="13" fill="#17191c"/>
+      <path d="M-17,-28 C-24,-34 -19,-42 -10,-42 C-7,-52 3,-53 7,-45 C15,-50 24,-43 21,-35 C30,-31 27,-23 17,-23 H-17 C-26,-24 -26,-33 -17,-28 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <rect x="-20" y="6" width="40" height="49" rx="13" fill="#17191c"/>
+      <rect x="-9" y="12" width="18" height="37" rx="5" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="ticket-icon">
+      <path d="M-28 -25 H28 V24 L18 18 L8 24 L-2 18 L-12 24 L-22 18 L-28 22 Z" fill="#fff4d6" stroke="#d89c2d" stroke-width="2"/>
+      <path d="M-17 -11 H17 M-17 2 H12 M-17 15 H18" stroke="#d89c2d" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="session-icon">
+      <rect x="-28" y="-25" width="56" height="50" rx="9" fill="#eef3ff" stroke="#4b79d8" stroke-width="2"/>
+      <circle cx="-14" cy="-10" r="4" fill="#4b79d8"/><path d="M-4 -10 H18 M-18 3 H18 M-18 15 H8" stroke="#4b79d8" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="ledger-icon">
+      <rect x="-27" y="-25" width="54" height="50" rx="9" fill="#edf8f2" stroke="#2f9b65" stroke-width="2"/>
+      <path d="M-16 -11 H16 M-16 1 H16 M-16 13 H5" stroke="#2f9b65" stroke-width="4" stroke-linecap="round"/>
+      <path d="M8 10 L15 17 L26 3" fill="none" stroke="#17191c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <rect id="lifecycle-header" data-text-container="true" x="60" y="48" width="1480" height="80" fill="none"/>
+  <text x="60" y="86" class="t title" data-fit-in="lifecycle-header" data-fit-padding="0">Agent Runtime Lifecycle — Spec·Instance·Session·Run·Turn은 서로 다르다</text>
+  <text x="60" y="120" class="t sub" data-fit-in="lifecycle-header" data-fit-padding="0">정적 메뉴판이 실행 인스턴스로 활성화되고, 상태 commit·Handoff·종료 기록으로 닫히는 전체 계약</text>
+
+  <rect x="60" y="150" width="1480" height="170" rx="22" fill="#fff8e8" stroke="#ead9aa" stroke-width="2"/>
+  <rect x="60" y="340" width="1480" height="250" rx="22" fill="#f8fafc" stroke="#dfe3e8" stroke-width="2"/>
+  <rect x="60" y="610" width="1480" height="170" rx="22" fill="#eef3ff" stroke="#cfdaf1" stroke-width="2"/>
+
+  <!-- Control and execution connectors -->
+  <path id="spec-to-selector" d="M560 240 H639" class="flow" data-connector-from="roster-spec" data-connector-to="selector-activator" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="selector-to-policy" d="M860 240 H939" class="flow" data-connector-from="selector-activator" data-connector-to="policy-engine" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="activate-instance" d="M750 300 V330 H510 V369" class="flow" data-connector-from="selector-activator" data-connector-to="instance-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="policy-to-runtime" d="M1055 300 V369" class="flow" data-connector-from="policy-engine" data-connector-to="model-tool-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="policy-to-next" d="M1425 300 V369" class="flow" data-connector-from="policy-engine" data-connector-to="decision-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="run-to-instance" d="M390 455 H419" class="flow" data-connector-from="run-node" data-connector-to="instance-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="instance-to-session" d="M600 455 H629" class="flow" data-connector-from="instance-node" data-connector-to="session-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="session-to-turn" d="M780 455 H809" class="flow" data-connector-from="session-node" data-connector-to="turn-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="turn-to-model" d="M940 455 H969" class="flow" data-connector-from="turn-node" data-connector-to="model-tool-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="model-to-commit" d="M1140 455 H1169" class="flow" data-connector-from="model-tool-node" data-connector-to="commit-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="commit-to-decision" d="M1320 455 H1349" class="flow" data-connector-from="commit-node" data-connector-to="decision-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+
+  <!-- Data and lifecycle branch connectors -->
+  <path id="context-to-session" d="M390 630 V600 H705 V541" class="data" data-connector-from="context-envelope" data-connector-to="session-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="handoff-owner-commit" d="M1350 480 H1330 V610 H870 V670 H841" class="handoff" data-connector-from="decision-node" data-connector-to="shared-state" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="state-to-checkpoint" d="M840 715 H879" class="data" data-connector-from="shared-state" data-connector-to="checkpoint-node" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="runtime-to-trace" d="M1055 540 V600 H1110 V685 H1139" class="data" data-connector-from="model-tool-node" data-connector-to="trace-termination" data-min-run-in="24" data-connector-min-run-in="24"/>
+  <path id="terminate-run" d="M1500 500 H1530 V685 H1501" class="done" data-connector-from="decision-node" data-connector-to="trace-termination" data-min-run-in="24" data-connector-min-run-in="24"/>
+
+  <!-- Lane labels -->
+  <rect id="control-label" data-text-container="true" x="68" y="174" width="175" height="44" rx="10" fill="#f3b94f"/>
+  <text x="155.5" y="196" class="t lane center" data-center-in="control-label" data-fit-in="control-label" data-fit-padding="4">CONTROL PLANE</text>
+  <rect id="execution-label" data-text-container="true" x="68" y="364" width="175" height="44" rx="10" fill="#ef6668"/>
+  <text x="155.5" y="386" class="t lane white center" data-center-in="execution-label" data-fit-in="execution-label" data-fit-padding="6">EXECUTION</text>
+  <rect id="data-label" data-text-container="true" x="68" y="634" width="175" height="44" rx="10" fill="#4b79d8"/>
+  <text x="155.5" y="656" class="t lane white center" data-center-in="data-label" data-fit-in="data-label" data-fit-padding="6">DATA PLANE</text>
+
+  <!-- Control plane -->
+  <rect id="roster-spec" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="250" y="180" width="310" height="120" rx="18" fill="#ffffff" stroke="#f3b94f" stroke-width="2"/>
+  <text x="275" y="212" class="t node-title" data-fit-in="roster-spec" data-fit-padding="14">Roster · AgentSpec@v7</text>
+  <text x="275" y="241" class="t small" data-fit-in="roster-spec" data-fit-padding="14">spec_id · name · description</text>
+  <text x="275" y="267" class="t small muted" data-fit-in="roster-spec" data-fit-padding="14">instructions · model · Tool · handoff</text>
+
+  <rect id="selector-activator" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="640" y="180" width="220" height="120" rx="18" fill="#ffffff" stroke="#ef6668" stroke-width="2"/>
+  <text x="750" y="214" text-anchor="middle" class="t node-title" data-fit-in="selector-activator" data-fit-padding="12">Selector / Activator</text>
+  <text x="750" y="247" text-anchor="middle" class="t small" data-fit-in="selector-activator" data-fit-padding="12">spec@version 선택</text>
+  <text x="750" y="273" text-anchor="middle" class="t small muted" data-fit-in="selector-activator" data-fit-padding="12">identity·권한 snapshot bind</text>
+
+  <rect id="policy-engine" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="940" y="180" width="560" height="120" rx="18" fill="#ffffff" stroke="#9a66d3" stroke-width="2"/>
+  <text x="970" y="212" class="t node-title" data-fit-in="policy-engine" data-fit-padding="14">Policy · Handoff · Termination Engine</text>
+  <rect id="tool-policy-chip" data-text-container="true" x="970" y="242" width="150" height="34" rx="9" fill="#eaf0ff"/>
+  <text x="1045" y="259" class="t small center" data-center-in="tool-policy-chip" data-fit-in="tool-policy-chip" data-fit-padding="5">Tool / Permission</text>
+  <rect id="handoff-rule-chip" data-text-container="true" x="1135" y="242" width="150" height="34" rx="9" fill="#f3ecfb"/>
+  <text x="1210" y="259" class="t small center" data-center-in="handoff-rule-chip" data-fit-in="handoff-rule-chip" data-fit-padding="5">Allowed Handoff</text>
+  <rect id="termination-chip" data-text-container="true" x="1300" y="242" width="170" height="34" rx="9" fill="#edf8f2"/>
+  <text x="1385" y="259" class="t small center" data-center-in="termination-chip" data-fit-in="termination-chip" data-fit-padding="5">Done · Limit · Cancel</text>
+
+  <!-- Execution plane -->
+  <rect id="run-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="250" y="370" width="140" height="170" rx="18" fill="#fff8e8" stroke="#f3b94f" stroke-width="2"/>
+  <text x="320" y="402" text-anchor="middle" class="t node-title" data-fit-in="run-node" data-fit-padding="10">RUN</text>
+  <g transform="translate(320 447)"><use href="#ticket-icon"/></g>
+  <text x="320" y="492" text-anchor="middle" class="t small" data-fit-in="run-node" data-fit-padding="10">run_id</text>
+  <text x="320" y="517" text-anchor="middle" class="t small muted" data-fit-in="run-node" data-fit-padding="10">task_id</text>
+
+  <rect id="instance-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="420" y="370" width="180" height="170" rx="18" fill="#fff0f0" stroke="#ef6668" stroke-width="2"/>
+  <text x="510" y="402" text-anchor="middle" class="t node-title" data-fit-in="instance-node" data-fit-padding="10">INSTANCE</text>
+  <g transform="translate(468 462) scale(.72)" style="--apron:#ef6668"><use href="#chef-mini"/></g>
+  <text x="505" y="455" class="t small" data-fit-in="instance-node" data-fit-padding="10">instance_id</text>
+  <text x="505" y="481" class="t small muted" data-fit-in="instance-node" data-fit-padding="10">spec@v7</text>
+  <text x="510" y="516" text-anchor="middle" class="t small" data-fit-in="instance-node" data-fit-padding="10">실행 identity</text>
+
+  <rect id="session-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="630" y="370" width="150" height="170" rx="18" fill="#eef3ff" stroke="#4b79d8" stroke-width="2"/>
+  <text x="705" y="402" text-anchor="middle" class="t node-title" data-fit-in="session-node" data-fit-padding="10">SESSION</text>
+  <g transform="translate(705 450)"><use href="#session-icon"/></g>
+  <text x="705" y="493" text-anchor="middle" class="t small" data-fit-in="session-node" data-fit-padding="10">session_id</text>
+  <text x="705" y="518" text-anchor="middle" class="t small muted" data-fit-in="session-node" data-fit-padding="10">thread state</text>
+
+  <rect id="turn-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="810" y="370" width="130" height="170" rx="18" fill="#ffffff" stroke="#30363d" stroke-width="2"/>
+  <text x="875" y="402" text-anchor="middle" class="t node-title" data-fit-in="turn-node" data-fit-padding="10">TURN</text>
+  <circle id="turn-number" data-text-container="true" cx="875" cy="451" r="27" fill="#17191c"/>
+  <text x="875" y="451" class="t body white center" data-center-in="turn-number" data-fit-in="turn-number" data-fit-padding="6">#12</text>
+  <text x="875" y="496" text-anchor="middle" class="t small" data-fit-in="turn-node" data-fit-padding="10">turn_id</text>
+  <text x="875" y="520" text-anchor="middle" class="t small muted" data-fit-in="turn-node" data-fit-padding="10">한 번의 판단</text>
+
+  <rect id="model-tool-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="970" y="370" width="170" height="170" rx="18" fill="#ffffff" stroke="#9a66d3" stroke-width="2"/>
+  <text x="1055" y="402" text-anchor="middle" class="t node-title" data-fit-in="model-tool-node" data-fit-padding="10">MODEL / TOOL</text>
+  <g transform="translate(1015 446) scale(.5)" style="--apron:#9a66d3"><use href="#chef-mini"/></g>
+  <rect x="1058" y="423" width="50" height="42" rx="10" fill="#f3ecfb" stroke="#9a66d3" stroke-width="2"/>
+  <path d="M1070 436 H1096 M1070 446 H1091 M1070 456 H1098" stroke="#9a66d3" stroke-width="3" stroke-linecap="round"/>
+  <text x="1055" y="501" text-anchor="middle" class="t small" data-fit-in="model-tool-node" data-fit-padding="10">model_call</text>
+  <text x="1055" y="525" text-anchor="middle" class="t small muted" data-fit-in="model-tool-node" data-fit-padding="10">tool_call_id</text>
+
+  <rect id="commit-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1170" y="370" width="150" height="170" rx="18" fill="#edf8f2" stroke="#2f9b65" stroke-width="2"/>
+  <text x="1245" y="401" text-anchor="middle" class="t node-title" data-fit-in="commit-node" data-fit-padding="10">STATE</text>
+  <text x="1245" y="425" text-anchor="middle" class="t node-title" data-fit-in="commit-node" data-fit-padding="10">COMMIT</text>
+  <g transform="translate(1245 468)"><use href="#ledger-icon"/></g>
+  <text x="1245" y="507" text-anchor="middle" class="t small" data-fit-in="commit-node" data-fit-padding="10">state_version++</text>
+  <text x="1245" y="529" text-anchor="middle" class="t small muted" data-fit-in="commit-node" data-fit-padding="8">result · trace</text>
+
+  <rect id="decision-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1350" y="370" width="150" height="170" rx="18" fill="#ffffff" stroke="#2f9b65" stroke-width="2"/>
+  <text x="1425" y="400" text-anchor="middle" class="t node-title" data-fit-in="decision-node" data-fit-padding="10">NEXT</text>
+  <rect id="continue-chip" data-text-container="true" x="1368" y="415" width="114" height="28" rx="8" fill="#eaf0ff"/>
+  <text x="1425" y="429" class="t small center" data-center-in="continue-chip" data-fit-in="continue-chip" data-fit-padding="4">CONTINUE</text>
+  <rect id="handoff-chip" data-text-container="true" x="1368" y="453" width="114" height="28" rx="8" fill="#f3ecfb"/>
+  <text x="1425" y="467" class="t small center" data-center-in="handoff-chip" data-fit-in="handoff-chip" data-fit-padding="4">HANDOFF</text>
+  <rect id="terminate-chip" data-text-container="true" x="1368" y="491" width="114" height="28" rx="8" fill="#edf8f2"/>
+  <text x="1425" y="505" class="t small center" data-center-in="terminate-chip" data-fit-in="terminate-chip" data-fit-padding="4">TERMINATE</text>
+
+  <!-- Data plane -->
+  <rect id="context-envelope" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="250" y="630" width="280" height="110" rx="18" fill="#ffffff" stroke="#4b79d8" stroke-width="2"/>
+  <text x="275" y="661" class="t node-title" data-fit-in="context-envelope" data-fit-padding="12">ContextEnvelope</text>
+  <text x="275" y="690" class="t small" data-fit-in="context-envelope" data-fit-padding="12">messages · summary · artifacts</text>
+  <text x="275" y="716" class="t small muted" data-fit-in="context-envelope" data-fit-padding="12">evidence refs · redactions</text>
+
+  <rect id="shared-state" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="570" y="630" width="270" height="110" rx="18" fill="#ffffff" stroke="#9a66d3" stroke-width="2"/>
+  <text x="595" y="661" class="t node-title" data-fit-in="shared-state" data-fit-padding="12">Shared State@v42</text>
+  <text x="595" y="688" class="t small" data-fit-in="shared-state" data-fit-padding="12">owner_agent_id · state_version</text>
+  <rect id="atomic-handoff" data-text-container="true" x="595" y="700" width="220" height="28" rx="8" fill="#f3ecfb"/>
+  <text x="705" y="714" class="t small center" data-center-in="atomic-handoff" data-fit-in="atomic-handoff" data-fit-padding="4">CAS owner A→B + ACK</text>
+
+  <rect id="checkpoint-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="880" y="630" width="220" height="110" rx="18" fill="#ffffff" stroke="#4b79d8" stroke-width="2"/>
+  <text x="905" y="661" class="t node-title" data-fit-in="checkpoint-node" data-fit-padding="12">Checkpoint</text>
+  <text x="905" y="690" class="t small" data-fit-in="checkpoint-node" data-fit-padding="12">spec@version 고정</text>
+  <text x="905" y="716" class="t small muted" data-fit-in="checkpoint-node" data-fit-padding="12">run · session snapshot</text>
+
+  <rect id="trace-termination" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1140" y="630" width="360" height="110" rx="18" fill="#ffffff" stroke="#2f9b65" stroke-width="2"/>
+  <text x="1165" y="661" class="t node-title" data-fit-in="trace-termination" data-fit-padding="12">Trace + Termination Record</text>
+  <text x="1165" y="687" class="t small muted" data-fit-in="trace-termination" data-fit-padding="12">trace_id · final_owner · stop_reason</text>
+  <rect id="success-state" data-text-container="true" x="1160" y="700" width="100" height="28" rx="8" fill="#edf8f2"/>
+  <text x="1210" y="714" class="t small center" data-center-in="success-state" data-fit-in="success-state" data-fit-padding="4">성공 · 부분</text>
+  <rect id="blocked-state" data-text-container="true" x="1270" y="700" width="105" height="28" rx="8" fill="#fff8e8"/>
+  <text x="1322.5" y="714" class="t small center" data-center-in="blocked-state" data-fit-in="blocked-state" data-fit-padding="4">차단 · 시간초과</text>
+  <rect id="failed-state" data-text-container="true" x="1385" y="700" width="95" height="28" rx="8" fill="#fff0f0"/>
+  <text x="1432.5" y="714" class="t small center" data-center-in="failed-state" data-fit-in="failed-state" data-fit-padding="4">취소 · 실패</text>
+
+  <rect id="lifecycle-footer" data-text-container="true" x="60" y="812" width="1480" height="40" rx="11" fill="#17191c"/>
+  <text x="90" y="838" class="t body white" data-fit-in="lifecycle-footer" data-fit-padding="8">핵심: Spec는 설계, instance는 실행 주체, session은 상태, run은 과제, turn은 한 번의 판단이다.</text>
+</svg>

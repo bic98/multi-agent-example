@@ -1,0 +1,36 @@
+{
+  "artifact": "Multi-agent boundary guide",
+  "semantic_mapping": "one request = shared task; chef = independent agent identity; utensils = tools without ownership; bowls = uncoordinated model samples; fixed rail = deterministic workflow; reciprocal arrows = agent protocol; green verdict = multi-agent; coral verdict = not multi-agent",
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "grid": {"outer_x": 60, "content_width": 1490, "card_width": 350, "card_gap": 30},
+  "boxes": [
+    {"id": "header-band", "x": 60, "y": 48, "w": 1490, "h": 88, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+
+    {"id": "single-card", "x": 60, "y": 160, "w": 350, "h": 490, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "single-header", "x": 84, "y": 210, "w": 302, "h": 60, "parent": "single-card", "collision_group": "single-content", "min_gap": 16},
+    {"id": "single-diagram", "x": 84, "y": 286, "w": 302, "h": 144, "parent": "single-card", "collision_group": "single-content", "min_gap": 16},
+    {"id": "single-criteria", "x": 84, "y": 450, "w": 302, "h": 164, "parent": "single-card", "collision_group": "single-content", "min_gap": 16},
+
+    {"id": "samples-card", "x": 440, "y": 160, "w": 350, "h": 490, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "samples-header", "x": 464, "y": 210, "w": 302, "h": 60, "parent": "samples-card", "collision_group": "samples-content", "min_gap": 16},
+    {"id": "samples-diagram", "x": 464, "y": 286, "w": 302, "h": 144, "parent": "samples-card", "collision_group": "samples-content", "min_gap": 16},
+    {"id": "samples-criteria", "x": 464, "y": 450, "w": 302, "h": 164, "parent": "samples-card", "collision_group": "samples-content", "min_gap": 16},
+
+    {"id": "workflow-card", "x": 820, "y": 160, "w": 350, "h": 490, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "workflow-header", "x": 844, "y": 210, "w": 302, "h": 60, "parent": "workflow-card", "collision_group": "workflow-content", "min_gap": 16},
+    {"id": "workflow-diagram", "x": 844, "y": 286, "w": 302, "h": 144, "parent": "workflow-card", "collision_group": "workflow-content", "min_gap": 16},
+    {"id": "workflow-criteria", "x": 844, "y": 450, "w": 302, "h": 164, "parent": "workflow-card", "collision_group": "workflow-content", "min_gap": 16},
+
+    {"id": "multi-card", "x": 1200, "y": 160, "w": 350, "h": 490, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "multi-header", "x": 1224, "y": 210, "w": 302, "h": 60, "parent": "multi-card", "collision_group": "multi-content", "min_gap": 16},
+    {"id": "multi-diagram", "x": 1224, "y": 286, "w": 302, "h": 144, "parent": "multi-card", "collision_group": "multi-content", "min_gap": 16},
+    {"id": "multi-criteria", "x": 1224, "y": 450, "w": 302, "h": 164, "parent": "multi-card", "collision_group": "multi-content", "min_gap": 16},
+
+    {"id": "counterexample-band", "x": 60, "y": 680, "w": 1490, "h": 105, "parent": "safe", "collision_group": "regions", "min_gap": 16},
+    {"id": "counterexample-copy", "x": 84, "y": 697, "w": 440, "h": 70, "parent": "counterexample-band", "collision_group": "counter-content", "min_gap": 16},
+    {"id": "same-model-pill", "x": 550, "y": 699, "w": 455, "h": 54, "parent": "counterexample-band", "collision_group": "counter-content", "min_gap": 16},
+    {"id": "manager-optional-pill", "x": 1025, "y": 699, "w": 495, "h": 54, "parent": "counterexample-band", "collision_group": "counter-content", "min_gap": 16},
+
+    {"id": "footer-band", "x": 60, "y": 810, "w": 1490, "h": 42, "parent": "safe", "collision_group": "regions", "min_gap": 16}
+  ]
+}

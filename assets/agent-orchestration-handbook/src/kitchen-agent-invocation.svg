@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:42px;font-weight:800}.h{font-size:25px;font-weight:800}.b{font-size:19px}.s{font-size:16px}.muted{fill:#6b7280}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.line{stroke:#30363d;stroke-width:2.5;fill:none;marker-end:url(#a)}.green{stroke:#2f9b65;stroke-width:2.5;fill:none;marker-end:url(#g)}
+    </style>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="g" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <g id="chef"><circle cx="0" cy="0" r="14" fill="#17191c"/><path d="M-18,-18 C-24,-25 -18,-33 -11,-32 C-8,-41 2,-42 6,-35 C14,-40 23,-34 21,-26 C29,-22 25,-14 18,-14 H-18 C-27,-15 -27,-23 -18,-18 Z" fill="#fff" stroke="#17191c" stroke-width="1.8"/><rect x="-21" y="19" width="42" height="48" rx="14" fill="#17191c"/><rect x="-10" y="24" width="20" height="39" rx="5" fill="var(--apron,#4b79d8)"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="55" y="82" class="t title">전문 Agent는 한 가지 방식으로 호출되지 않는다</text>
+  <text x="57" y="122" class="t b muted">하네스·프레임워크가 전문 Agent 메뉴와 호출 경로를 제공하고, 소유권·대화 방식에 따라 네 가지 패턴으로 실행한다.</text>
+
+  <rect id="roster" data-text-container="true" x="55" y="142" width="1490" height="150" rx="20" fill="#f7f8fa" stroke="#cfd5dc" stroke-width="2"/>
+  <text x="85" y="184" class="t h" data-fit-in="roster" data-fit-padding="12">전문 Agent 메뉴판</text>
+  <text x="85" y="215" class="t s muted" data-fit-in="roster" data-fit-padding="12">이름 · 설명 · 언제 호출하는지 · 무엇을 반환하는지로 후보를 구별한다. 프레임워크에 따라 team·participants·roster라고도 부른다.</text>
+  <rect x="85" y="234" width="430" height="42" rx="10" fill="#eaf0ff"/><text x="106" y="261" class="t s" data-fit-in="roster" data-fit-padding="12">조사 Agent · 출처가 필요할 때 · 근거 묶음 반환</text>
+  <rect x="535" y="234" width="430" height="42" rx="10" fill="#f3ecfb"/><text x="556" y="261" class="t s" data-fit-in="roster" data-fit-padding="12">결제 Agent · 결제 문의일 때 · 상태와 조치 반환</text>
+  <rect x="985" y="234" width="530" height="42" rx="10" fill="#fdecec"/><text x="1006" y="261" class="t s" data-fit-in="roster" data-fit-padding="12">검토 Agent · 기준 검사가 필요할 때 · 실패 항목과 피드백 반환</text>
+
+  <!-- Agent as tool -->
+  <g transform="translate(55 330)"><rect id="agent-tool" data-text-container="true" width="350" height="470" rx="20" class="card"/><rect width="350" height="9" rx="5" fill="#4b79d8"/><text x="24" y="49" class="t h" data-fit-in="agent-tool" data-fit-padding="12">1. Agent-as-Tool</text><text x="24" y="78" class="t s muted" data-fit-in="agent-tool" data-fit-padding="12">Manager가 하위 Agent를 도구처럼 호출</text>
+    <g transform="translate(72 170) scale(.72)" style="--apron:#ef6668"><use href="#chef"/></g><g transform="translate(270 170) scale(.72)" style="--apron:#4b79d8"><use href="#chef"/></g>
+    <path d="M105 155 H235" class="line"/><text x="130" y="142" class="t s" data-fit-in="agent-tool" data-fit-padding="12">task(args)</text><path d="M238 203 H108" class="green"/><text x="137" y="228" class="t s" fill="#2f9b65" data-fit-in="agent-tool" data-fit-padding="12">result</text>
+    <rect x="25" y="270" width="300" height="55" rx="10" fill="#eaf0ff"/><text x="47" y="304" class="t b" data-fit-in="agent-tool" data-fit-padding="12">소유권: Manager 유지</text>
+    <text x="25" y="365" class="t b" data-fit-in="agent-tool" data-fit-padding="12">적합: 조사·계산·검증 위임</text><text x="25" y="400" class="t s muted" data-fit-in="agent-tool" data-fit-padding="12">하위 Agent는 구조화된 결과만 반환</text><text x="25" y="432" class="t s muted" data-fit-in="agent-tool" data-fit-padding="12">사용자와 최종 대화는 Manager 담당</text>
+  </g>
+
+  <!-- Handoff -->
+  <g transform="translate(430 330)"><rect id="handoff" data-text-container="true" width="350" height="470" rx="20" class="card"/><rect width="350" height="9" rx="5" fill="#9a66d3"/><text x="24" y="49" class="t h" data-fit-in="handoff" data-fit-padding="12">2. Handoff</text><text x="24" y="78" class="t s muted" data-fit-in="handoff" data-fit-padding="12">현재 Agent가 담당권과 맥락을 이전</text>
+    <g transform="translate(72 170) scale(.72)" style="--apron:#4b79d8"><use href="#chef"/></g><g transform="translate(270 170) scale(.72)" style="--apron:#9a66d3"><use href="#chef"/></g>
+    <rect id="handoff-ticket" data-text-container="true" x="139" y="128" width="72" height="48" rx="9" fill="#f3b94f"/><text x="175" y="152" class="t s center" data-center-in="handoff-ticket" data-fit-in="handoff-ticket" data-fit-padding="8">주문표</text><path d="M106 170 H132" class="line"/><path d="M216 170 H236" class="line"/>
+    <rect x="25" y="270" width="300" height="55" rx="10" fill="#f3ecfb"/><text x="47" y="304" class="t b" data-fit-in="handoff" data-fit-padding="12">소유권: 대상 Agent로 이동</text>
+    <text x="25" y="365" class="t b" data-fit-in="handoff" data-fit-padding="12">적합: 고객지원·전문가 연결</text><text x="25" y="400" class="t s muted" data-fit-in="handoff" data-fit-padding="12">handoff tool/message가 활성 Agent 변경</text><text x="25" y="432" class="t s muted" data-fit-in="handoff" data-fit-padding="12">최대 전달 횟수와 복귀 규칙 필요</text>
+  </g>
+
+  <!-- Manager/Magentic -->
+  <g transform="translate(805 330)"><rect id="manager" data-text-container="true" width="350" height="470" rx="20" class="card"/><rect width="350" height="9" rx="5" fill="#ef6668"/><text x="24" y="49" class="t h" data-fit-in="manager" data-fit-padding="12">3. Manager · Magentic</text><text x="24" y="78" class="t s muted" data-fit-in="manager" data-fit-padding="12">중앙 Agent가 메뉴·상태로 다음 Agent 선택</text>
+    <g transform="translate(76 183) scale(.68)" style="--apron:#ef6668"><use href="#chef"/></g>
+    <rect x="133" y="112" width="92" height="48" rx="9" fill="#f3b94f"/><text x="151" y="141" class="t s" data-fit-in="manager" data-fit-padding="12">Task</text><rect x="133" y="173" width="92" height="48" rx="9" fill="#eaf0ff"/><text x="143" y="202" class="t s" data-fit-in="manager" data-fit-padding="12">Progress</text>
+    <rect x="267" y="105" width="55" height="38" rx="8" fill="#eaf0ff"/><rect x="267" y="151" width="55" height="38" rx="8" fill="#f3ecfb"/><rect x="267" y="197" width="55" height="38" rx="8" fill="#fdecec"/>
+    <path d="M228 136 H260" class="line"/><path d="M228 197 H260" class="line"/>
+    <rect x="25" y="270" width="300" height="55" rx="10" fill="#fdecec"/><text x="47" y="304" class="t b" data-fit-in="manager" data-fit-padding="12">선택 기준: 목표 · 진행 · 능력</text>
+    <text x="25" y="365" class="t b" data-fit-in="manager" data-fit-padding="12">적합: 해결 경로가 미정인 복합 작업</text><text x="25" y="400" class="t s muted" data-fit-in="manager" data-fit-padding="12">Manager가 메뉴판에서 다음 Agent 선택</text><text x="25" y="432" class="t s muted" data-fit-in="manager" data-fit-padding="12">정체 감지·재계획·호출 한도 필요</text>
+  </g>
+
+  <!-- deterministic -->
+  <g transform="translate(1180 330)"><rect id="deterministic" data-text-container="true" width="365" height="470" rx="20" class="card"/><rect width="365" height="9" rx="5" fill="#2f9b65"/><text x="24" y="49" class="t h" data-fit-in="deterministic" data-fit-padding="12">4. 결정적 Workflow</text><text x="24" y="78" class="t s muted" data-fit-in="deterministic" data-fit-padding="12">코드·규칙·그래프가 Agent를 선택</text>
+    <rect x="28" y="125" width="88" height="52" rx="9" fill="#f3b94f"/><text x="48" y="157" class="t s" data-fit-in="deterministic" data-fit-padding="12">조건</text><polygon points="185,116 235,151 185,186 135,151" fill="#fff3d8" stroke="#e8a302" stroke-width="2"/><rect x="270" y="104" width="66" height="42" rx="8" fill="#eaf0ff"/><rect x="270" y="158" width="66" height="42" rx="8" fill="#f3ecfb"/>
+    <path d="M119 151 H128" class="line"/><path d="M238 137 H263" class="line"/><path d="M238 166 H263" class="line"/>
+    <rect x="25" y="270" width="315" height="55" rx="10" fill="#e8f7ef"/><text x="47" y="304" class="t b" data-fit-in="deterministic" data-fit-padding="12">선택 주체: 애플리케이션 코드</text>
+    <text x="25" y="365" class="t b" data-fit-in="deterministic" data-fit-padding="12">적합: 규정·승인·고정 업무 흐름</text><text x="25" y="400" class="t s muted" data-fit-in="deterministic" data-fit-padding="12">LLM이 Agent를 고르지 않는 경로도 중요</text><text x="25" y="432" class="t s muted" data-fit-in="deterministic" data-fit-padding="12">예측 가능성과 감사 가능성이 높음</text>
+  </g>
+
+  <rect x="55" y="814" width="1490" height="38" rx="10" fill="#17191c"/><text x="105" y="840" class="t b white">Agent 호출은 “AI가 알아서 부른다”가 아니라, 하네스가 전문가 메뉴판과 호출 수단을 제공하고 모델 또는 코드가 규칙 안에서 선택하는 과정이다.</text>
+</svg>

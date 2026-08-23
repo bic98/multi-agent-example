@@ -1,0 +1,21 @@
+digraph WorkflowSearch {
+  graph [rankdir=TB, bgcolor="#FFFFFF", pad=0.3, nodesep=0.5, ranksep=0.75, fontname="Noto Sans CJK KR"];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK KR", fontsize=12, color="#3DADFF", fillcolor="#F4FAFF"];
+  edge [fontname="Noto Sans CJK KR", fontsize=10, color="#5B6B82", arrowsize=0.75];
+
+  objective [label="작업·평가 지표", shape=note];
+  optimizer [label="Meta-Optimizer", shape=hexagon, fillcolor="#DCCCFF", color="#6D28D9"];
+  candidate [label="후보 Workflow Graph"];
+  run [label="검증 세트 실행"];
+  score [label="품질·비용·지연 평가"];
+  accept [label="현재 최선보다 우수?", shape=diamond, fillcolor="#FFECBD", color="#E8A302"];
+  registry [label="Best Workflow Registry", shape=cylinder, fillcolor="#CDF4D3", color="#3E9B4B"];
+  revise [label="Graph·Prompt 수정", fillcolor="#FFE0C2", color="#EB7500"];
+  deploy [label="배포", shape=oval, fillcolor="#CDF4D3", color="#3E9B4B"];
+
+  objective -> optimizer -> candidate -> run -> score -> accept;
+  accept -> registry [label="예"];
+  accept -> revise [label="아니오"];
+  revise -> optimizer;
+  registry -> deploy;
+}

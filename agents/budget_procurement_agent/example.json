@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-007", "goal": "세 업체 견적 비교", "request": "세금·운송·설치·렌탈 기간을 통일" },
+  "expected": { "status": "needs_human_approval", "deliverables": ["normalized_cost_sheet", "quote_comparison"], "budget_status": "variance" }
+}

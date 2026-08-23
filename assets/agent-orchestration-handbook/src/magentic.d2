@@ -1,0 +1,56 @@
+direction: right
+
+task: 복합 작업 {
+  shape: page
+}
+
+manager: Magentic Manager {
+  shape: hexagon
+  style.fill: "#DCCCFF"
+  style.stroke: "#6D28D9"
+}
+
+task_ledger: Task Ledger {
+  shape: stored_data
+  style.fill: "#FFF8E6"
+  style.stroke: "#E8A302"
+}
+
+workers: Specialist Pool {
+  web: Web
+  files: Files
+  code: Code
+  verify: Verify
+}
+
+progress_ledger: Progress Ledger {
+  shape: stored_data
+  style.fill: "#F4FAFF"
+  style.stroke: "#3DADFF"
+}
+
+decision: Complete or Stalled? {
+  shape: diamond
+  style.fill: "#FFECBD"
+  style.stroke: "#E8A302"
+}
+
+output: Final Synthesis {
+  shape: page
+  style.fill: "#CDF4D3"
+  style.stroke: "#3E9B4B"
+}
+
+task -> manager
+manager -> task_ledger: 계획·사실
+task_ledger -> workers.web: 선택
+task_ledger -> workers.files: 선택
+task_ledger -> workers.code: 선택
+task_ledger -> workers.verify: 선택
+workers.web -> progress_ledger
+workers.files -> progress_ledger
+workers.code -> progress_ledger
+workers.verify -> progress_ledger
+progress_ledger -> decision
+decision -> output: complete
+decision -> manager: stalled, replan

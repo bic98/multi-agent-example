@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:42px;font-weight:800}.h{font-size:27px;font-weight:800}.b{font-size:20px}.s{font-size:16px}.muted{fill:#6b7280}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.line{stroke:#30363d;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    </style>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="60" y="82" class="t title">어떤 오케스트레이션을 선택할까? — 업무 질문으로 고르는 주방 동선</text>
+  <text x="62" y="120" class="t b muted">Agent 수가 아니라 의존성·독립성·담당권·공유 대화·불확실성·관리 계층·검증 반복으로 선택한다.</text>
+
+  <rect x="60" y="150" width="950" height="630" rx="22" class="card"/><rect x="60" y="150" width="12" height="630" rx="6" fill="#4b79d8"/>
+  <text x="92" y="194" class="t h">질문에 “예”라면 오른쪽 패턴을 먼저 검토</text>
+  <text x="92" y="224" class="t s muted">여러 질문이 동시에 예라면 패턴을 조합할 수 있다.</text>
+
+  <g id="connectors">
+    <path d="M560 282 H620" class="line"/><path d="M560 350 H620" class="line"/><path d="M560 418 H620" class="line"/><path d="M560 486 H620" class="line"/><path d="M560 554 H620" class="line"/><path d="M560 622 H620" class="line"/><path d="M560 690 H620" class="line"/>
+  </g>
+
+  <g>
+    <rect x="92" y="256" width="468" height="52" rx="11" fill="#fff8e8"/><text x="112" y="289" class="t b">앞 단계 결과가 다음 단계의 입력인가?</text>
+    <rect id="choose-sequential" x="630" y="256" width="310" height="52" rx="11" fill="#4b79d8"/><text x="785" y="282" class="t b white center" data-center-in="choose-sequential">Sequential · 순차</text>
+    <rect x="92" y="324" width="468" height="52" rx="11" fill="#fff8e8"/><text x="112" y="357" class="t b">하위 작업들이 서로 기다리지 않아도 되는가?</text>
+    <rect id="choose-concurrent" x="630" y="324" width="310" height="52" rx="11" fill="#4b79d8"/><text x="785" y="350" class="t b white center" data-center-in="choose-concurrent">Concurrent · 병렬</text>
+    <rect x="92" y="392" width="468" height="52" rx="11" fill="#f3ecfb"/><text x="112" y="425" class="t b">요청에 따라 현재 담당 Agent가 바뀌어야 하는가?</text>
+    <rect id="choose-handoff" x="630" y="392" width="310" height="52" rx="11" fill="#9a66d3"/><text x="785" y="418" class="t b white center" data-center-in="choose-handoff">Handoff · 담당권 이전</text>
+    <rect x="92" y="460" width="468" height="52" rx="11" fill="#f3ecfb"/><text x="112" y="493" class="t b">여러 역할이 같은 대화 기록을 보며 협의해야 하는가?</text>
+    <rect id="choose-group" x="630" y="460" width="310" height="52" rx="11" fill="#9a66d3"/><text x="785" y="486" class="t b white center" data-center-in="choose-group">Group Chat · 공유 협의</text>
+    <rect x="92" y="528" width="468" height="52" rx="11" fill="#fdecec"/><text x="112" y="561" class="t b">해결 경로가 미리 정해지지 않았고 재계획이 필요한가?</text>
+    <rect id="choose-magentic" x="630" y="528" width="310" height="52" rx="11" fill="#ef6668"/><text x="785" y="554" class="t b white center" data-center-in="choose-magentic">Magentic · 동적 계획</text>
+    <rect x="92" y="596" width="468" height="52" rx="11" fill="#fdecec"/><text x="112" y="629" class="t b">Agent가 많아 팀별 책임과 중간 관리가 필요한가?</text>
+    <rect id="choose-hierarchy" x="630" y="596" width="310" height="52" rx="11" fill="#ef6668"/><text x="785" y="622" class="t b white center" data-center-in="choose-hierarchy">Hierarchical · 계층 위임</text>
+    <rect x="92" y="664" width="468" height="52" rx="11" fill="#eaf7f0"/><text x="112" y="697" class="t b">명시적 기준을 통과할 때까지 반복 검증해야 하는가?</text>
+    <rect id="choose-review" x="630" y="664" width="310" height="52" rx="11" fill="#2f9b65"/><text x="785" y="690" class="t b white center" data-center-in="choose-review">Review-Refine · 품질 루프</text>
+  </g>
+
+  <rect x="1040" y="150" width="500" height="630" rx="22" class="card"/>
+  <text x="1072" y="194" class="t h">선택을 쉽게 기억하는 세 묶음</text>
+  <rect x="1072" y="226" width="436" height="140" rx="15" fill="#eef4ff"/>
+  <text x="1094" y="258" class="t h">1. 작업 순서</text><text x="1094" y="298" class="t b">의존하면 Sequential</text><text x="1094" y="332" class="t b">독립이면 Concurrent</text>
+  <rect x="1072" y="386" width="436" height="140" rx="15" fill="#f3ecfb"/>
+  <text x="1094" y="418" class="t h">2. 대화·담당권</text><text x="1094" y="458" class="t b">담당자가 바뀌면 Handoff</text><text x="1094" y="492" class="t b">같이 토론하면 Group Chat</text>
+  <rect x="1072" y="546" width="436" height="176" rx="15" fill="#fdf0f0"/>
+  <text x="1094" y="578" class="t h">3. 복잡성·품질</text><text x="1094" y="618" class="t b">경로가 미정이면 Magentic</text><text x="1094" y="652" class="t b">팀이 커지면 Hierarchical</text><text x="1094" y="686" class="t b">기준 통과 반복은 Review-Refine</text>
+  <text x="1072" y="754" class="t s muted">단순 작업은 단일 Agent 또는 결정적 Workflow가 더 낫다.</text>
+
+  <rect x="60" y="814" width="1480" height="38" rx="10" fill="#17191c"/>
+  <text x="92" y="840" class="t b white">핵심: “Agent가 몇 명인가?”보다 “업무가 어떻게 의존하고, 누가 소유하며, 언제 끝나는가?”를 먼저 묻는다.</text>
+</svg>

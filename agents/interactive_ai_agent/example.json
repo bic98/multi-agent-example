@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-005", "goal": "다중 관람객 모션 반응", "request": "센서 단절 시 기본 영상으로 복귀" },
+  "expected": { "status": "ready", "deliverables": ["state_machine", "sensor_mapping", "telemetry_and_fallback"], "risks": ["동시 사용자 충돌"] }
+}

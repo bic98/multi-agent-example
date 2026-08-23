@@ -1,0 +1,4 @@
+{
+  "input": { "project_id": "EX-006", "goal": "멀티스크린 센서 업그레이드", "request": "신규 미디어 서버와 예비 경로 설계" },
+  "expected": { "status": "needs_input", "deliverables": ["BOM", "signal_flow"], "open_questions": ["기존 포트와 전력 실측값은 무엇인가?"] }
+}

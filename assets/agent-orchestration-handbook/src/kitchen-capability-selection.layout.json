@@ -1,0 +1,13 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 28},
+  "boxes": [
+    {"id": "header", "x": 58, "y": 48, "w": 1484, "h": 82, "parent": "safe"},
+    {"id": "goal", "x": 55, "y": 158, "w": 270, "h": 646, "parent": "safe", "collision_group": "main", "data_text_container": true, "text_padding": 12},
+    {"id": "catalog", "x": 360, "y": 158, "w": 650, "h": 646, "parent": "safe", "collision_group": "main", "data_text_container": true, "text_padding": 12},
+    {"id": "skill-card", "x": 392, "y": 275, "w": 586, "h": 205, "parent": "catalog", "collision_group": "catalog_cards", "data_text_container": true, "text_padding": 12},
+    {"id": "tool-card", "x": 392, "y": 510, "w": 586, "h": 235, "parent": "catalog", "collision_group": "catalog_cards", "data_text_container": true, "text_padding": 12},
+    {"id": "selection", "x": 1055, "y": 158, "w": 490, "h": 646, "parent": "safe", "collision_group": "main", "data_text_container": true, "text_padding": 12},
+    {"id": "result-button", "x": 1130, "y": 720, "w": 340, "h": 52, "parent": "selection", "data_text_container": true, "text_padding": 12},
+    {"id": "footer", "x": 55, "y": 814, "w": 1490, "h": 38, "parent": "safe"}
+  ]
+}

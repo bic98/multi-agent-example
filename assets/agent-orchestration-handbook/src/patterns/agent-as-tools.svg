@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:40px;font-weight:800}.sub{font-size:20px;fill:#667085}.h{font-size:30px;font-weight:800}.sh{font-size:20px;font-weight:800}.body{font-size:20px}.small{font-size:16px}.muted{fill:#667085}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.line{stroke:#30363d;stroke-width:3;fill:none;marker-end:url(#arrow)}.return{stroke:#2f9b65;stroke-width:3;fill:none;marker-end:url(#green-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="0" r="15" fill="#17191c"/>
+      <path d="M-20,-20 C-28,-28 -21,-37 -13,-36 C-10,-47 2,-48 7,-40 C16,-45 27,-38 24,-29 C33,-24 29,-16 20,-15 H-20 C-30,-16 -30,-25 -20,-20 Z" fill="#fff" stroke="#17191c" stroke-width="2"/>
+      <rect x="-23" y="21" width="46" height="55" rx="15" fill="#17191c"/>
+      <rect x="-11" y="27" width="22" height="44" rx="6" fill="var(--apron,#4b79d8)"/>
+    </g>
+    <g id="plate">
+      <ellipse cx="0" cy="0" rx="38" ry="10" fill="#dfe3e8"/>
+      <ellipse cx="0" cy="-7" rx="29" ry="8" fill="#fff" stroke="#2f9b65" stroke-width="2"/>
+      <path d="M-16,-8 Q0,-27 16,-8" fill="#e8f7ef" stroke="#2f9b65" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="60" y="82" class="t title">Agent-as-Tools — 헤드 셰프가 소유권을 유지한 채 전문 파트를 호출</text>
+  <text x="60" y="116" class="t sub">Manager가 조사·계산·검증 Agent에 구조화된 작업을 맡기고 결과를 회수해, 사용자에게 하나의 최종 응답을 만든다.</text>
+
+  <rect x="60" y="150" width="950" height="630" rx="22" fill="#fbfcfd" stroke="#dfe3e8" stroke-width="2"/>
+  <rect x="60" y="150" width="12" height="630" rx="6" fill="#4b79d8"/>
+  <text x="92" y="184" class="t small muted">검은선: task(args) 위임</text>
+  <line x1="277" y1="179" x2="335" y2="179" class="line"/>
+  <text x="360" y="184" class="t small muted">초록선: 구조화된 result 반환</text>
+  <line x1="622" y1="179" x2="680" y2="179" class="return"/>
+
+  <rect x="90" y="210" width="140" height="70" rx="12" fill="#fff3d8" stroke="#e8a302" stroke-width="2"/>
+  <text x="160" y="239" text-anchor="middle" class="t sh">사용자 요청</text>
+  <text x="160" y="264" text-anchor="middle" class="t small muted">하나의 대화 창구</text>
+  <path d="M160 280 V300 H270 V311" class="line"/>
+
+  <rect id="manager" data-text-container="true" x="225" y="315" width="210" height="230" rx="18" fill="#fdecec" stroke="#ef6668" stroke-width="2"/>
+  <g transform="translate(330 385) scale(1.05)" style="--apron:#ef6668"><use href="#chef"/></g>
+  <text x="330" y="487" text-anchor="middle" class="t sh" data-fit-in="manager" data-fit-padding="12">Manager Agent</text>
+  <rect id="manager-owner-chip" data-text-container="true" x="258" y="504" width="144" height="28" rx="8" fill="#fff"/>
+  <text x="330" y="518" class="t small center" data-center-in="manager-owner-chip" data-fit-in="manager-owner-chip" data-fit-padding="4">작업 소유권 유지</text>
+
+  <path d="M435 350 C485 350 510 220 571 220" class="line"/>
+  <path d="M575 285 C510 285 485 375 439 375" class="return"/>
+  <path d="M435 410 C490 410 520 385 571 385" class="line"/>
+  <path d="M575 450 C520 450 490 435 439 435" class="return"/>
+  <path d="M435 470 C485 470 510 550 571 550" class="line"/>
+  <path d="M575 615 C510 615 485 495 439 495" class="return"/>
+
+  <rect id="research_agent" data-text-container="true" x="575" y="185" width="365" height="130" rx="16" fill="#fff" stroke="#4b79d8" stroke-width="2"/>
+  <rect x="575" y="185" width="10" height="130" rx="5" fill="#4b79d8"/>
+  <g transform="translate(630 243) scale(.68)" style="--apron:#4b79d8"><use href="#chef"/></g>
+  <rect id="research-chip" data-text-container="true" x="675" y="203" width="146" height="28" rx="8" fill="#eaf0ff"/>
+  <text x="748" y="217" class="t small center" data-center-in="research-chip" data-fit-in="research-chip" data-fit-padding="4">research_agent</text>
+  <text x="675" y="256" class="t sh" data-fit-in="research_agent" data-fit-padding="12">조사 Agent</text>
+  <text x="675" y="282" class="t small muted" data-fit-in="research_agent" data-fit-padding="12">받음: 질의·범위  →  반환: 근거·URL·요약</text>
+
+  <rect id="compute_agent" data-text-container="true" x="575" y="350" width="365" height="130" rx="16" fill="#fff" stroke="#9a66d3" stroke-width="2"/>
+  <rect x="575" y="350" width="10" height="130" rx="5" fill="#9a66d3"/>
+  <g transform="translate(630 408) scale(.68)" style="--apron:#9a66d3"><use href="#chef"/></g>
+  <rect id="compute-chip" data-text-container="true" x="675" y="368" width="146" height="28" rx="8" fill="#f3ecfb"/>
+  <text x="748" y="382" class="t small center" data-center-in="compute-chip" data-fit-in="compute-chip" data-fit-padding="4">compute_agent</text>
+  <text x="675" y="421" class="t sh" data-fit-in="compute_agent" data-fit-padding="12">계산 Agent</text>
+  <text x="675" y="447" class="t small muted" data-fit-in="compute_agent" data-fit-padding="12">받음: 수치·공식  →  반환: 값·단위·산식</text>
+
+  <rect id="verify_agent" data-text-container="true" x="575" y="515" width="365" height="130" rx="16" fill="#fff" stroke="#ef6668" stroke-width="2"/>
+  <rect x="575" y="515" width="10" height="130" rx="5" fill="#ef6668"/>
+  <g transform="translate(630 573) scale(.68)" style="--apron:#ef6668"><use href="#chef"/></g>
+  <rect id="verify-chip" data-text-container="true" x="675" y="533" width="146" height="28" rx="8" fill="#fdecec"/>
+  <text x="748" y="547" class="t small center" data-center-in="verify-chip" data-fit-in="verify-chip" data-fit-padding="4">verify_agent</text>
+  <text x="675" y="586" class="t sh" data-fit-in="verify_agent" data-fit-padding="12">검증 Agent</text>
+  <text x="675" y="612" class="t small muted" data-fit-in="verify_agent" data-fit-padding="12">받음: 결과·기준  →  반환: 판정·오류·근거</text>
+
+  <path d="M270 545 V590 H245 V616" class="return"/>
+  <rect id="output" data-text-container="true" x="120" y="620" width="310" height="88" rx="15" fill="#e8f7ef" stroke="#2f9b65" stroke-width="2"/>
+  <g transform="translate(168 671)"><use href="#plate"/></g>
+  <text x="220" y="659" class="t sh" data-fit-in="output" data-fit-padding="12">Manager의 최종 응답</text>
+  <text x="220" y="686" class="t small muted" data-fit-in="output" data-fit-padding="12">결과 · 근거 · 제한사항을 합성</text>
+
+  <rect x="1040" y="150" width="500" height="630" rx="22" class="card"/>
+  <rect x="1070" y="178" width="226" height="30" rx="8" fill="#eaf0ff"/>
+  <text x="1183" y="199" text-anchor="middle" class="t small" fill="#315da9">응용 구조 · Manager–Worker</text>
+  <text x="1070" y="246" class="t h">Agent-as-Tools</text>
+  <text x="1070" y="272" class="t body muted">하위 Agent 호출 뒤에도 작업 소유권은 Manager에 남는다.</text>
+
+  <rect x="1070" y="280" width="440" height="100" rx="14" fill="#fffaf0"/>
+  <text x="1092" y="311" class="t sh">적합한 업무</text>
+  <text x="1092" y="340" class="t body">단일 대화 책임자가 여러 전문 작업을 위임</text>
+  <text x="1092" y="366" class="t body">하위 Agent에 전체 컨텍스트를 숨겨야 하는 경우</text>
+
+  <rect x="1070" y="402" width="440" height="116" rx="14" fill="#f7f8fa"/>
+  <text x="1092" y="433" class="t sh">Agent 역할</text>
+  <text x="1092" y="462" class="t body">Manager: 대화 · 분해 · 최소 컨텍스트 · 합성</text>
+  <text x="1092" y="490" class="t body">하위 Agent: 짧은 전문 작업 · 구조화 결과 반환</text>
+
+  <rect x="1070" y="540" width="440" height="84" rx="14" fill="#e8f7ef"/>
+  <text x="1092" y="571" class="t sh">완료 조건</text>
+  <text x="1092" y="601" class="t body">필요한 하위 결과 검증 + Manager 최종 응답</text>
+
+  <rect x="1070" y="646" width="440" height="104" rx="14" fill="#fdecec"/>
+  <text x="1092" y="677" class="t sh">주의점</text>
+  <text x="1092" y="706" class="t body">Manager 병목·단일 장애점, 호출 비용 관리</text>
+  <text x="1092" y="734" class="t body">컨텍스트 최소화 + 하위 결과 근거 재검증</text>
+
+  <rect x="60" y="814" width="1480" height="38" rx="10" fill="#17191c"/>
+  <text x="94" y="840" class="t body white">핵심: Handoff처럼 담당권을 넘기는 것이 아니라, Manager가 사용자 요청을 계속 소유한 채 전문 Agent를 도구처럼 호출한다.</text>
+</svg>

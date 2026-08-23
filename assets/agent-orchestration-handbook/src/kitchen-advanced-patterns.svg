@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:42px;font-weight:800}.h{font-size:27px;font-weight:800}.b{font-size:19px}.s{font-size:16px}.muted{fill:#6b7280}.white{fill:#fff}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.line{stroke:#30363d;stroke-width:2.5;fill:none;marker-end:url(#a)}.green{stroke:#2f9b65;stroke-width:2.5;fill:none;marker-end:url(#g)}
+    </style>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="g" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <g id="chef">
+      <circle cx="0" cy="0" r="13" fill="#17191c"/><path d="M-17,-17 C-23,-24 -17,-31 -10,-31 C-7,-39 2,-40 6,-34 C14,-38 22,-32 20,-25 C27,-21 24,-14 17,-13 H-17 C-25,-14 -25,-22 -17,-17 Z" fill="#fff" stroke="#17191c" stroke-width="1.6"/><rect x="-20" y="18" width="40" height="45" rx="13" fill="#17191c"/><rect x="-9" y="23" width="18" height="35" rx="4" fill="var(--apron,#4b79d8)"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="55" y="82" class="t title">확장 구조 = 주방의 책임·공유 상태·집단 판단·실험 방식을 바꾸는 것</text>
+  <text x="57" y="122" class="t b muted">기본 오케스트레이션 위에 필요한 구조만 얹는다. 모든 구조를 한 시스템에 넣지 않는다.</text>
+
+  <!-- Manager Worker -->
+  <g transform="translate(49 145)"><rect id="advanced-agent-tools" width="480" height="315" rx="20" class="card" data-text-container="true"/><rect width="480" height="9" rx="5" fill="#4b79d8"/><text x="24" y="47" class="t h" data-fit-in="advanced-agent-tools" data-fit-padding="12">Agent-as-Tools · Manager-Worker</text><text x="24" y="76" class="t s muted" data-fit-in="advanced-agent-tools" data-fit-padding="12">헤드 셰프가 주문 책임을 유지하고 파트 결과만 받음</text>
+    <g transform="translate(72 160) scale(.72)" style="--apron:#ef6668"><use href="#chef"/></g><g transform="translate(245 112) scale(.58)" style="--apron:#4b79d8"><use href="#chef"/></g><g transform="translate(245 192) scale(.58)" style="--apron:#9a66d3"><use href="#chef"/></g><g transform="translate(375 152) scale(.58)" style="--apron:#ef6668"><use href="#chef"/></g>
+    <path d="M100 145 C150 108 180 105 215 110" class="line"/><path d="M100 160 C160 190 180 190 215 192" class="line"/><path d="M275 112 C315 120 325 135 345 145" class="green"/><path d="M275 192 C315 184 325 170 345 158" class="green"/>
+    <text x="24" y="266" class="t b" data-fit-in="advanced-agent-tools" data-fit-padding="12">중앙 비서 · 조사+계산+검증</text><text x="24" y="294" class="t s muted" data-fit-in="advanced-agent-tools" data-fit-padding="12">소유권은 Manager에게 남는다.</text>
+  </g>
+
+  <!-- MoA -->
+  <g transform="translate(560 145)"><rect id="advanced-moa" width="480" height="315" rx="20" class="card" data-text-container="true"/><rect width="480" height="9" rx="5" fill="#9a66d3"/><text x="24" y="47" class="t h" data-fit-in="advanced-moa" data-fit-padding="12">Mixture-of-Agents</text><text x="24" y="76" class="t s muted" data-fit-in="advanced-moa" data-fit-padding="12">여러 셰프의 초안을 다음 계층이 함께 보고 개선</text>
+    <rect x="28" y="118" width="60" height="42" rx="8" fill="#f3b94f"/><text x="39" y="145" class="t s" data-fit-in="advanced-moa" data-fit-padding="12">주문</text>
+    <rect x="126" y="91" width="54" height="38" rx="8" fill="#eaf0ff"/><rect x="126" y="138" width="54" height="38" rx="8" fill="#eaf0ff"/><rect x="126" y="185" width="54" height="38" rx="8" fill="#eaf0ff"/>
+    <rect x="240" y="116" width="62" height="42" rx="8" fill="#f3ecfb"/><rect x="240" y="169" width="62" height="42" rx="8" fill="#f3ecfb"/>
+    <rect x="362" y="139" width="84" height="50" rx="10" fill="#ef6668"/><text x="378" y="169" class="t s white" data-fit-in="advanced-moa" data-fit-padding="12">종합</text>
+    <path d="M91 139 H119" class="line"/><path d="M181 111 C210 116 214 126 233 135" class="line"/><path d="M181 157 H233" class="line"/><path d="M181 204 C210 199 214 190 233 184" class="line"/><path d="M305 137 C332 143 338 149 355 157" class="line"/><path d="M305 190 C332 184 338 177 355 171" class="line"/>
+    <text x="24" y="266" class="t b" data-fit-in="advanced-moa" data-fit-padding="12">고품질 생성 · 모델 앙상블</text><text x="24" y="294" class="t s muted" data-fit-in="advanced-moa" data-fit-padding="12">비용과 Aggregator 편향을 측정한다.</text>
+  </g>
+
+  <!-- Sparse -->
+  <g transform="translate(1071 145)"><rect id="advanced-sparse" width="480" height="315" rx="20" class="card" data-text-container="true"/><rect width="480" height="9" rx="5" fill="#9a66d3"/><text x="24" y="47" class="t h" data-fit-in="advanced-sparse" data-fit-padding="12">Sparse · Dynamic Routing</text><text x="24" y="76" class="t s muted" data-fit-in="advanced-sparse" data-fit-padding="12">주문에 필요한 조리대만 선택해 가동</text>
+    <rect x="32" y="129" width="92" height="54" rx="10" fill="#f3b94f"/><text x="48" y="162" class="t s" data-fit-in="advanced-sparse" data-fit-padding="12">Router</text>
+    <rect x="200" y="86" width="72" height="42" rx="8" fill="#eaf0ff"/><rect x="200" y="139" width="72" height="42" rx="8" fill="#dfe3e8"/><rect x="200" y="192" width="72" height="42" rx="8" fill="#eaf0ff"/><rect x="326" y="139" width="110" height="48" rx="9" fill="#2f9b65"/><text x="349" y="169" class="t s white" data-fit-in="advanced-sparse" data-fit-padding="12">조기 종료</text>
+    <path d="M127 154 C160 110 172 106 193 106" class="line"/><path d="M127 158 C160 208 172 212 193 212" class="line"/><path d="M275 106 C305 118 310 136 319 148" class="green"/><path d="M275 212 C305 200 310 181 319 174" class="green"/>
+    <text x="24" y="266" class="t b" data-fit-in="advanced-sparse" data-fit-padding="12">대규모 전문 Agent Pool</text><text x="24" y="294" class="t s muted" data-fit-in="advanced-sparse" data-fit-padding="12">Router가 필요한 Agent를 놓치지 않는지 평가한다.</text>
+  </g>
+
+  <!-- Blackboard -->
+  <g transform="translate(49 493)"><rect id="advanced-blackboard" width="480" height="315" rx="20" class="card" data-text-container="true"/><rect width="480" height="9" rx="5" fill="#f3b94f"/><text x="24" y="47" class="t h" data-fit-in="advanced-blackboard" data-fit-padding="12">Blackboard · Shared Artifact</text><text x="24" y="76" class="t s muted" data-fit-in="advanced-blackboard" data-fit-padding="12">대화 대신 공용 주문 보드와 버전 산출물을 공유</text>
+    <rect x="170" y="102" width="140" height="112" rx="12" fill="#f3b94f"/><text x="196" y="137" class="t s" data-fit-in="advanced-blackboard" data-fit-padding="12">사실 · 계획</text><text x="194" y="166" class="t s" data-fit-in="advanced-blackboard" data-fit-padding="12">작업 · 검증</text><text x="207" y="195" class="t s" data-fit-in="advanced-blackboard" data-fit-padding="12">버전</text>
+    <g transform="translate(76 156) scale(.58)" style="--apron:#4b79d8"><use href="#chef"/></g><g transform="translate(404 156) scale(.58)" style="--apron:#9a66d3"><use href="#chef"/></g><g transform="translate(120 235) scale(.58)" style="--apron:#ef6668"><use href="#chef"/></g><g transform="translate(360 235) scale(.58)" style="--apron:#2f9b65"><use href="#chef"/></g>
+    <path d="M108 156 H162" class="line"/><path d="M372 156 H317" class="line"/><path d="M147 224 L184 206" class="line"/><path d="M333 224 L297 206" class="line"/>
+    <text x="24" y="286" class="t b" data-fit-in="advanced-blackboard" data-fit-padding="12">문서·코드 공동 편집 · 체크포인트</text>
+  </g>
+
+  <!-- Debate -->
+  <g transform="translate(560 493)"><rect id="advanced-debate" width="480" height="315" rx="20" class="card" data-text-container="true"/><rect width="480" height="9" rx="5" fill="#ef6668"/><text x="24" y="47" class="t h" data-fit-in="advanced-debate" data-fit-padding="12">Debate · Jury · Consensus</text><text x="24" y="76" class="t s muted" data-fit-in="advanced-debate" data-fit-padding="12">독립 제안 → 교차 검토 → 기준표 판정</text>
+    <g transform="translate(72 138) scale(.56)" style="--apron:#4b79d8"><use href="#chef"/></g><g transform="translate(155 138) scale(.56)" style="--apron:#9a66d3"><use href="#chef"/></g><g transform="translate(238 138) scale(.56)" style="--apron:#ef6668"><use href="#chef"/></g>
+    <rect x="294" y="106" width="72" height="48" rx="9" fill="#f3ecfb"/><text x="306" y="136" class="t s" data-fit-in="advanced-debate" data-fit-padding="12">Critic</text><rect x="385" y="106" width="70" height="48" rx="9" fill="#f3b94f"/><text x="398" y="136" class="t s" data-fit-in="advanced-debate" data-fit-padding="12">Judge</text>
+    <path d="M98 138 H286" class="line"/><path d="M181 138 H286" class="line"/><path d="M264 138 H286" class="line"/><path d="M369 130 H378" class="line"/>
+    <rect x="304" y="185" width="142" height="48" rx="9" fill="#2f9b65"/><text x="325" y="215" class="t s white" data-fit-in="advanced-debate" data-fit-padding="12">결론 + 소수 의견</text>
+    <path d="M420 157 V178" class="green"/>
+    <text x="24" y="272" class="t b" data-fit-in="advanced-debate" data-fit-padding="12">위험 검토 · 정책 판단 · 후보 비교</text><text x="24" y="298" class="t s muted" data-fit-in="advanced-debate" data-fit-padding="12">다수결은 사실 검증이 아니다.</text>
+  </g>
+
+  <!-- Workflow Search -->
+  <g transform="translate(1071 493)"><rect id="advanced-workflow" width="480" height="315" rx="20" class="card" data-text-container="true"/><rect width="480" height="9" rx="5" fill="#2f9b65"/><text x="24" y="47" class="t h" data-fit-in="advanced-workflow" data-fit-padding="12">Workflow Search · AFlow</text><text x="24" y="76" class="t s muted" data-fit-in="advanced-workflow" data-fit-padding="12">테스트 키친에서 여러 레시피 조합을 시험</text>
+    <rect x="30" y="111" width="88" height="48" rx="9" fill="#f3b94f"/><text x="45" y="140" class="t s" data-fit-in="advanced-workflow" data-fit-padding="12">평가표</text>
+    <rect x="160" y="88" width="90" height="42" rx="8" fill="#eaf0ff"/><rect x="160" y="139" width="90" height="42" rx="8" fill="#f3ecfb"/><rect x="160" y="190" width="90" height="42" rx="8" fill="#fdecec"/>
+    <rect x="294" y="119" width="72" height="52" rx="9" fill="#ef6668"/><text x="310" y="150" class="t s white" data-fit-in="advanced-workflow" data-fit-padding="12">채점</text><rect x="394" y="119" width="58" height="52" rx="9" fill="#2f9b65"/><text x="405" y="150" class="t s white" data-fit-in="advanced-workflow" data-fit-padding="12">최선</text>
+    <path d="M121 135 C138 112 145 108 153 108" class="line"/><path d="M121 137 H153" class="line"/><path d="M121 139 C138 208 145 211 153 211" class="line"/><path d="M253 108 C274 119 279 128 287 137" class="line"/><path d="M253 160 H287" class="line"/><path d="M253 211 C274 197 279 178 287 166" class="line"/><path d="M369 145 H387" class="green"/>
+    <text x="24" y="272" class="t b" data-fit-in="advanced-workflow" data-fit-padding="12">반복 과제 · 자동 그래프 최적화</text><text x="24" y="298" class="t s muted" data-fit-in="advanced-workflow" data-fit-padding="12">별도 테스트 세트로 과적합을 확인한다.</text>
+  </g>
+
+  <rect id="advanced-footer" x="49" y="818" width="1502" height="34" rx="10" fill="#17191c" data-text-container="true"/><text x="110" y="842" class="t b white" data-fit-in="advanced-footer" data-fit-padding="4">확장 구조는 기본 패턴을 대체하는 유행어가 아니라, 특정 병목을 해결할 때만 선택하는 설계 도구다.</text>
+</svg>

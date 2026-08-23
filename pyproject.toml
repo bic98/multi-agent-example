@@ -1,0 +1,26 @@
+[project]
+name = "multi-agent-orchestration-lab"
+version = "1.0.0"
+description = "API-key-free reference implementations of multi-agent orchestration patterns"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "bic98" }]
+keywords = ["multi-agent", "orchestration", "agents", "education"]
+dependencies = []
+
+[project.optional-dependencies]
+openai = ["openai-agents==0.22.0"]
+
+[project.scripts]
+orchestration-lab = "orchestration_lab.cli:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

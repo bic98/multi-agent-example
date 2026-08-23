@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #2563EB
+  LifeLineBorderColor #8AA0B8
+  ParticipantBorderColor #3DADFF
+  ParticipantBackgroundColor #F4FAFF
+  ActorBorderColor #1E293B
+  ActorBackgroundColor #FFFFFF
+}
+actor "사용자" as User
+participant "Agent Runtime" as Runtime
+participant "LLM" as Model
+participant "외부 도구" as Tool
+
+User -> Runtime: 목표 전달
+Runtime -> Model: 지침과 현재 상태
+Model --> Runtime: 도구 호출 요청
+Runtime -> Runtime: 권한·인수 검증
+Runtime -> Tool: 실제 함수 또는 API 실행
+Tool --> Runtime: 실행 결과
+Runtime -> Model: 관찰 결과 전달
+Model --> Runtime: 최종 응답
+Runtime --> User: 결과와 근거
+@enduml

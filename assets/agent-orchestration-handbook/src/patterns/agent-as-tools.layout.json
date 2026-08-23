@@ -1,0 +1,26 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "semantic_mapping": {
+    "head_chef": "Manager Agent retaining task ownership",
+    "part_kitchens": "specialist Agents exposed as callable tools",
+    "black_lane": "delegated task arguments",
+    "green_lane": "structured result return",
+    "plated_dish": "Manager's final response"
+  },
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 76, "parent": "safe"},
+    {"id": "main", "x": 60, "y": 150, "w": 950, "h": 630, "parent": "safe", "collision_group": "cards", "min_gap": 24},
+    {"id": "explanation", "x": 1040, "y": 150, "w": 500, "h": 630, "parent": "safe", "collision_group": "cards", "min_gap": 24},
+    {"id": "footer", "x": 60, "y": 814, "w": 1480, "h": 38, "parent": "safe"},
+    {"id": "user", "x": 90, "y": 210, "w": 140, "h": 70, "parent": "main", "collision_group": "main_nodes", "min_gap": 10},
+    {"id": "manager", "x": 225, "y": 315, "w": 210, "h": 230, "parent": "main", "collision_group": "main_nodes", "min_gap": 10, "data_text_container": true},
+    {"id": "research_agent", "x": 575, "y": 185, "w": 365, "h": 130, "parent": "main", "collision_group": "main_nodes", "min_gap": 10, "data_text_container": true},
+    {"id": "compute_agent", "x": 575, "y": 350, "w": 365, "h": 130, "parent": "main", "collision_group": "main_nodes", "min_gap": 10, "data_text_container": true},
+    {"id": "verify_agent", "x": 575, "y": 515, "w": 365, "h": 130, "parent": "main", "collision_group": "main_nodes", "min_gap": 10, "data_text_container": true},
+    {"id": "output", "x": 120, "y": 620, "w": 310, "h": 88, "parent": "main", "collision_group": "main_nodes", "min_gap": 10, "data_text_container": true},
+    {"id": "use_case", "x": 1070, "y": 280, "w": 440, "h": 100, "parent": "explanation", "collision_group": "explanation_sections", "min_gap": 14},
+    {"id": "roles", "x": 1070, "y": 402, "w": 440, "h": 116, "parent": "explanation", "collision_group": "explanation_sections", "min_gap": 14},
+    {"id": "done", "x": 1070, "y": 540, "w": 440, "h": 84, "parent": "explanation", "collision_group": "explanation_sections", "min_gap": 14},
+    {"id": "caution", "x": 1070, "y": 646, "w": 440, "h": 104, "parent": "explanation", "collision_group": "explanation_sections", "min_gap": 14}
+  ]
+}

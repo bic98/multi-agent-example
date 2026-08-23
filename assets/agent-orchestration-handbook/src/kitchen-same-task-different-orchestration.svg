@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:40px;font-weight:800}.sub{font-size:20px;fill:#667085}.card-title{font-size:26px;font-weight:800}.body{font-size:20px}.small{font-size:16px}.muted{fill:#667085}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.flow{stroke:#30363d;stroke-width:2.7;fill:none;marker-end:url(#arrow)}.retry{stroke:#ef6668;stroke-width:2.7;fill:none;marker-end:url(#coral-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#30363d"/></marker>
+    <marker id="coral-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#ef6668"/></marker>
+    <g id="ticket"><path d="M0 0 H70 V50 L60 44 L50 50 L40 44 L30 50 L20 44 L10 50 L0 44 Z" fill="#fff4d6" stroke="#f3b94f" stroke-width="2"/><path d="M14 15 H56 M14 27 H48" stroke="#d89c2d" stroke-width="4" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="60" y="82" class="t title">같은 주문, 다른 동선 — 업무 특성이 오케스트레이션을 바꾼다</text>
+  <text x="60" y="118" class="t sub">동일한 ‘도시 입지 분석 보고서’도 의존성·독립성·담당권·불확실성에 따라 운영 구조가 달라진다.</text>
+
+  <rect id="sequential-card" data-text-container="true" x="60" y="160" width="350" height="620" rx="22" class="card"/>
+  <rect id="sequential-header" data-text-container="true" x="60" y="160" width="350" height="54" rx="22" fill="#eaf0ff"/><rect x="60" y="194" width="350" height="20" fill="#eaf0ff"/>
+  <text x="88" y="197" class="t card-title" data-fit-in="sequential-header" data-fit-padding="12">1. Sequential</text>
+  <text x="88" y="244" class="t body" data-fit-in="sequential-card" data-fit-padding="24">앞 결과가 다음 단계의 재료</text>
+  <text x="88" y="274" class="t small muted" data-fit-in="sequential-card" data-fit-padding="24">조사 → 분석 → 작성 순서가 고정</text>
+  <rect id="seq-input" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="90" y="330" width="55" height="80" rx="12" fill="#fff4d6" stroke="#f3b94f" stroke-width="2"/>
+  <g transform="translate(83 342) scale(.45)"><use href="#ticket"/></g><text x="117.5" y="395" class="t small center" data-fit-in="seq-input" data-fit-padding="5">주문</text>
+  <rect id="seq-research" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="170" y="330" width="55" height="80" rx="12" fill="#eef3ff" stroke="#4b79d8" stroke-width="2"/><text x="197.5" y="370" class="t small center" data-center-in="seq-research" data-fit-in="seq-research" data-fit-padding="5">조사</text>
+  <rect id="seq-analysis" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="250" y="330" width="55" height="80" rx="12" fill="#f4eefb" stroke="#9a66d3" stroke-width="2"/><text x="277.5" y="370" class="t small center" data-center-in="seq-analysis" data-fit-in="seq-analysis" data-fit-padding="5">분석</text>
+  <rect id="seq-report" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="330" y="330" width="55" height="80" rx="12" fill="#e8f7ef" stroke="#2f9b65" stroke-width="2"/><text x="357.5" y="370" class="t small center" data-center-in="seq-report" data-fit-in="seq-report" data-fit-padding="5">보고</text>
+  <rect x="88" y="470" width="294" height="90" rx="14" fill="#f7f8fa"/>
+  <text x="108" y="500" class="t small" data-fit-in="sequential-card" data-fit-padding="24">선택 신호</text><text x="108" y="532" class="t body" data-fit-in="sequential-card" data-fit-padding="24">단계 의존성이 높다</text>
+  <text x="88" y="625" class="t body" data-fit-in="sequential-card" data-fit-padding="24">장점 · 재현성과 통제성</text><text x="88" y="658" class="t small muted" data-fit-in="sequential-card" data-fit-padding="24">주의 · 앞 오류와 지연이 뒤로 전파</text>
+
+  <rect id="concurrent-card" data-text-container="true" x="430" y="160" width="350" height="620" rx="22" class="card"/>
+  <rect id="concurrent-header" data-text-container="true" x="430" y="160" width="350" height="54" rx="22" fill="#f3ecfb"/><rect x="430" y="194" width="350" height="20" fill="#f3ecfb"/>
+  <text x="458" y="197" class="t card-title" data-fit-in="concurrent-header" data-fit-padding="12">2. Concurrent</text>
+  <text x="458" y="244" class="t body" data-fit-in="concurrent-card" data-fit-padding="24">독립 조사를 동시에 실행</text>
+  <text x="458" y="274" class="t small muted" data-fit-in="concurrent-card" data-fit-padding="24">시장·위험 결과를 Aggregator가 통합</text>
+  <rect id="con-request" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="460" y="330" width="55" height="60" rx="12" fill="#fff4d6" stroke="#f3b94f" stroke-width="2"/><text x="487.5" y="360" class="t small center" data-center-in="con-request" data-fit-in="con-request" data-fit-padding="5">요청</text>
+  <rect id="con-market" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="555" y="285" width="70" height="60" rx="12" fill="#eef3ff" stroke="#4b79d8" stroke-width="2"/><text x="590" y="315" class="t small center" data-center-in="con-market" data-fit-in="con-market" data-fit-padding="5">시장</text>
+  <rect id="con-risk" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="555" y="385" width="70" height="60" rx="12" fill="#f4eefb" stroke="#9a66d3" stroke-width="2"/><text x="590" y="415" class="t small center" data-center-in="con-risk" data-fit-in="con-risk" data-fit-padding="5">위험</text>
+  <rect id="con-aggregate" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="690" y="330" width="65" height="60" rx="12" fill="#e8f7ef" stroke="#2f9b65" stroke-width="2"/><text x="722.5" y="360" class="t small center" data-center-in="con-aggregate" data-fit-in="con-aggregate" data-fit-padding="5">통합</text>
+  <rect x="458" y="470" width="294" height="90" rx="14" fill="#f7f8fa"/>
+  <text x="478" y="500" class="t small" data-fit-in="concurrent-card" data-fit-padding="24">선택 신호</text><text x="478" y="532" class="t body" data-fit-in="concurrent-card" data-fit-padding="24">하위 작업이 서로 독립적</text>
+  <text x="458" y="625" class="t body" data-fit-in="concurrent-card" data-fit-padding="24">장점 · 전체 지연 단축</text><text x="458" y="658" class="t small muted" data-fit-in="concurrent-card" data-fit-padding="24">주의 · 비용 증가와 결과 충돌</text>
+
+  <rect id="handoff-card" data-text-container="true" x="800" y="160" width="350" height="620" rx="22" class="card"/>
+  <rect id="handoff-header" data-text-container="true" x="800" y="160" width="350" height="54" rx="22" fill="#fdecec"/><rect x="800" y="194" width="350" height="20" fill="#fdecec"/>
+  <text x="828" y="197" class="t card-title" data-fit-in="handoff-header" data-fit-padding="12">3. Handoff</text>
+  <text x="828" y="244" class="t body" data-fit-in="handoff-card" data-fit-padding="24">전문가가 바뀌면 담당권도 이동</text>
+  <text x="828" y="274" class="t small muted" data-fit-in="handoff-card" data-fit-padding="24">인계 패킷으로 필요한 상태만 전달</text>
+  <rect id="hand-triage" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="825" y="320" width="75" height="90" rx="12" fill="#fff4d6" stroke="#f3b94f" stroke-width="2"/><text x="862.5" y="365" class="t small center" data-center-in="hand-triage" data-fit-in="hand-triage" data-fit-padding="5">분류</text>
+  <rect id="hand-packet" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="935" y="320" width="80" height="90" rx="12" fill="#fdecec" stroke="#ef6668" stroke-width="2"/><text x="975" y="354" class="t small center" data-fit-in="hand-packet" data-fit-padding="5">인계</text><text x="975" y="377" class="t small center" data-fit-in="hand-packet" data-fit-padding="5">패킷</text>
+  <rect id="hand-target" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1050" y="320" width="80" height="90" rx="12" fill="#e8f7ef" stroke="#2f9b65" stroke-width="2"/><text x="1090" y="354" class="t small center" data-fit-in="hand-target" data-fit-padding="5">기술</text><text x="1090" y="377" class="t small center" data-fit-in="hand-target" data-fit-padding="5">Agent</text>
+  <rect x="828" y="452" width="294" height="108" rx="14" fill="#f7f8fa"/>
+  <text x="848" y="482" class="t small" data-fit-in="handoff-card" data-fit-padding="24">선택 신호</text><text x="848" y="514" class="t body" data-fit-in="handoff-card" data-fit-padding="24">현재 담당자가 바뀌어야 한다</text><text x="848" y="542" class="t small muted" data-fit-in="handoff-card" data-fit-padding="24">context window 자체는 옮기지 않음</text>
+  <text x="828" y="625" class="t body" data-fit-in="handoff-card" data-fit-padding="24">장점 · 명확한 전문 책임</text><text x="828" y="658" class="t small muted" data-fit-in="handoff-card" data-fit-padding="24">주의 · 인계 누락과 반복 전달</text>
+
+  <rect id="magentic-card" data-text-container="true" x="1170" y="160" width="350" height="620" rx="22" class="card"/>
+  <rect id="magentic-header" data-text-container="true" x="1170" y="160" width="350" height="54" rx="22" fill="#e8f7ef"/><rect x="1170" y="194" width="350" height="20" fill="#e8f7ef"/>
+  <text x="1198" y="197" class="t card-title" data-fit-in="magentic-header" data-fit-padding="12">4. Magentic</text>
+  <text x="1198" y="244" class="t body" data-fit-in="magentic-card" data-fit-padding="24">경로가 미정이면 계획하며 탐색</text>
+  <text x="1198" y="274" class="t small muted" data-fit-in="magentic-card" data-fit-padding="24">Ledger를 보고 다음 Agent와 재계획 선택</text>
+  <rect id="mag-manager" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1195" y="320" width="80" height="90" rx="12" fill="#fff4d6" stroke="#f3b94f" stroke-width="2"/><text x="1235" y="354" class="t small center" data-fit-in="mag-manager" data-fit-padding="5">Manager</text><text x="1235" y="377" class="t small center" data-fit-in="mag-manager" data-fit-padding="5">계획</text>
+  <rect id="mag-ledger" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1320" y="320" width="80" height="90" rx="12" fill="#eef3ff" stroke="#4b79d8" stroke-width="2"/><text x="1360" y="354" class="t small center" data-fit-in="mag-ledger" data-fit-padding="5">진행</text><text x="1360" y="377" class="t small center" data-fit-in="mag-ledger" data-fit-padding="5">Ledger</text>
+  <rect id="mag-agent" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1445" y="320" width="55" height="90" rx="12" fill="#f4eefb" stroke="#9a66d3" stroke-width="2"/><text x="1472.5" y="365" class="t small center" data-fit-in="mag-agent" data-fit-padding="4">실행</text>
+  <rect id="mag-replan-caption" data-text-container="true" data-avoid-connectors="true" x="1290" y="468" width="150" height="36" rx="9" fill="#fdecec"/><text x="1365" y="486" class="t small center" fill="#b63c41" data-center-in="mag-replan-caption" data-fit-in="mag-replan-caption" data-fit-padding="5">정체 시 재계획</text>
+  <rect x="1198" y="560" width="294" height="90" rx="14" fill="#f7f8fa"/>
+  <text x="1218" y="590" class="t small" data-fit-in="magentic-card" data-fit-padding="24">선택 신호</text><text x="1218" y="622" class="t body" data-fit-in="magentic-card" data-fit-padding="24">해결 경로가 미리 정해지지 않음</text>
+  <text x="1198" y="698" class="t body" data-fit-in="magentic-card" data-fit-padding="24">장점 · 복합 문제 적응성</text><text x="1198" y="731" class="t small muted" data-fit-in="magentic-card" data-fit-padding="24">주의 · 종료·예산 상한이 필수</text>
+
+  <g id="connector-layer">
+    <path d="M145 370 H170" class="flow" data-connector-from="seq-input" data-connector-to="seq-research" data-connector-min-run-in="24"/>
+    <path d="M225 370 H250" class="flow" data-connector-from="seq-research" data-connector-to="seq-analysis" data-connector-min-run-in="24"/>
+    <path d="M305 370 H330" class="flow" data-connector-from="seq-analysis" data-connector-to="seq-report" data-connector-min-run-in="24"/>
+    <path d="M515 360 H531 V315 H555" class="flow" data-connector-from="con-request" data-connector-to="con-market" data-connector-min-run-in="24"/>
+    <path d="M515 360 H531 V415 H555" class="flow" data-connector-from="con-request" data-connector-to="con-risk" data-connector-min-run-in="24"/>
+    <path d="M625 315 H650 V350 H690" class="flow" data-connector-from="con-market" data-connector-to="con-aggregate" data-connector-min-run-in="24"/>
+    <path d="M625 415 H650 V370 H690" class="flow" data-connector-from="con-risk" data-connector-to="con-aggregate" data-connector-min-run-in="24"/>
+    <path d="M900 365 H935" class="flow" data-connector-from="hand-triage" data-connector-to="hand-packet" data-connector-min-run-in="24"/>
+    <path d="M1015 365 H1050" class="flow" data-connector-from="hand-packet" data-connector-to="hand-target" data-connector-min-run-in="24"/>
+    <path d="M1275 365 H1320" class="flow" data-connector-from="mag-manager" data-connector-to="mag-ledger" data-connector-min-run-in="24"/>
+    <path d="M1400 365 H1445" class="flow" data-connector-from="mag-ledger" data-connector-to="mag-agent" data-connector-min-run-in="24"/>
+    <path d="M1472 410 V520 H1235 V414" class="retry" data-connector-from="mag-agent" data-connector-to="mag-manager" data-connector-min-run-in="24"/>
+  </g>
+
+  <rect id="footer" data-text-container="true" x="60" y="814" width="1460" height="38" rx="10" fill="#17191c"/>
+  <text x="88" y="840" class="t body white" data-fit-in="footer" data-fit-padding="8">핵심: Agent 수가 아니라 의존성 · 독립성 · 담당권 · 경로 불확실성을 먼저 보고 동선을 고른다.</text>
+</svg>

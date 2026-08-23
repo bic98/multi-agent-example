@@ -1,0 +1,28 @@
+{
+  "semantic_mapping": "공동 주문 = 공동 과제, 주방 보드 = 공유 대화 기록, 헤드 셰프 = Group Chat Manager, 호출 종 = 다음 화자 선택, 파트 셰프의 메모 = 공유 기록에 추가되는 발언",
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 18},
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 80, "parent": "safe", "collision_group": "page"},
+    {"id": "main_visual", "x": 60, "y": 150, "w": 950, "h": 630, "parent": "safe", "collision_group": "page"},
+    {"id": "explanation", "x": 1040, "y": 150, "w": 500, "h": 630, "parent": "safe", "collision_group": "page"},
+    {"id": "footer", "x": 60, "y": 814, "w": 1480, "h": 38, "parent": "safe", "collision_group": "page"},
+    {"id": "visual_header", "x": 88, "y": 178, "w": 894, "h": 62, "parent": "main_visual"},
+    {"id": "input", "x": 86, "y": 272, "w": 90, "h": 120, "parent": "main_visual", "collision_group": "topflow"},
+    {"id": "history", "x": 220, "y": 250, "w": 220, "h": 220, "parent": "main_visual", "collision_group": "topflow"},
+    {"id": "manager", "x": 480, "y": 255, "w": 160, "h": 215, "parent": "main_visual", "collision_group": "topflow"},
+    {"id": "decision", "x": 695, "y": 280, "w": 130, "h": 130, "parent": "main_visual", "collision_group": "topflow"},
+    {"id": "output", "x": 860, "y": 290, "w": 120, "h": 120, "parent": "main_visual", "collision_group": "topflow"},
+    {"id": "memo-chip", "x": 238, "y": 328, "w": 84, "h": 42, "parent": "history", "data_text_container": true},
+    {"id": "opinion-chip", "x": 328, "y": 328, "w": 84, "h": 42, "parent": "history", "data_text_container": true},
+    {"id": "speaker_selector", "x": 650, "y": 490, "w": 240, "h": 95, "parent": "main_visual", "data_text_container": true},
+    {"id": "planner", "x": 360, "y": 610, "w": 150, "h": 100, "parent": "main_visual", "collision_group": "speakers", "data_text_container": true},
+    {"id": "expert", "x": 530, "y": 610, "w": 150, "h": 100, "parent": "main_visual", "collision_group": "speakers", "data_text_container": true},
+    {"id": "reviewer", "x": 700, "y": 610, "w": 160, "h": 100, "parent": "main_visual", "collision_group": "speakers", "data_text_container": true},
+    {"id": "history_return", "x": 260, "y": 722, "w": 520, "h": 30, "parent": "main_visual"},
+    {"id": "contribution-caption", "x": 480, "y": 714, "w": 200, "h": 28, "parent": "main_visual"},
+    {"id": "suitable", "x": 1072, "y": 218, "w": 436, "h": 95, "parent": "explanation", "collision_group": "explain"},
+    {"id": "roles", "x": 1072, "y": 331, "w": 436, "h": 135, "parent": "explanation", "collision_group": "explain"},
+    {"id": "completion", "x": 1072, "y": 484, "w": 436, "h": 90, "parent": "explanation", "collision_group": "explain"},
+    {"id": "caution", "x": 1072, "y": 592, "w": 436, "h": 130, "parent": "explanation", "collision_group": "explain"}
+  ]
+}

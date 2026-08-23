@@ -1,0 +1,34 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "semantic_mapping": {
+    "agent_spec": "versioned recipe card in the roster",
+    "selector": "dispatcher that activates a concrete agent instance",
+    "run": "one customer order with run_id and task_id",
+    "instance": "live chef identity bound to one spec version",
+    "session": "dedicated kitchen station holding conversation state",
+    "turn": "one model decision cycle",
+    "state": "versioned shared order board and atomic owner token",
+    "termination": "final receipt with stop reason and trace"
+  },
+  "boxes": [
+    {"id": "lifecycle-header", "x": 60, "y": 48, "w": 1480, "h": 80, "parent": "safe"},
+    {"id": "control-lane", "x": 60, "y": 150, "w": 1480, "h": 170, "parent": "safe"},
+    {"id": "execution-lane", "x": 60, "y": 340, "w": 1480, "h": 250, "parent": "safe"},
+    {"id": "data-lane", "x": 60, "y": 610, "w": 1480, "h": 170, "parent": "safe"},
+    {"id": "roster-spec", "x": 250, "y": 180, "w": 310, "h": 120, "parent": "control-lane", "collision_group": "control-nodes", "min_gap": 40},
+    {"id": "selector-activator", "x": 640, "y": 180, "w": 220, "h": 120, "parent": "control-lane", "collision_group": "control-nodes", "min_gap": 40},
+    {"id": "policy-engine", "x": 940, "y": 180, "w": 560, "h": 120, "parent": "control-lane", "collision_group": "control-nodes", "min_gap": 40},
+    {"id": "run-node", "x": 250, "y": 370, "w": 140, "h": 170, "parent": "execution-lane", "collision_group": "execution-nodes", "min_gap": 24},
+    {"id": "instance-node", "x": 420, "y": 370, "w": 180, "h": 170, "parent": "execution-lane", "collision_group": "execution-nodes", "min_gap": 24},
+    {"id": "session-node", "x": 630, "y": 370, "w": 150, "h": 170, "parent": "execution-lane", "collision_group": "execution-nodes", "min_gap": 24},
+    {"id": "turn-node", "x": 810, "y": 370, "w": 130, "h": 170, "parent": "execution-lane", "collision_group": "execution-nodes", "min_gap": 24},
+    {"id": "model-tool-node", "x": 970, "y": 370, "w": 170, "h": 170, "parent": "execution-lane", "collision_group": "execution-nodes", "min_gap": 24},
+    {"id": "commit-node", "x": 1170, "y": 370, "w": 150, "h": 170, "parent": "execution-lane", "collision_group": "execution-nodes", "min_gap": 24},
+    {"id": "decision-node", "x": 1350, "y": 370, "w": 150, "h": 170, "parent": "execution-lane", "collision_group": "execution-nodes", "min_gap": 24},
+    {"id": "context-envelope", "x": 250, "y": 630, "w": 280, "h": 110, "parent": "data-lane", "collision_group": "data-nodes", "min_gap": 30},
+    {"id": "shared-state", "x": 570, "y": 630, "w": 270, "h": 110, "parent": "data-lane", "collision_group": "data-nodes", "min_gap": 30},
+    {"id": "checkpoint-node", "x": 880, "y": 630, "w": 220, "h": 110, "parent": "data-lane", "collision_group": "data-nodes", "min_gap": 30},
+    {"id": "trace-termination", "x": 1140, "y": 630, "w": 360, "h": 110, "parent": "data-lane", "collision_group": "data-nodes", "min_gap": 30},
+    {"id": "lifecycle-footer", "x": 60, "y": 812, "w": 1480, "h": 40, "parent": "safe"}
+  ]
+}

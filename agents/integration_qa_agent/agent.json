@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/agent-manifest.schema.json",
+  "name": "integration_qa_agent",
+  "description": "콘텐츠·소프트웨어·장비·공간·권리를 인수기준으로 검증",
+  "when_to_use": ["prototype 검증", "현장 반입 검수", "최종 납품 gate"],
+  "inputs": ["project_context", "build_refs", "acceptance_criteria", "rights_matrix"],
+  "outputs": ["test_matrix", "defect_log", "evidence_package", "go_no_go_recommendation"],
+  "handoff_to": ["project_orchestrator_agent", "media_content_agent", "interactive_ai_agent", "av_system_integration_agent", "installation_operations_agent"],
+  "side_effect_policy": "read_only",
+  "completion_criteria": ["필수 gate가 모두 평가됨", "결함에 재현 절차와 소유자가 지정됨"],
+  "max_attempts": 3
+}

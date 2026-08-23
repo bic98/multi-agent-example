@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bic98/multi-agent-example/schemas/agent-result.schema.json",
+  "title": "AgentResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "verified_facts",
+    "assumptions",
+    "deliverables",
+    "open_questions",
+    "risks",
+    "evidence_refs",
+    "handoff_to",
+    "completion_check"
+  ],
+  "properties": {
+    "status": { "enum": ["ready", "needs_input", "blocked", "needs_human_approval"] },
+    "verified_facts": { "type": "array", "items": { "type": "string" } },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "deliverables": { "type": "array", "items": { "type": "string" } },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "rights_status": { "enum": ["clear", "review_required", "blocked", "not_applicable"] },
+    "budget_status": { "enum": ["within_range", "variance", "unknown", "not_applicable"] },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "handoff_to": { "type": "array", "items": { "type": "string" } },
+    "completion_check": { "type": "array", "items": { "type": "string" } }
+  }
+}

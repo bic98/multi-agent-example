@@ -1,0 +1,14 @@
+{
+  "artifact": "Kitchen advanced orchestration patterns atlas",
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 0},
+  "boxes": [
+    {"id": "header", "x": 55, "y": 48, "w": 1490, "h": 80, "parent": "safe", "collision_group": "regions", "min_gap": 10},
+    {"id": "advanced-agent-tools", "x": 49, "y": 145, "w": 480, "h": 315, "parent": "safe", "collision_group": "regions", "min_gap": 10},
+    {"id": "advanced-moa", "x": 560, "y": 145, "w": 480, "h": 315, "parent": "safe", "collision_group": "regions", "min_gap": 10},
+    {"id": "advanced-sparse", "x": 1071, "y": 145, "w": 480, "h": 315, "parent": "safe", "collision_group": "regions", "min_gap": 10},
+    {"id": "advanced-blackboard", "x": 49, "y": 493, "w": 480, "h": 315, "parent": "safe", "collision_group": "regions", "min_gap": 10},
+    {"id": "advanced-debate", "x": 560, "y": 493, "w": 480, "h": 315, "parent": "safe", "collision_group": "regions", "min_gap": 10},
+    {"id": "advanced-workflow", "x": 1071, "y": 493, "w": 480, "h": 315, "parent": "safe", "collision_group": "regions", "min_gap": 10},
+    {"id": "advanced-footer", "x": 49, "y": 818, "w": 1502, "h": 34, "parent": "safe", "collision_group": "regions", "min_gap": 10}
+  ]
+}

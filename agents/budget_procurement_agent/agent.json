@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/agent-manifest.schema.json",
+  "name": "budget_procurement_agent",
+  "description": "견적·수량·변경 요청을 정규화된 예산 시나리오로 비교",
+  "when_to_use": ["제안 원가", "공급업체 견적 비교", "변경 비용 분석"],
+  "inputs": ["project_context", "budget_range", "BOM", "supplier_quotes"],
+  "outputs": ["normalized_cost_sheet", "quote_comparison", "variance_and_change_log", "approval_request"],
+  "handoff_to": ["project_orchestrator_agent", "av_system_integration_agent"],
+  "side_effect_policy": "approval_required",
+  "completion_criteria": ["비용이 근거 견적과 연결됨", "변동 항목과 승인자가 표시됨"],
+  "max_attempts": 2
+}

@@ -1,0 +1,19 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48},
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 80, "parent": "safe", "collision_group": "frame"},
+    {"id": "visual", "x": 60, "y": 150, "w": 950, "h": 630, "parent": "safe", "collision_group": "frame"},
+    {"id": "explain", "x": 1040, "y": 150, "w": 500, "h": 630, "parent": "safe", "collision_group": "frame"},
+    {"id": "footer", "x": 60, "y": 814, "w": 1480, "h": 38, "parent": "safe", "collision_group": "frame"},
+    {"id": "critic-a", "x": 565, "y": 300, "w": 145, "h": 125, "parent": "visual", "collision_group": "decision-nodes", "min_gap": 24, "data_text_container": true},
+    {"id": "critic-b", "x": 565, "y": 480, "w": 145, "h": 125, "parent": "visual", "collision_group": "decision-nodes", "min_gap": 24, "data_text_container": true},
+    {"id": "judge-card", "x": 759, "y": 320, "w": 125, "h": 230, "parent": "visual", "collision_group": "decision-nodes", "min_gap": 24, "data_text_container": true},
+    {"id": "consensus-gate", "x": 908, "y": 345, "w": 90, "h": 150, "parent": "visual", "collision_group": "decision-nodes", "min_gap": 24, "data_text_container": true},
+    {"id": "debate-yes-caption", "x": 870, "y": 506, "w": 40, "h": 26, "parent": "visual"},
+    {"id": "debate-no-caption", "x": 928, "y": 308, "w": 58, "h": 26, "parent": "visual"},
+    {"id": "fit", "x": 1070, "y": 220, "w": 440, "h": 112, "parent": "explain", "collision_group": "right-sections"},
+    {"id": "roles", "x": 1070, "y": 344, "w": 440, "h": 112, "parent": "explain", "collision_group": "right-sections"},
+    {"id": "done", "x": 1070, "y": 468, "w": 440, "h": 112, "parent": "explain", "collision_group": "right-sections"},
+    {"id": "caution", "x": 1070, "y": 592, "w": 440, "h": 158, "parent": "explain", "collision_group": "right-sections"}
+  ]
+}

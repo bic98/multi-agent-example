@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}
+      .title{font-size:42px;font-weight:800}.subtitle{font-size:20px;fill:#667085}.card-title{font-size:26px;font-weight:800}.section{font-size:18px;font-weight:800}.body{font-size:20px}.minor{font-size:16px}.white{fill:#fff}.muted{fill:#667085}
+      .center{text-anchor:middle;dominant-baseline:middle}.forward{fill:none;stroke:#30363d;stroke-width:3;marker-end:url(#arrow)}.feedback{fill:none;stroke:#ef6668;stroke-width:3;marker-end:url(#coral-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#30363d"/></marker>
+    <marker id="coral-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#ef6668"/></marker>
+    <g id="recipe-icon"><path d="M-24 -28 H24 V30 L16 25 L8 30 L0 25 L-8 30 L-16 25 L-24 30 Z" fill="var(--paper,#fff3d8)" stroke="var(--accent,#e8a302)" stroke-width="2.5"/><path d="M-13 -13 H13 M-13 0 H13 M-13 13 H8" stroke="var(--accent,#e8a302)" stroke-width="2.5" stroke-linecap="round"/></g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="60" y="82" class="t title">아이랩미디어 프로젝트 Stage-Gate — 제안에서 운영 인계까지</text>
+  <text x="60" y="120" class="t subtitle">현재 단계, 다음 사람 승인, 실패 시 돌아갈 위치를 하나의 PM 상태판으로 읽습니다.</text>
+  <rect x="50" y="150" width="1500" height="640" rx="24" fill="#f7f9fc" stroke="#dfe3e8" stroke-width="2"/>
+
+  <g id="connectors">
+    <path id="proposal-to-a" d="M260 430 H288" class="forward" data-connector-from="stage-proposal" data-connector-to="gate-a" data-connector-min-run-in="24"/>
+    <path id="a-to-production" d="M332 430 H360" class="forward" data-connector-from="gate-a" data-connector-to="stage-production" data-connector-min-run-in="24"/>
+    <path id="production-to-b" d="M560 430 H588" class="forward" data-connector-from="stage-production" data-connector-to="gate-b" data-connector-min-run-in="24"/>
+    <path id="b-to-build" d="M632 430 H660" class="forward" data-connector-from="gate-b" data-connector-to="stage-build" data-connector-min-run-in="24"/>
+    <path id="build-to-c" d="M860 430 H888" class="forward" data-connector-from="stage-build" data-connector-to="gate-c" data-connector-min-run-in="24"/>
+    <path id="c-to-qa" d="M932 430 H960" class="forward" data-connector-from="gate-c" data-connector-to="stage-qa" data-connector-min-run-in="24"/>
+    <path id="qa-to-d" d="M1160 430 H1188" class="forward" data-connector-from="stage-qa" data-connector-to="gate-d" data-connector-min-run-in="24"/>
+    <path id="d-to-operations" d="M1232 430 H1260" class="forward" data-connector-from="gate-d" data-connector-to="stage-operations" data-connector-min-run-in="24"/>
+    <path id="operations-to-e" d="M1460 430 H1488" class="forward" data-connector-from="stage-operations" data-connector-to="gate-e" data-connector-min-run-in="24"/>
+
+    <path id="rights-return" d="M420 610 V675 H120 V610" class="feedback" data-connector-from="stage-production" data-connector-to="stage-proposal" data-connector-min-run-in="24"/>
+    <path id="change-return" d="M720 610 V705 H500 V610" class="feedback" data-connector-from="stage-build" data-connector-to="stage-production" data-connector-min-run-in="24"/>
+    <path id="fat-return" d="M1020 610 V735 H800 V610" class="feedback" data-connector-from="stage-qa" data-connector-to="stage-build" data-connector-min-run-in="24"/>
+    <path id="incident-return" d="M1320 610 V765 H1100 V610" class="feedback" data-connector-from="stage-operations" data-connector-to="stage-qa" data-connector-min-run-in="24"/>
+  </g>
+
+  <rect id="status-strip" data-text-container="true" data-avoid-connectors="true" x="70" y="170" width="480" height="44" rx="11" fill="#17191c"/><text x="310" y="192" class="t section white center" data-center-in="status-strip" data-fit-in="status-strip" data-fit-padding="9">PM 상태판 · 현재 단계 · 다음 승인 · 회귀 위치</text>
+  <rect id="forward-legend" data-text-container="true" data-avoid-connectors="true" x="600" y="170" width="260" height="44" rx="11" fill="#fff" stroke="#cfd5dc" stroke-width="2"/><text x="730" y="192" class="t minor center" data-center-in="forward-legend" data-fit-in="forward-legend" data-fit-padding="9">검은선 · 승인된 단계 전진</text>
+  <rect id="feedback-legend" data-text-container="true" data-avoid-connectors="true" x="900" y="170" width="280" height="44" rx="11" fill="#fdecec"/><text x="1040" y="192" class="t minor center" fill="#b63c41" data-center-in="feedback-legend" data-fit-in="feedback-legend" data-fit-padding="9">산호선 · 예외만 선택 회귀</text>
+  <rect id="human-legend" data-text-container="true" data-avoid-connectors="true" x="1220" y="170" width="280" height="44" rx="11" fill="#fff3d8"/><text x="1360" y="192" class="t minor center" data-center-in="human-legend" data-fit-in="human-legend" data-fit-padding="9">A–E · 사람 승인 Gate</text>
+
+  <rect id="stage-proposal" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="60" y="250" width="200" height="360" rx="20" fill="#fff" stroke="#e8a302" stroke-width="2.5"/><rect x="60" y="250" width="10" height="360" rx="5" fill="#f3b94f"/><use href="#recipe-icon" transform="translate(220 290) scale(.48)" style="--paper:#fff3d8;--accent:#e8a302"/><text x="82" y="298" class="t card-title" data-fit-in="stage-proposal" data-fit-padding="14">1 제안</text>
+  <rect id="proposal-a1" data-text-container="true" x="80" y="340" width="160" height="44" rx="10" fill="#fff8e8"/><text x="160" y="362" class="t minor center" data-center-in="proposal-a1" data-fit-in="proposal-a1" data-fit-padding="8">요구사항 baseline</text>
+  <rect id="proposal-a2" data-text-container="true" x="80" y="394" width="160" height="44" rx="10" fill="#fff8e8"/><text x="160" y="416" class="t minor center" data-center-in="proposal-a2" data-fit-in="proposal-a2" data-fit-padding="8">범위 · 예산 가정</text>
+  <rect id="proposal-a3" data-text-container="true" x="80" y="448" width="160" height="44" rx="10" fill="#fff8e8"/><text x="160" y="470" class="t minor center" data-center-in="proposal-a3" data-fit-in="proposal-a3" data-fit-padding="8">권리 · 납기 플래그</text>
+  <rect id="proposal-approval" data-text-container="true" x="80" y="520" width="160" height="58" rx="12" fill="#fff3d8"/><text x="160" y="549" class="t section center" data-center-in="proposal-approval" data-fit-in="proposal-approval" data-fit-padding="10">제안 발송 승인</text>
+
+  <polygon id="gate-a" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" points="310,393 332,430 310,467 288,430" fill="#fff3d8" stroke="#e8a302" stroke-width="2.5"/><text x="310" y="430" class="t section center" data-center-in="gate-a" data-fit-in="gate-a" data-fit-padding="4">A</text>
+
+  <rect id="stage-production" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="360" y="250" width="200" height="360" rx="20" fill="#fff" stroke="#4b79d8" stroke-width="2.5"/><rect x="360" y="250" width="10" height="360" rx="5" fill="#4b79d8"/><use href="#recipe-icon" transform="translate(520 290) scale(.48)" style="--paper:#eaf0ff;--accent:#4b79d8"/><text x="382" y="298" class="t card-title" data-fit-in="stage-production" data-fit-padding="14">2 제작</text>
+  <rect id="production-a1" data-text-container="true" x="380" y="340" width="160" height="44" rx="10" fill="#eef4ff"/><text x="460" y="362" class="t minor center" data-center-in="production-a1" data-fit-in="production-a1" data-fit-padding="8">설계 · 콘텐츠 freeze</text>
+  <rect id="production-a2" data-text-container="true" x="380" y="394" width="160" height="44" rx="10" fill="#eef4ff"/><text x="460" y="416" class="t minor center" data-center-in="production-a2" data-fit-in="production-a2" data-fit-padding="8">asset · BOM version</text>
+  <rect id="production-a3" data-text-container="true" x="380" y="448" width="160" height="44" rx="10" fill="#eef4ff"/><text x="460" y="470" class="t minor center" data-center-in="production-a3" data-fit-in="production-a3" data-fit-padding="8">권리 승인본</text>
+  <rect id="production-approval" data-text-container="true" x="380" y="520" width="160" height="58" rx="12" fill="#eaf0ff"/><text x="460" y="549" class="t section center" data-center-in="production-approval" data-fit-in="production-approval" data-fit-padding="10">제작 착수 승인</text>
+
+  <polygon id="gate-b" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" points="610,393 632,430 610,467 588,430" fill="#fff3d8" stroke="#e8a302" stroke-width="2.5"/><text x="610" y="430" class="t section center" data-center-in="gate-b" data-fit-in="gate-b" data-fit-padding="4">B</text>
+
+  <rect id="stage-build" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="660" y="250" width="200" height="360" rx="20" fill="#fff" stroke="#9a66d3" stroke-width="2.5"/><rect x="660" y="250" width="10" height="360" rx="5" fill="#9a66d3"/><use href="#recipe-icon" transform="translate(820 290) scale(.48)" style="--paper:#f3ecfb;--accent:#9a66d3"/><text x="682" y="298" class="t card-title" data-fit-in="stage-build" data-fit-padding="14">3 구축</text>
+  <rect id="build-a1" data-text-container="true" x="680" y="340" width="160" height="44" rx="10" fill="#f3ecfb"/><text x="760" y="362" class="t minor center" data-center-in="build-a1" data-fit-in="build-a1" data-fit-padding="8">approved build</text>
+  <rect id="build-a2" data-text-container="true" x="680" y="394" width="160" height="44" rx="10" fill="#f3ecfb"/><text x="760" y="416" class="t minor center" data-center-in="build-a2" data-fit-in="build-a2" data-fit-padding="8">설치 · 배선 기록</text>
+  <rect id="build-a3" data-text-container="true" x="680" y="448" width="160" height="44" rx="10" fill="#f3ecfb"/><text x="760" y="470" class="t minor center" data-center-in="build-a3" data-fit-in="build-a3" data-fit-padding="8">as-built 설정</text>
+  <rect id="build-approval" data-text-container="true" x="680" y="520" width="160" height="58" rx="12" fill="#f3ecfb"/><text x="760" y="549" class="t section center" data-center-in="build-approval" data-fit-in="build-approval" data-fit-padding="10">현장 준비 승인</text>
+
+  <polygon id="gate-c" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" points="910,393 932,430 910,467 888,430" fill="#fff3d8" stroke="#e8a302" stroke-width="2.5"/><text x="910" y="430" class="t section center" data-center-in="gate-c" data-fit-in="gate-c" data-fit-padding="4">C</text>
+
+  <rect id="stage-qa" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="960" y="250" width="200" height="360" rx="20" fill="#fff" stroke="#ef6668" stroke-width="2.5"/><rect x="960" y="250" width="10" height="360" rx="5" fill="#ef6668"/><use href="#recipe-icon" transform="translate(1120 290) scale(.48)" style="--paper:#fdecec;--accent:#ef6668"/><text x="982" y="298" class="t card-title" data-fit-in="stage-qa" data-fit-padding="14">4 검수</text>
+  <rect id="qa-a1" data-text-container="true" x="980" y="340" width="160" height="44" rx="10" fill="#fdecec"/><text x="1060" y="362" class="t minor center" data-center-in="qa-a1" data-fit-in="qa-a1" data-fit-padding="8">FAT · SAT 결과</text>
+  <rect id="qa-a2" data-text-container="true" x="980" y="394" width="160" height="44" rx="10" fill="#fdecec"/><text x="1060" y="416" class="t minor center" data-center-in="qa-a2" data-fit-in="qa-a2" data-fit-padding="8">defect · 재현자료</text>
+  <rect id="qa-a3" data-text-container="true" x="980" y="448" width="160" height="44" rx="10" fill="#fdecec"/><text x="1060" y="470" class="t minor center" data-center-in="qa-a3" data-fit-in="qa-a3" data-fit-padding="8">go / no-go 근거</text>
+  <rect id="qa-approval" data-text-container="true" x="980" y="520" width="160" height="58" rx="12" fill="#fdecec"/><text x="1060" y="549" class="t section center" data-center-in="qa-approval" data-fit-in="qa-approval" data-fit-padding="10">오픈 승인</text>
+
+  <polygon id="gate-d" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" points="1210,393 1232,430 1210,467 1188,430" fill="#fff3d8" stroke="#e8a302" stroke-width="2.5"/><text x="1210" y="430" class="t section center" data-center-in="gate-d" data-fit-in="gate-d" data-fit-padding="4">D</text>
+
+  <rect id="stage-operations" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="1260" y="250" width="200" height="360" rx="20" fill="#fff" stroke="#2f9b65" stroke-width="2.5"/><rect x="1260" y="250" width="10" height="360" rx="5" fill="#2f9b65"/><use href="#recipe-icon" transform="translate(1420 290) scale(.48)" style="--paper:#eaf7f0;--accent:#2f9b65"/><text x="1282" y="298" class="t card-title" data-fit-in="stage-operations" data-fit-padding="14">5 운영</text>
+  <rect id="operations-a1" data-text-container="true" x="1280" y="340" width="160" height="44" rx="10" fill="#eaf7f0"/><text x="1360" y="362" class="t minor center" data-center-in="operations-a1" data-fit-in="operations-a1" data-fit-padding="8">runbook · 교육</text>
+  <rect id="operations-a2" data-text-container="true" x="1280" y="394" width="160" height="44" rx="10" fill="#eaf7f0"/><text x="1360" y="416" class="t minor center" data-center-in="operations-a2" data-fit-in="operations-a2" data-fit-padding="8">backup · rollback</text>
+  <rect id="operations-a3" data-text-container="true" x="1280" y="448" width="160" height="44" rx="10" fill="#eaf7f0"/><text x="1360" y="470" class="t minor center" data-center-in="operations-a3" data-fit-in="operations-a3" data-fit-padding="8">권리만료 · incident</text>
+  <rect id="operations-approval" data-text-container="true" x="1280" y="520" width="160" height="58" rx="12" fill="#eaf7f0"/><text x="1360" y="549" class="t section center" data-center-in="operations-approval" data-fit-in="operations-approval" data-fit-padding="10">운영 인수</text>
+
+  <polygon id="gate-e" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" points="1510,393 1532,430 1510,467 1488,430" fill="#fff3d8" stroke="#e8a302" stroke-width="2.5"/><text x="1510" y="430" class="t section center" data-center-in="gate-e" data-fit-in="gate-e" data-fit-padding="4">E</text>
+
+  <rect id="rights-caption" data-text-container="true" data-avoid-connectors="true" x="195" y="625" width="150" height="36" rx="9" fill="#fdecec"/><text x="270" y="643" class="t minor center" fill="#b63c41" data-center-in="rights-caption" data-fit-in="rights-caption" data-fit-padding="7">권리 미확인</text>
+  <rect id="change-caption" data-text-container="true" data-avoid-connectors="true" x="535" y="655" width="150" height="36" rx="9" fill="#fdecec"/><text x="610" y="673" class="t minor center" fill="#b63c41" data-center-in="change-caption" data-fit-in="change-caption" data-fit-padding="7">Change Request</text>
+  <rect id="fat-caption" data-text-container="true" data-avoid-connectors="true" x="835" y="685" width="150" height="36" rx="9" fill="#fdecec"/><text x="910" y="703" class="t minor center" fill="#b63c41" data-center-in="fat-caption" data-fit-in="fat-caption" data-fit-padding="7">FAT / SAT 실패</text>
+  <rect id="incident-caption" data-text-container="true" data-avoid-connectors="true" x="1135" y="715" width="150" height="36" rx="9" fill="#fdecec"/><text x="1210" y="733" class="t minor center" fill="#b63c41" data-center-in="incident-caption" data-fit-in="incident-caption" data-fit-padding="7">운영 장애</text>
+
+  <rect id="footer" data-text-container="true" x="60" y="812" width="1480" height="40" rx="11" fill="#17191c"/><text x="90" y="839" class="t body white" data-fit-in="footer" data-fit-padding="8">핵심: Agent 완료가 아니라 승인된 artifact와 사람 Gate가 프로젝트 단계를 전진시킨다.</text>
+</svg>

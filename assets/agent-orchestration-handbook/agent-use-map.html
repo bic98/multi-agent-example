@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<title>Markmap</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+#mindmap {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+.markmap-dark {
+  background: #27272a;
+  color: white;
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/markmap-toolbar@0.18.12/dist/style.css">
+</head>
+<body>
+<svg id="mindmap"></svg>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18.12/dist/browser/index.js"></script><script src="https://cdn.jsdelivr.net/npm/markmap-toolbar@0.18.12/dist/index.js"></script><script>((r) => {
+          setTimeout(r);
+        })(() => {
+  const { markmap, mm } = window;
+  const toolbar = new markmap.Toolbar();
+  toolbar.attach(mm);
+  const el = toolbar.render();
+  el.setAttribute("style", "position:absolute;bottom:20px;right:20px");
+  document.body.append(el);
+})</script><script>((getMarkmap, getOptions, root2, jsonOptions) => {
+              const markmap = getMarkmap();
+              window.mm = markmap.Markmap.create(
+                "svg#mindmap",
+                (getOptions || markmap.deriveOptions)(jsonOptions),
+                root2
+              );
+              if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                document.documentElement.classList.add("markmap-dark");
+              }
+            })(() => window.markmap,null,{"content":"Multi-agent &#xd65c;&#xc6a9; &#xc9c0;&#xb3c4;","children":[{"content":"&#xace0;&#xc815; &#xd750;&#xb984;","children":[{"content":"Sequential","children":[{"content":"&#xbc88;&#xc5ed; &#xd30c;&#xc774;&#xd504;&#xb77c;&#xc778;","children":[],"payload":{"tag":"li","lines":"6,7"}},{"content":"&#xbb38;&#xc11c; &#xc791;&#xc131;&#xacfc; &#xac80;&#xd1a0;","children":[],"payload":{"tag":"li","lines":"7,8"}},{"content":"ETL &#xbc0f; &#xc2b9;&#xc778; &#xc808;&#xcc28;","children":[],"payload":{"tag":"li","lines":"8,10"}}],"payload":{"tag":"h3","lines":"4,5"}},{"content":"Concurrent","children":[{"content":"&#xb2e4;&#xc911; &#xcd9c;&#xcc98; &#xc870;&#xc0ac;","children":[],"payload":{"tag":"li","lines":"12,13"}},{"content":"&#xc9c0;&#xc5ed;&#xbcc4; &#xbd84;&#xc11d;","children":[],"payload":{"tag":"li","lines":"13,14"}},{"content":"&#xb3c5;&#xb9bd; &#xd14c;&#xc2a4;&#xd2b8; &#xc2e4;&#xd589;","children":[],"payload":{"tag":"li","lines":"14,16"}}],"payload":{"tag":"h3","lines":"10,11"}}],"payload":{"tag":"h2","lines":"2,3"}},{"content":"&#xb3d9;&#xc801; &#xb77c;&#xc6b0;&#xd305;","children":[{"content":"Handoff&#xc640; Swarm","children":[{"content":"&#xace0;&#xac1d;&#xc9c0;&#xc6d0; &#xbd84;&#xb958;","children":[],"payload":{"tag":"li","lines":"20,21"}},{"content":"&#xc804;&#xbb38;&#xac00; &#xc5d0;&#xc2a4;&#xceec;&#xb808;&#xc774;&#xc158;","children":[],"payload":{"tag":"li","lines":"21,22"}},{"content":"&#xb2e4;&#xc911; &#xd134; &#xc0c1;&#xb2f4;","children":[],"payload":{"tag":"li","lines":"22,24"}}],"payload":{"tag":"h3","lines":"18,19"}},{"content":"Agent-as-Tools","children":[{"content":"&#xc911;&#xc559; &#xbe44;&#xc11c;","children":[],"payload":{"tag":"li","lines":"26,27"}},{"content":"&#xcd5c;&#xc18c; &#xcee8;&#xd14d;&#xc2a4;&#xd2b8; &#xc704;&#xc784;","children":[],"payload":{"tag":"li","lines":"27,28"}},{"content":"&#xcc45;&#xc784; &#xc8fc;&#xccb4; &#xc720;&#xc9c0;","children":[],"payload":{"tag":"li","lines":"28,30"}}],"payload":{"tag":"h3","lines":"24,25"}}],"payload":{"tag":"h2","lines":"16,17"}},{"content":"&#xacf5;&#xb3d9; &#xcd94;&#xb860;","children":[{"content":"Group Chat","children":[{"content":"&#xc124;&#xacc4; &#xd1a0;&#xb860;","children":[],"payload":{"tag":"li","lines":"34,35"}},{"content":"&#xd3b8;&#xc9d1; &#xd68c;&#xc758;","children":[],"payload":{"tag":"li","lines":"35,36"}},{"content":"&#xb2e4;&#xc911; &#xad00;&#xc810; &#xbd84;&#xc11d;","children":[],"payload":{"tag":"li","lines":"36,38"}}],"payload":{"tag":"h3","lines":"32,33"}},{"content":"Debate&#xc640; Jury","children":[{"content":"&#xc704;&#xd5d8; &#xac80;&#xd1a0;","children":[],"payload":{"tag":"li","lines":"40,41"}},{"content":"&#xc815;&#xcc45; &#xd310;&#xb2e8;","children":[],"payload":{"tag":"li","lines":"41,42"}},{"content":"&#xd6c4;&#xbcf4;&#xc548; &#xbe44;&#xad50;","children":[],"payload":{"tag":"li","lines":"42,44"}}],"payload":{"tag":"h3","lines":"38,39"}},{"content":"Mixture-of-Agents","children":[{"content":"&#xace0;&#xd488;&#xc9c8; &#xc0dd;&#xc131;","children":[],"payload":{"tag":"li","lines":"46,47"}},{"content":"&#xbaa8;&#xb378; &#xc559;&#xc0c1;&#xbe14;","children":[],"payload":{"tag":"li","lines":"47,48"}},{"content":"&#xcd94;&#xb860; &#xb2e4;&#xc591;&#xc131;","children":[],"payload":{"tag":"li","lines":"48,50"}}],"payload":{"tag":"h3","lines":"44,45"}}],"payload":{"tag":"h2","lines":"30,31"}},{"content":"&#xc7a5;&#xae30; &#xbcf5;&#xd569; &#xc791;&#xc5c5;","children":[{"content":"Magentic","children":[{"content":"&#xc870;&#xc0ac;&#xc640; &#xcf54;&#xb4dc; &#xc2e4;&#xd589;","children":[],"payload":{"tag":"li","lines":"54,55"}},{"content":"&#xc2e4;&#xd328; &#xac10;&#xc9c0;&#xc640; &#xc7ac;&#xacc4;&#xd68d;","children":[],"payload":{"tag":"li","lines":"55,56"}},{"content":"&#xac1c;&#xbc29;&#xd615; &#xbaa9;&#xd45c; &#xc218;&#xd589;","children":[],"payload":{"tag":"li","lines":"56,58"}}],"payload":{"tag":"h3","lines":"52,53"}},{"content":"Hierarchical","children":[{"content":"&#xb300;&#xaddc;&#xbaa8; &#xd504;&#xb85c;&#xc81d;&#xd2b8;","children":[],"payload":{"tag":"li","lines":"60,61"}},{"content":"&#xd300;&#xbcc4; &#xcc45;&#xc784; &#xbd84;&#xb9ac;","children":[],"payload":{"tag":"li","lines":"61,62"}},{"content":"&#xb2e4;&#xb2e8;&#xacc4; &#xc885;&#xd569;","children":[],"payload":{"tag":"li","lines":"62,64"}}],"payload":{"tag":"h3","lines":"58,59"}},{"content":"Blackboard","children":[{"content":"&#xbb38;&#xc11c;&#xc640; &#xcf54;&#xb4dc; &#xacf5;&#xb3d9; &#xd3b8;&#xc9d1;","children":[],"payload":{"tag":"li","lines":"66,67"}},{"content":"&#xccb4;&#xd06c;&#xd3ec;&#xc778;&#xd2b8;","children":[],"payload":{"tag":"li","lines":"67,68"}},{"content":"&#xad6c;&#xc870;&#xd654;&#xb41c; &#xacf5;&#xc720; &#xc0c1;&#xd0dc;","children":[],"payload":{"tag":"li","lines":"68,70"}}],"payload":{"tag":"h3","lines":"64,65"}},{"content":"Workflow Search","children":[{"content":"&#xbc18;&#xbcf5; &#xacfc;&#xc81c; &#xcd5c;&#xc801;&#xd654;","children":[],"payload":{"tag":"li","lines":"72,73"}},{"content":"&#xc790;&#xb3d9; &#xd1a0;&#xd3f4;&#xb85c;&#xc9c0; &#xd0d0;&#xc0c9;","children":[],"payload":{"tag":"li","lines":"73,74"}},{"content":"&#xd488;&#xc9c8;&#xb7;&#xbe44;&#xc6a9; &#xacf5;&#xb3d9; &#xd3c9;&#xac00;","children":[],"payload":{"tag":"li","lines":"74,75"}}],"payload":{"tag":"h3","lines":"70,71"}}],"payload":{"tag":"h2","lines":"50,51"}}],"payload":{"tag":"h1","lines":"0,1"}},null)</script>
+</body>
+</html>

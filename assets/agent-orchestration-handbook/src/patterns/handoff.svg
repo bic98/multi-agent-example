@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:42px;font-weight:800}.subtitle{font-size:20px;fill:#6b7280}.card-title{font-size:28px;font-weight:800}.node-title{font-size:20px;font-weight:800}.body{font-size:19px}.minor{font-size:16px}.muted{fill:#6b7280}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.node{fill:#fff;stroke:#cfd5dc;stroke-width:2}.flow{stroke:#30363d;stroke-width:3;fill:none;marker-end:url(#a)}.option{stroke:#9aa4b2;stroke-width:2.5;stroke-dasharray:7 6;fill:none;marker-end:url(#gray)}.result{stroke:#2f9b65;stroke-width:3;fill:none;marker-end:url(#g)}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#30363d"/></marker>
+    <marker id="gray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#9aa4b2"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2f9b65"/></marker>
+    <g id="chef"><circle cx="0" cy="-22" r="14" fill="#17191c"/><path d="M-18,-39 C-25,-45 -21,-55 -12,-56 C-10,-66 1,-68 5,-60 C14,-66 23,-59 21,-50 C29,-47 27,-38 20,-35 H-19 C-27,-36 -27,-45 -18,-39 Z" fill="#fff" stroke="#17191c" stroke-width="2"/><rect x="-22" y="-5" width="44" height="55" rx="14" fill="#17191c"/><rect x="-10" y="2" width="20" height="43" rx="5" fill="var(--apron,#4b79d8)"/></g>
+    <g id="plate"><ellipse cx="0" cy="16" rx="44" ry="15" fill="#dfe3e8" stroke="#17191c" stroke-width="2"/><path d="M-30 12 C-25 -19 25 -19 30 12 Z" fill="#fff" stroke="#17191c" stroke-width="2"/><circle cx="0" cy="-16" r="5" fill="#2f9b65"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="60" y="82" class="t title">Handoff | 컨텍스트 창이 아니라 담당권과 필요한 상태를 인계</text>
+  <text x="62" y="118" class="t subtitle">현재 Agent가 다음 전문 Agent로 제어권을 넘기고, 전달 범위는 프레임워크의 context policy가 결정한다.</text>
+
+  <rect x="60" y="150" width="950" height="630" rx="22" class="card"/><rect x="60" y="150" width="12" height="630" rx="6" fill="#9a66d3"/>
+  <text x="92" y="194" class="t card-title">주방을 옮기는 것이 아니라 담당 셰프와 인계 정보를 바꾼다</text>
+  <text x="92" y="225" class="t minor muted">Context window는 모델 호출의 용량이다. Handoff에서는</text>
+  <text x="92" y="248" class="t minor muted">Runtime이 다음 호출에 넣을 메시지·요약·상태를 다시 구성한다.</text>
+
+  <g id="connectors">
+    <path d="M300 410 H342" class="flow"/>
+    <path d="M620 330 C650 310 660 310 682 310" class="option"/>
+    <path d="M620 420 C650 455 660 455 682 455" class="flow"/>
+    <path d="M620 500 C650 590 660 590 682 590" class="option"/>
+    <path d="M940 510 H975 V651" class="result"/>
+  </g>
+
+  <rect x="90" y="300" width="210" height="240" rx="18" class="node"/><rect x="90" y="300" width="210" height="8" rx="4" fill="#f3b94f"/>
+  <text x="195" y="342" text-anchor="middle" class="t node-title">분류 Agent</text>
+  <g transform="translate(195 425) scale(1.35)" style="--apron:#ef6668"><use href="#chef"/></g>
+  <text x="195" y="505" text-anchor="middle" class="t minor">현재 담당자 · target 선택</text>
+
+  <rect x="350" y="260" width="270" height="310" rx="18" fill="#fff8e8" stroke="#f3b94f" stroke-width="2"/>
+  <text x="485" y="302" text-anchor="middle" class="t node-title">HANDOFF PACKET</text>
+  <rect id="packet-msg" x="378" y="326" width="214" height="42" rx="9" fill="#fff"/><text x="485" y="347" class="t minor center" data-center-in="packet-msg">전체·선별 메시지 또는 요약</text>
+  <rect id="packet-done" x="378" y="382" width="214" height="42" rx="9" fill="#fff"/><text x="485" y="403" class="t minor center" data-center-in="packet-done">완료 작업 · Tool 결과</text>
+  <rect id="packet-open" x="378" y="438" width="214" height="42" rx="9" fill="#fff"/><text x="485" y="459" class="t minor center" data-center-in="packet-open">미해결 항목 · 다음 목표</text>
+  <rect id="packet-rule" x="378" y="494" width="214" height="42" rx="9" fill="#fff"/><text x="485" y="515" class="t minor center" data-center-in="packet-rule">제약 · 참조 ID · 근거 위치</text>
+  <text x="485" y="557" text-anchor="middle" class="t minor muted">전달 범위 = context policy</text>
+
+  <rect x="690" y="260" width="260" height="100" rx="16" class="node" opacity=".68"/><rect x="690" y="260" width="10" height="100" rx="5" fill="#4b79d8"/>
+  <g transform="translate(735 318)" style="--apron:#4b79d8"><use href="#chef"/></g><text x="780" y="297" class="t node-title">결제 Agent</text><text x="780" y="328" class="t minor muted">선택 가능한 target</text>
+
+  <rect x="690" y="400" width="260" height="110" rx="16" fill="#eaf7f0" stroke="#2f9b65" stroke-width="3"/><rect x="690" y="400" width="10" height="110" rx="5" fill="#9a66d3"/>
+  <g transform="translate(735 463)" style="--apron:#9a66d3"><use href="#chef"/></g><text x="780" y="437" class="t node-title">기술 Agent</text><text x="780" y="468" class="t minor">현재 선택된 담당자</text><text x="780" y="492" class="t minor muted">같은 목표를 이어서 수행</text>
+
+  <rect x="690" y="540" width="260" height="100" rx="16" class="node" opacity=".68"/><rect x="690" y="540" width="10" height="100" rx="5" fill="#ef6668"/>
+  <g transform="translate(735 598)" style="--apron:#ef6668"><use href="#chef"/></g><text x="780" y="577" class="t node-title">계정 Agent</text><text x="780" y="608" class="t minor muted">선택 가능한 target</text>
+
+  <rect id="resolved" data-text-container="true" x="650" y="655" width="340" height="75" rx="16" fill="#eaf7f0" stroke="#2f9b65" stroke-width="2"/>
+  <g transform="translate(720 688) scale(.82)"><use href="#plate"/></g><text x="778" y="686" class="t node-title" data-fit-in="resolved" data-fit-padding="12">전문 Agent가 완료</text><text x="778" y="711" class="t minor muted" data-fit-in="resolved" data-fit-padding="12">사용자 응답 또는 다음 Handoff</text>
+
+  <rect id="context_policy" data-text-container="true" x="92" y="625" width="540" height="105" rx="15" fill="#f3ecfb"/>
+  <text x="116" y="658" class="t node-title" data-fit-in="context_policy" data-fit-padding="12">Context policy 예</text>
+  <text x="116" y="690" class="t body" data-fit-in="context_policy" data-fit-padding="12">전체 대화 공유 · 최근 메시지 · 요약 · 구조화 state · 파일/근거 참조</text>
+  <text x="116" y="713" class="t minor muted" data-fit-in="context_policy" data-fit-padding="12">Tool 내부 호출 기록은 제외하거나 필터링할 수 있음</text>
+
+  <rect x="1040" y="150" width="500" height="630" rx="22" class="card"/><text x="1072" y="194" class="t card-title">패턴 설명</text>
+  <rect x="1072" y="218" width="436" height="102" rx="14" fill="#fff8e8"/><text x="1092" y="247" class="t minor" font-weight="800">정의</text><text x="1092" y="281" class="t body">제어권 이전 + 필요한 메시지·상태 인계</text><text x="1092" y="307" class="t minor muted">Context window 용량 자체를 이전하는 것은 아님</text>
+  <rect x="1072" y="338" width="436" height="96" rx="14" fill="#eef4ff"/><text x="1092" y="367" class="t minor" font-weight="800">적합한 업무</text><text x="1092" y="401" class="t body">고객지원 · 전문가 연결 · 에스컬레이션</text>
+  <rect x="1072" y="452" width="436" height="125" rx="14" fill="#eaf7f0"/><text x="1092" y="481" class="t minor" font-weight="800">Agent 역할·완료</text><text x="1092" y="515" class="t body">현재 Agent: target과 인계 범위 선택</text><text x="1092" y="546" class="t body">target Agent: 현재 담당자로 이어서 수행</text>
+  <rect x="1072" y="595" width="436" height="128" rx="14" fill="#fdf0f0"/><text x="1092" y="624" class="t minor" font-weight="800">주의점</text><text x="1092" y="657" class="t body">전체 히스토리 공유 여부는 구현마다 다름</text><text x="1092" y="688" class="t body">민감정보 필터·요약 품질·전달 횟수 관리</text>
+
+  <rect x="60" y="814" width="1480" height="38" rx="10" fill="#17191c"/>
+  <text x="92" y="840" class="t body white">핵심: Handoff = 담당권 전환 + context policy에 따른 인계. Context window 자체를 옮기는 과정은 아니다.</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .t{font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#17191c}.title{font-size:40px;font-weight:800}.sub{font-size:20px;fill:#667085}.h{font-size:28px;font-weight:800}.sh{font-size:20px;font-weight:800}.body{font-size:20px}.small{font-size:16px}.muted{fill:#667085}.white{fill:#fff}.center{text-anchor:middle;dominant-baseline:middle}.card{fill:#fff;stroke:#dfe3e8;stroke-width:2}.flow{stroke:#30363d;stroke-width:2.7;fill:none;marker-end:url(#arrow)}.result{stroke:#2f9b65;stroke-width:2.7;fill:none;marker-end:url(#green-arrow)}.retry{stroke:#ef6668;stroke-width:2.7;fill:none;marker-end:url(#coral-arrow)}
+    </style>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#30363d"/></marker>
+    <marker id="green-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#2f9b65"/></marker>
+    <marker id="coral-arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" viewBox="0 0 14 14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#ef6668"/></marker>
+    <g id="chef"><circle cx="0" cy="-22" r="17" fill="#17191c"/><path d="M-22,-42 C-30,-49 -25,-60 -16,-60 C-12,-72 1,-73 7,-64 C18,-69 29,-62 27,-51 C35,-47 33,-38 24,-36 H-24 C-33,-38 -33,-47 -22,-42 Z" fill="#fff" stroke="#17191c" stroke-width="2"/><rect x="-25" y="0" width="50" height="62" rx="17" fill="#17191c"/><rect x="-12" y="8" width="24" height="48" rx="7" fill="var(--apron,#4b79d8)"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="60" y="82" class="t title">Observability &amp; Evaluation — 실행을 기록하고 필요한 단계만 고친다</text>
+  <text x="60" y="118" class="t sub">좋은 멀티 에이전트 운영은 ‘답이 나왔는가’뿐 아니라 누가·무엇을·얼마나·왜 실행했는지를 재현한다.</text>
+  <rect x="60" y="150" width="950" height="630" rx="22" fill="#fbfcfd" stroke="#dfe3e8" stroke-width="2"/>
+  <rect x="1040" y="150" width="500" height="630" rx="22" class="card"/>
+  <text x="88" y="188" class="t small muted">RUN → TRACE LEDGER → METRICS → EVALUATOR → PASS / TARGETED IMPROVEMENT</text>
+
+  <g id="connector-layer">
+    <path d="M265 355 H330" class="flow" data-connector-from="run-node" data-connector-to="trace-node" data-connector-min-run-in="24"/>
+    <path d="M540 360 H610" class="flow" data-connector-from="trace-node" data-connector-to="metrics-node" data-connector-min-run-in="24"/>
+    <path d="M780 355 H845" class="flow" data-connector-from="metrics-node" data-connector-to="evaluator-node" data-connector-min-run-in="24"/>
+    <path d="M910 430 V520" class="result" data-connector-from="evaluator-node" data-connector-to="output-node" data-connector-min-run-in="24"/>
+    <path d="M845 385 H810 V690 H180 V434" class="retry" data-connector-from="evaluator-node" data-connector-to="run-node" data-connector-min-run-in="24"/>
+  </g>
+
+  <rect id="run-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="95" y="280" width="170" height="150" rx="18" fill="#fdecec" stroke="#ef6668" stroke-width="2"/>
+  <g transform="translate(180 338) scale(.45)" style="--apron:#ef6668"><use href="#chef"/></g>
+  <text x="180" y="386" class="t sh center" data-fit-in="run-node" data-fit-padding="12">실행 Agent</text><text x="180" y="409" class="t small center muted" data-fit-in="run-node" data-fit-padding="12">Tool 호출 · 결과</text>
+
+  <rect id="trace-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="330" y="250" width="210" height="220" rx="18" fill="#fff8e8" stroke="#f3b94f" stroke-width="2"/>
+  <rect x="350" y="270" width="170" height="42" rx="10" fill="#f3b94f"/><text x="435" y="291" class="t sh center" data-fit-in="trace-node" data-fit-padding="12">TRACE LEDGER</text>
+  <text x="354" y="342" class="t small" data-fit-in="trace-node" data-fit-padding="12">task_id · agent · tool</text><text x="354" y="374" class="t small" data-fit-in="trace-node" data-fit-padding="12">input/output · tokens</text><text x="354" y="406" class="t small" data-fit-in="trace-node" data-fit-padding="12">latency · retries · error</text><text x="354" y="438" class="t small" data-fit-in="trace-node" data-fit-padding="12">termination · validation</text>
+
+  <rect id="metrics-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="610" y="250" width="170" height="220" rx="18" fill="#eef3ff" stroke="#4b79d8" stroke-width="2"/>
+  <text x="695" y="282" class="t sh center" data-fit-in="metrics-node" data-fit-padding="12">METRICS</text>
+  <rect x="630" y="310" width="130" height="34" rx="9" fill="#fff"/><text x="695" y="327" class="t small center" data-fit-in="metrics-node" data-fit-padding="12">품질 · 근거성</text>
+  <rect x="630" y="354" width="130" height="34" rx="9" fill="#fff"/><text x="695" y="371" class="t small center" data-fit-in="metrics-node" data-fit-padding="12">비용 · 호출 수</text>
+  <rect x="630" y="398" width="130" height="34" rx="9" fill="#fff"/><text x="695" y="415" class="t small center" data-fit-in="metrics-node" data-fit-padding="12">지연 · 타임아웃</text>
+  <text x="695" y="445" class="t small center muted" data-fit-in="metrics-node" data-fit-padding="12">종료 이유 · 검증 통과</text>
+
+  <rect id="evaluator-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="845" y="280" width="130" height="150" rx="18" fill="#f4eefb" stroke="#9a66d3" stroke-width="2"/>
+  <g transform="translate(910 350) scale(.52)" style="--apron:#9a66d3"><use href="#chef"/></g><text x="910" y="398" class="t sh center" data-fit-in="evaluator-node" data-fit-padding="12">Evaluator</text>
+
+  <rect id="output-node" data-text-container="true" data-connector-node="true" data-avoid-connectors="true" x="830" y="520" width="160" height="90" rx="16" fill="#e8f7ef" stroke="#2f9b65" stroke-width="2"/>
+  <text x="910" y="553" class="t sh center" data-fit-in="output-node" data-fit-padding="12">기준 통과</text><text x="910" y="585" class="t small center muted" data-fit-in="output-node" data-fit-padding="12">배포 · 사용자 반환</text>
+
+  <rect id="improve-caption" data-text-container="true" data-avoid-connectors="true" x="345" y="625" width="320" height="42" rx="10" fill="#fdecec"/>
+  <text x="505" y="646" class="t small center" fill="#b63c41" data-center-in="improve-caption" data-fit-in="improve-caption" data-fit-padding="6">실패 구간만 Prompt · Tool · Routing 개선</text>
+
+  <text x="1070" y="194" class="t h">운영 설계</text><text x="1508" y="192" text-anchor="end" class="t small muted">RECORD · MEASURE · DECIDE · IMPROVE</text>
+  <rect id="record-section" data-text-container="true" x="1070" y="220" width="440" height="116" rx="16" fill="#fff8e8"/>
+  <text x="1092" y="252" class="t sh" data-fit-in="record-section" data-fit-padding="12">1. 기록 계약</text><text x="1092" y="284" class="t body" data-fit-in="record-section" data-fit-padding="18">Agent · Tool · 입력 · 결과 · 오류를 연결</text><text x="1092" y="314" class="t small muted" data-fit-in="record-section" data-fit-padding="18">trace_id로 한 요청의 전체 실행을 재현</text>
+  <rect id="metrics-section" data-text-container="true" x="1070" y="354" width="440" height="116" rx="16" fill="#eef3ff"/>
+  <text x="1092" y="386" class="t sh" data-fit-in="metrics-section" data-fit-padding="12">2. 핵심 지표</text><text x="1092" y="418" class="t body" data-fit-in="metrics-section" data-fit-padding="18">정확도뿐 아니라 비용 · 지연 · 일관성</text><text x="1092" y="448" class="t small muted" data-fit-in="metrics-section" data-fit-padding="18">Agent별 호출 수와 재시도 원인도 분리</text>
+  <rect id="done-section" data-text-container="true" x="1070" y="488" width="440" height="116" rx="16" fill="#e8f7ef"/>
+  <text x="1092" y="520" class="t sh" data-fit-in="done-section" data-fit-padding="12">3. 완료 조건</text><text x="1092" y="552" class="t body" data-fit-in="done-section" data-fit-padding="18">검증 통과 + 예산 · 시간 상한 충족</text><text x="1092" y="582" class="t small muted" data-fit-in="done-section" data-fit-padding="18">termination_reason을 반드시 남긴다</text>
+  <rect id="risk-section" data-text-container="true" x="1070" y="622" width="440" height="128" rx="16" fill="#fdecec"/>
+  <text x="1092" y="654" class="t sh" data-fit-in="risk-section" data-fit-padding="12">4. 주의점</text><text x="1092" y="686" class="t body" data-fit-in="risk-section" data-fit-padding="18">전체를 다시 돌리지 말고 실패 구간만 피드백</text><text x="1092" y="716" class="t small muted" data-fit-in="risk-section" data-fit-padding="18">운영 로그의 개인정보 · 비밀정보를 마스킹</text>
+
+  <rect id="footer" data-text-container="true" x="60" y="814" width="1480" height="38" rx="10" fill="#17191c"/><text x="88" y="840" class="t body white" data-fit-in="footer" data-fit-padding="8">핵심: 평가 가능한 trace가 있어야 비용·품질·지연의 원인을 찾고 필요한 단계만 고칠 수 있다.</text>
+</svg>

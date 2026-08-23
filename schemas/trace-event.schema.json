@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bic98/multi-agent-example/schemas/trace-event.schema.json",
+  "title": "TraceEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sequence", "timestamp", "kind", "agent", "trace_id", "detail"],
+  "properties": {
+    "sequence": { "type": "integer", "minimum": 1 },
+    "timestamp": { "type": "number" },
+    "kind": { "enum": ["agent_started", "agent_finished", "agent_failed"] },
+    "agent": { "type": "string" },
+    "trace_id": { "type": "string" },
+    "detail": { "type": "object" }
+  }
+}

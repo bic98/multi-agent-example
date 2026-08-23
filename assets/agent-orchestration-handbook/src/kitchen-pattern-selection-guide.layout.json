@@ -1,0 +1,9 @@
+{
+  "canvas": {"width": 1600, "height": 900, "safe_margin": 48, "min_gap": 28},
+  "boxes": [
+    {"id": "header", "x": 60, "y": 48, "w": 1480, "h": 82, "parent": "safe"},
+    {"id": "questions", "x": 60, "y": 150, "w": 950, "h": 630, "parent": "safe", "collision_group": "main"},
+    {"id": "summary", "x": 1040, "y": 150, "w": 500, "h": 630, "parent": "safe", "collision_group": "main"},
+    {"id": "footer", "x": 60, "y": 814, "w": 1480, "h": 38, "parent": "safe"}
+  ]
+}
